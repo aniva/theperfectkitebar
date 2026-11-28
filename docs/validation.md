@@ -14,11 +14,11 @@ This register distinguishes reported field experience from recorded test evidenc
 
 ## Outstanding work
 
-- [x] Validate Variant 6 (M4 and M6) quick-release pin retention in field testing (fully validated; no accidental pin release observed).
-- [x] Field-test Bar Center Piece Variant 8 (SLM Titanium inline hub, 22mm OD) — fully validated and in active field use.
+- ✅ Validate Variant 6 (M4 and M6) quick-release pin retention in field testing (fully validated; no accidental pin release observed).
+- ✅ Field-test Bar Center Piece Variant 8 (SLM Titanium inline hub, 22mm OD) — fully validated and in active field use.
+- ✅ Associate any release with a component inventory and the validation records applicable to it.
 - [ ] Record exact component variants and Git commits for previously reported field tests.
 - [ ] Record formal load measurements for quick-release variants alongside existing field validation.
-- [ ] Associate any release with a component inventory and the validation records applicable to it.
 
 ## Recording a result
 
