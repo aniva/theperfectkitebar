@@ -887,11 +887,12 @@
                     <image href="../images/calculator/cleat_base.png" x="405" y="250" width="46" height="103" preserveAspectRatio="xMidYMid meet"/>
                     <text x="458" y="275" class="hw-label">Cleat Base</text>
 
-                    <!-- ROPES: STRAIGHT SAFETY LINE (Orange, NO BUNGEE) -->
+                    <!-- ROPES: STRAIGHT SAFETY LINE (Orange) -->
                     <g id="svg-safety" class="svg-group" data-target="svg-safety">
-                        <!-- Straight line alongside trim down to Swivel Cap entry (y=584), then curves into center swivel tube (x=430) -->
-                        <path d="M 442 156 L 442 576 C 442 586, 430 588, 430 598"
-                              fill="none" stroke="var(--rope-orange)" stroke-width="2.6" stroke-linecap="round" class="rope-stroke"/>
+                        <!-- Reaches top T-bar of V-Splitter (x=442, y=108) and crosses to meet Left Front Line (x=412, y=108), then down to Swivel Cap (y=584) -->
+                        <path d="M 412 108 L 438 108 Q 442 108 442 114 L 442 576 C 442 586, 430 588, 430 598"
+                              fill="none" stroke="var(--rope-orange)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" class="rope-stroke"/>
+                        <circle cx="412" cy="108" r="4" fill="var(--rope-orange)"/>
 
                         <!-- Safety Line Callout (placed in open space below bar on the right) -->
                         <line x1="446" y1="549" x2="520" y2="549" class="dim-line"/>
