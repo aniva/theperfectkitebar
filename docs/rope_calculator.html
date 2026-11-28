@@ -770,8 +770,8 @@
 
                 <div class="cut-item color-purple" data-target="svg-power-pigtail" data-tab="pigtails">
                     <div class="cut-info">
-                        <span class="cut-name">Power Pigtail (Adjustable Loop-to-Knot) (×2)</span>
-                        <span class="cut-sub">Connects V-Splitter / Safety to front flying lines</span>
+                        <span class="cut-name">Power Pigtail (Loop-to-Loop + Sliding Ring) (×2)</span>
+                        <span class="cut-sub">Same as steering pigtail + double-pass metal ring in the middle</span>
                     </div>
                     <div class="cut-measure">
                         <div class="cut-cm"><span id="powerPigVal">99.5</span> <span>cm</span></div>
@@ -995,9 +995,9 @@
 
                     <line x1="40" y1="215" x2="820" y2="215" stroke="#1e293b" stroke-width="1.5"/>
 
-                    <!-- 2. POWER PIGTAIL (Adjustable Loop-to-Knot) -->
+                    <!-- 2. POWER PIGTAIL (Loop-to-Loop + Sliding Metal Ring) -->
                     <g id="svg-power-pigtail" class="svg-group" data-target="svg-power-pigtail">
-                        <text x="40" y="252" class="callout-val">2. Power Pigtail (Adjustable Loop-to-Knot)</text>
+                        <text x="40" y="252" class="callout-val">2. Power Pigtail (Loop-to-Loop + Sliding Metal Ring)</text>
                         <text x="40" y="270" class="hw-label" id="svgPowerSub">3.0mm rope · Bury = 15.0 cm · Adjustment = 20 cm · Total Cut = 99.5 cm</text>
 
                         <!-- Total Cut Badge -->
@@ -1005,20 +1005,30 @@
                         <text x="742" y="254" class="callout-title" text-anchor="middle">Required Cut Length</text>
                         <text x="742" y="271" class="callout-val" text-anchor="middle" id="svgPowerTotal">99.5 cm</text>
 
-                        <!-- Rope Schematic -->
+                        <!-- Rope Schematic (Same ends as Steering Pigtail + sliding double-pass metal ring in middle) -->
                         <!-- Left Loop (3.5cm) -->
                         <ellipse cx="75" cy="328" rx="22" ry="12" fill="none" stroke="var(--rope-purple)" stroke-width="3.5" class="rope-stroke"/>
                         <!-- Left Bury -->
                         <rect x="97" y="322" width="130" height="12" rx="4" fill="rgba(168,85,247,0.22)" stroke="var(--rope-purple)" stroke-width="2" stroke-dasharray="4 2"/>
-                        <!-- Main Body (C4) -->
-                        <line x1="227" y1="328" x2="470" y2="328" stroke="var(--rope-purple)" stroke-width="4" class="rope-stroke"/>
+                        <!-- Main Body (C4 + Adjustment span) -->
+                        <line x1="227" y1="328" x2="570" y2="328" stroke="var(--rope-purple)" stroke-width="4" class="rope-stroke"/>
+
+                        <!-- Sliding Metal Ring (double-pass through ring in the middle) -->
+                        <g transform="translate(398, 328)">
+                            <!-- Slide travel arrow above ring -->
+                            <line x1="-65" y1="-28" x2="65" y2="-28" class="dim-line" marker-start="url(#pArrow)" marker-end="url(#pArrow)"/>
+                            <text x="0" y="-36" class="hw-label" text-anchor="middle" id="svgPowerAdj">Sliding Ring Adj: 20 cm</text>
+                            <!-- Metal ring -->
+                            <circle cx="0" cy="0" r="14" fill="none" stroke="#cbd5e1" stroke-width="4"/>
+                            <!-- Rope double-pass wrap through ring -->
+                            <path d="M -18 0 C -10 -12, 10 -12, 18 0 C 10 12, -10 12, -18 0" fill="none" stroke="var(--rope-purple)" stroke-width="3.2"/>
+                        </g>
+
                         <!-- Right Bury -->
-                        <rect x="470" y="322" width="130" height="12" rx="4" fill="rgba(168,85,247,0.22)" stroke="var(--rope-purple)" stroke-width="2" stroke-dasharray="4 2"/>
-                        <!-- Adjustable Knot Span -->
-                        <line x1="600" y1="328" x2="775" y2="328" stroke="var(--rope-purple)" stroke-width="4" stroke-linecap="round" class="rope-stroke"/>
-                        <circle cx="635" cy="328" r="6" fill="var(--rope-purple)"/>
-                        <circle cx="705" cy="328" r="6" fill="var(--rope-purple)"/>
-                        <circle cx="775" cy="328" r="7" fill="var(--rope-purple)" stroke="#ffffff" stroke-width="1.5"/>
+                        <rect x="570" y="322" width="130" height="12" rx="4" fill="rgba(168,85,247,0.22)" stroke="var(--rope-purple)" stroke-width="2" stroke-dasharray="4 2"/>
+                        <!-- Right Loop Knot (4.0cm, same as Steering Pigtail) -->
+                        <ellipse cx="725" cy="328" rx="25" ry="12" fill="none" stroke="var(--rope-purple)" stroke-width="3.5" class="rope-stroke"/>
+                        <circle cx="702" cy="328" r="6" fill="var(--rope-purple)"/>
 
                         <!-- Dimension Arrows -->
                         <line x1="53" y1="365" x2="97" y2="365" class="dim-line"/>
@@ -1027,14 +1037,14 @@
                         <line x1="97" y1="365" x2="227" y2="365" class="dim-line" marker-start="url(#pArrow)" marker-end="url(#pArrow)"/>
                         <text x="162" y="381" class="hw-label" text-anchor="middle" id="svgPowerBury1">Bury+Shrink: 18.0cm</text>
 
-                        <line x1="227" y1="365" x2="470" y2="365" class="dim-line" marker-start="url(#pArrow)" marker-end="url(#pArrow)"/>
-                        <text x="348" y="381" class="hw-label" text-anchor="middle" id="svgPowerC4">Finished (C4): 40 cm</text>
+                        <line x1="227" y1="365" x2="570" y2="365" class="dim-line" marker-start="url(#pArrow)" marker-end="url(#pArrow)"/>
+                        <text x="398" y="381" class="hw-label" text-anchor="middle" id="svgPowerC4">Finished (C4): 40 cm + Sliding Ring</text>
 
-                        <line x1="470" y1="365" x2="600" y2="365" class="dim-line" marker-start="url(#pArrow)" marker-end="url(#pArrow)"/>
-                        <text x="535" y="381" class="hw-label" text-anchor="middle" id="svgPowerBury2">Bury+Shrink: 18.0cm</text>
+                        <line x1="570" y1="365" x2="700" y2="365" class="dim-line" marker-start="url(#pArrow)" marker-end="url(#pArrow)"/>
+                        <text x="635" y="381" class="hw-label" text-anchor="middle" id="svgPowerBury2">Bury+Shrink: 18.0cm</text>
 
-                        <line x1="600" y1="365" x2="775" y2="365" class="dim-line" marker-start="url(#pArrow)" marker-end="url(#pArrow)"/>
-                        <text x="687" y="381" class="hw-label" text-anchor="middle" id="svgPowerAdj">Adjustment: 20 cm</text>
+                        <line x1="700" y1="365" x2="750" y2="365" class="dim-line"/>
+                        <text x="725" y="381" class="hw-label" text-anchor="middle">Knot 4cm</text>
                     </g>
                 </svg>
             </div>
@@ -1204,8 +1214,8 @@
         document.getElementById("svgPowerTotal").textContent = `${powerPig.toFixed(1)} cm`;
         document.getElementById("svgPowerBury1").textContent = `Bury+Shrink: ${buryWithShrink.toFixed(1)}cm`;
         document.getElementById("svgPowerBury2").textContent = `Bury+Shrink: ${buryWithShrink.toFixed(1)}cm`;
-        document.getElementById("svgPowerC4").textContent = `Finished (C4): ${c4} cm`;
-        document.getElementById("svgPowerAdj").textContent = `Adjustment: ${powerAdj} cm`;
+        document.getElementById("svgPowerC4").textContent = `Finished (C4): ${c4} cm + Sliding Ring`;
+        document.getElementById("svgPowerAdj").textContent = `Sliding Ring Adj: ${powerAdj} cm`;
     }
 
     // Bidirectional hover highlighting
