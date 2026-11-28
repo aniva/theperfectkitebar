@@ -17,7 +17,7 @@ Development began in **2023**, driven by the lack of suitable off-the-shelf bars
 
 Design files and documentation are shared under [CC BY-NC 4.0](LICENSE.md), which requires attribution and restricts commercial use.
 
-See [Contributing](CONTRIBUTING.md) for the change workflow and local checks, and [Validation Status](docs/validation.md) for recorded testing status and outstanding validation work.
+See [Contributing](CONTRIBUTING.md) for the change workflow and local checks, [Validation Status](docs/validation.md) for recorded testing status, and [Errata & Field Incidents](docs/errata.md) for documented wear/failure cases and maintenance lessons.
 
 ---
 
