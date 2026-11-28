@@ -36,6 +36,29 @@ Hardware components are organized under `/hardware/`, where the folder hierarchy
 - **[Rope Splicing & Cutting Dimensions Guide](docs/rope_dimensions.md)** — Line routing physics, splicing formulas, and build procedure
 - **[Interactive Splicing & Sizing Calculator](https://aniva.github.io/theperfectkitebar/docs/rope_calculator.html)** — Unified web calculator for sheeting lines, safety line, leaders, and pigtails
 
+### Community & Build Support (WhatsApp Group)
+
+<table>
+  <tr>
+    <td align="center" width="110">
+      <a href="https://chat.whatsapp.com/LBSTs0Ul6fH6nf8pjG5R2o">
+        <img src="images/whatsapp_logo.svg" alt="WhatsApp Group" width="76">
+      </a>
+    </td>
+    <td>
+      <strong>Join the TPKB Builders WhatsApp Group</strong><br>
+      Questions about 3D printing, splicing, hardware sourcing, or bar assembly? Join other builders and contributors:<br>
+      👉 <a href="https://chat.whatsapp.com/LBSTs0Ul6fH6nf8pjG5R2o"><strong>https://chat.whatsapp.com/LBSTs0Ul6fH6nf8pjG5R2o</strong></a>
+    </td>
+    <td align="center" width="160">
+      <a href="https://chat.whatsapp.com/LBSTs0Ul6fH6nf8pjG5R2o">
+        <img src="images/whatsapp_group_qr.png" alt="Scan to join WhatsApp group" width="130">
+      </a><br>
+      <sub>Scan to join</sub>
+    </td>
+  </tr>
+</table>
+
 ---
 
 ## Design Philosophy: Variant vs Version
