@@ -49,3 +49,6 @@ This script installs executable hooks in Git’s configured hooks directory, usi
   * Fetches the latest [Bar Assembly Instructions Google Doc](https://docs.google.com/document/d/1mFv-3MVZ9bfA_YNBnJhy6OIoATGm-fL1KS-PPIM8Wjk/edit) export from Google Drive.
   * Converts the document to GitHub-flavored Markdown at `docs/assembly.md` (preserving tables, links, and internal section bookmarks, while stripping review comments).
   * Extracts and optimizes step-by-step assembly photos into `images/assembly/`, keeping them separate from `hardware/` component images.
+* **`sync_bom_sheet.py`**:
+  * Fetches the latest [custom bar BOM Google Sheet](https://docs.google.com/spreadsheets/d/15svGl55uW-zn0Cu85LUUS8AEBrIOmSCQ9AK3Igcy-KY/edit?usp=drivesdk) export (`.xlsx`) from Google Drive.
+  * Parses the BOM tabs and regenerates `docs/bom.md` with indicative CAD pricing and supplier/OEM links.

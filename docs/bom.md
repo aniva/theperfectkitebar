@@ -1,114 +1,98 @@
 # Bill of Materials (BOM) & Indicative Pricing
 
-> **Indicative Pricing Disclaimer:** All prices below are **indicative estimates in CAD** (historically recorded from JLC3DP, SendCutSend, Fogh Marine, AliExpress, Amazon, and McMaster-Carr). Supplier pricing, shipping, exchange rates, and stock availability change frequently—always verify current quotes before ordering.
+> **Indicative Pricing Disclaimer:** All prices below are **indicative estimates in CAD** synced from the project's supplier tracking spreadsheet (JLC3DP, SendCutSend, Fogh Marine, AliExpress, Amazon, and McMaster-Carr). Supplier prices, shipping, exchange rates, and availability change frequently—always verify current quotes before ordering.
 >
-> **Source Spreadsheet:** Converted from the [custom bar BOM (for sharing)](https://docs.google.com/spreadsheets/d/15svGl55uW-zn0Cu85LUUS8AEBrIOmSCQ9AK3Igcy-KY/edit?usp=drivesdk) Google Sheet.
+> **Source Spreadsheet:** Synced from [custom bar BOM (for sharing)](https://docs.google.com/spreadsheets/d/15svGl55uW-zn0Cu85LUUS8AEBrIOmSCQ9AK3Igcy-KY/edit?usp=drivesdk) using `scripts/sync_bom_sheet.py`.
 >
-> **Material Note:** Per [Errata & Field Incidents](errata.md), order structural/high-load nylon parts like the **Cleat Base** and **V-Splitter** in **MJF (`PA12-HP` / `PA11-HP`)** rather than SLS. Also check [3D Print Material Selection Guide](../README.md#general-3d-print-material-selection-guide).
+> **Material Note:** Per [Errata & Field Incidents](errata.md), order structural nylon parts such as the **Cleat Base** and **V-Splitter** in **MJF (`PA12-HP` / `PA11-HP`)** rather than SLS. See also the [3D Print Material Selection Guide](../README.md#general-3d-print-material-selection-guide) and the [Interactive Rope Calculator](https://aniva.github.io/theperfectkitebar/docs/rope_calculator.html).
 
 ---
 
-## 1. Bar, Trim & Hardware
+## 1. Bar, Trim, Ropes & Flying Lines
 
-### 1.1 3D Printed Bar & Trim Parts (JLC3DP)
-
-| Item | Specs / Variants | Qty | Process / Material | Unit Price (CAD) | Link |
+| Item | Params | Qty | Details | Unit Price (CAD) | Links |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| Mid part — center hole (Variant 7) | 22mm or 24mm, M2.5 or M3 bolt | 1 pc | SLS (`3201PA-F` Nylon) | ~$5.85 | [JLC3DP](https://jlc3dp.com/) |
-| Bar end-part with bungee cap | OD 22mm or 24mm, long/short | 2 pc | SLS (`3201PA-F` Nylon) | ~$15.70 | [JLC3DP](https://jlc3dp.com/) |
-| Cleat base | 4mm sheeting rope | 1 pc | MJF (`PA12-HP`) recommended (see [errata](errata.md)) | ~$4.57 | [JLC3DP](https://jlc3dp.com/) |
-| Depower rope end (safety stopper) | 1.4mm or 1.7mm front line | 1 pc | SLS (`3201PA-F` Nylon) | ~$1.71 | [JLC3DP](https://jlc3dp.com/) |
-| Power line safety stopper ball w/ plug | — | 1 pc | SLS / MJF Nylon | ~$2.85 | [JLC3DP](https://jlc3dp.com/) |
-| V-line distributor (V-splitter) | 1.4mm / 1.7mm line | 1 pc | MJF Nylon | ~$4.71 | [JLC3DP](https://jlc3dp.com/) |
-| V-line distributor (V-splitter) | 2.0mm line | 1 pc | MJF Nylon | ~$6.28 | [JLC3DP](https://jlc3dp.com/) |
+| mid part - center hole | id 22 or 24 mm and m2.5 or m3 bolt variations | 1 pc | 3D Printing SLS(Nylon) Material: 3201PA-F Nylon | ~$5.85 | [Shop](https://jlc3dp.com/) |
+| bar end-part with bungee cap | od 22 or 24 mm, long or short version | 2 pc | 3D Printing SLS(Nylon) Material: 3201PA-F Nylon | ~$15.70 | [Shop](https://jlc3dp.com/) |
+| cleat base | — | 1 pc | 3D Printing SLS(Nylon) Material: 3201PA-F Nylon | ~$4.57 | [Shop](https://jlc3dp.com/) |
+| depower rope end (stopper) | 1.4 or 1.7mm line | 1 pc | 3D Printing SLS(Nylon) Material: 3201PA-F Nylon | ~$1.71 | [Shop](https://jlc3dp.com/) |
+| power line safety stopper ball with plug | — | 1 pc | 3D Printing SLS(Nylon) Material: 3201PA-F Nylon | ~$2.85 | [Shop](https://jlc3dp.com/) |
+| V line distributor | 1.7mm line | 1 pc | 3D Printing MJF(Nylon) Material: 3201PA-F Nylon | ~$4.71 | [Shop](https://jlc3dp.com/) |
+| V line distributor | 2mm line | 1 pc | 3D Printing MJF(Nylon) Material: 3201PA-F Nylon | ~$6.28 | [Shop](https://jlc3dp.com/) |
+| clamcleat | 1-4mm rope | 1 pc | Racing Micro Cleat 1-6mm (1/32" - 1/4") Rope | ~$12.00 | [Shop](https://shop.foghmarine.com/clamcleat-racing-micro-hard-anodized-alum-s-o.html) |
+| metal rings for bridles | #9 OD9 ID6mm | 4 pc | 50pcs Stainless Steel Heavy Duty Fishing Solid Ring #9 OD9 ID6mm | ~$0.12 | [Shop](https://www.aliexpress.com/item/1005003827310501.html?spm=a2g0o.order_list.order_list_main.91.56b01802ZyDELN) |
+| carbon tube | OD24mm ID22mm L600mm | 1 pc | 4pcs Length 600mm Carbon Fiber Tube High Composite Hardness Material 3K Twill Matte | ~$15.00 | [Shop](https://www.aliexpress.com/item/1005006772445126.html?spm=a2g0o.order_list.order_list_main.301.394e1802gatE3m) |
+| carbon tube | OD22mm ID20mm L600mm | 1 pc | 4pcs Length 600mm Carbon Fiber Tube High Composite Hardness Material 3K Twill Matte | ~$13.75 | [Shop](https://www.aliexpress.com/item/1005006772445126.html?spm=a2g0o.order_list.order_list_main.301.394e1802gatE3m) |
+| O-ring | OD 19mm ID 15mm, CS 2mm | 2 pc | NBR O Ring Gasket Rubber Spacer Oil Resistance Washer Round Shape Black. Will work for any ID 22, 20 and 18mm carbon tubes | ~$0.14 | [Shop](https://www.aliexpress.com/item/1005001460478918.html?spm=a2g0o.order_list.order_list_main.5.252e1802sT4wbP) |
+| heat shrink tubing | D25mm 1m | 1 pc | Non Slip Heat Shrink Tube Fishing Rod Wrap Anti Skid Bicycle Handle Insulation Protect Racket Grip Waterproof Cover D25mm L1m | ~$4.00 | [Shop](https://www.aliexpress.com/item/1005003672543021.html?spm=a2g0o.order_list.order_list_main.17.3b241802Iq3Un6) |
+| TPU tube | OD6 ID4 | 20 cm | Polyurethane Tubing OD6 ID4mm | ~$0.01 | [Shop](https://www.aliexpress.com/item/1005004687528154.html?spm=a2g0o.order_list.order_list_main.32.242418028bCeHt) |
+| mid part - center hole hex socket bolt | m2.5 or m3, 12 or 14mm | 2 pc | 50pcs DIN912 M2.5 M3 Stainless Steel grade 12.9 Black Hexagon Hex Socket Head Cap Allen Bolt | ~$0.06 | [Shop](https://www.aliexpress.com/item/32810872544.html?spm=a2g0o.order_detail.order_detail_item.5.18bef19c0rBnuj) |
+| mid part - center hole nut | m2.5 or m3 | 2 pc | M2.5 M3 DIN934 304 Stainless Steel Hex Hexagon Nut | ~$0.12 | [Shop](https://www.aliexpress.com/item/32977174437.html?spm=a2g0o.order_detail.order_detail_item.3.7406f19c5D1hD3) |
+| bar end part countersunk bolt | m2 18mm | 8 pc | M2 Stainless Steel DIN7991 Hexagon Hex Socket Head Flat Countersunk Allen Bolt | ~$0.06 | [Shop](https://www.aliexpress.com/item/32968097507.html?spm=a2g0o.order_list.order_list_main.61.394e1802gatE3m) |
+| bar end part nut | m2 | 8 pc | M2 DIN934 304 Stainless Steel Hex Hexagon Nut | ~$0.41 | [Shop](https://www.aliexpress.com/item/32977174437.html?spm=a2g0o.order_detail.order_detail_item.5.7406f19cz6O3iX) |
+| titanium nut - cleat base | m3 | 2 pc | DIN934 GR5 Titanium Alloy Hex Nuts M3 5PCS | ~$0.80 | [Shop](https://www.aliexpress.com/item/1005005228721631.html?spm=a2g0o.order_detail.order_detail_item.3.4b04f19cI3moNN) |
+| titanium bolt - cleat base | m3 18mm | 2 pc | M3 DIN7991 GR2 Pure Titanium Hex Socket Countersunk Head Screw 10PCS, M3x18 | ~$0.30 | [Shop](https://www.aliexpress.com/item/1005005148095177.html?spm=a2g0o.order_detail.order_detail_item.5.4b04f19cI3moNN) |
+| bungee for bar-end parts | — | 3 ft | 2.5mm or other diameters (Amazon - Paracord Planet) | ~$1.20 | [Shop](https://www.amazon.ca/gp/product/B06XKXK98Z/ref=ppx_yo_dt_b_search_asin_title?ie=UTF8&th=1&psc=1) |
+| bungee for safety line | — | 2 ft | 2.5mm or other diameters (Amazon - Paracord Planet) | ~$1.20 | [Shop](https://www.amazon.ca/gp/product/B06XKXK98Z/ref=ppx_yo_dt_b_search_asin_title?ie=UTF8&th=1&psc=1) |
+| front kite line SK78 1.7mm 400kgf (recommended regular line build, pair with 1.3mm back line) | 1.7mm | 40 m | FSE Robline Capetown FL-400 SK78 12-braid Grey 1.7mm Mini Spool 60m | ~$1.05 | [Shop](https://shop.foghmarine.com/fse-capetown-kiteline-mini-spool-17mm-x-60m.html) · [OEM](https://www.roblineropes.com/en/products/kite/product/detail/capetown/) |
+| back kite line SK99 1.3mm 380kgf (recommended regular line build, pair with 1.7mm front line) | 1.4mm | 40 m | FSE Robline Garda FL-389 SK99 8-braid Red 1.3mm Mini Spool 60m | ~$0.95 | [Shop](https://shop.foghmarine.com/13mm-robline-maui-fl-389-sk99-kite-line-57345571.html) · [OEM](https://www.roblineropes.com/en/products/kite/product/detail/garda/) |
+| front kite line SK99 1.4mm 380kgf (recommended thin line build, pair with 1.1 mm back line) | 1.4mm | 40 m | FSE Robline Maui FL-389 SK99 12-braid Grey 1.4mm Mini Spool 60m | ~$1.23 | [Shop](https://shop.foghmarine.com/13mm-robline-maui-fl-389-sk99-kite-line-57345571.html) · [OEM](https://www.roblineropes.com/en/products/kite/product/detail/maui/) |
+| back line SK99 1.1mm 290kgf (recommended thin line build, pair with 1.4mm front line) | 1.1mm | 40 m | Robline Garda FL-299 SK99 8 braid Red 1.1mm Mini Spool 60m | ~$0.94 | [OEM](https://www.roblineropes.com/en/products/kite/product/detail/garda/) |
+| chafe sleeve for sheeting line | 4-6mm | 4 ft | Kingfisher Ropes Chafe Sleeve, Dyneema, Black, XS, (4-6mm) (`Article code: DCXSBZ SKU: DCXSB1`) | ~$1.65 | [Shop](https://shop.foghmarine.com/chafe-sleeve-dyneema-black-xs-4-6mm.html?id=89656568) |
+| sheeting line | 4mm | 7 ft | 4mm Marlow Excel D-12 Max SK78 Rope (`Article code: MRD12MAX-4 SKU: MRD12MAX-4`) | ~$2.20 | [Shop](https://shop.foghmarine.com/marlow-excel-d-12-max-sk78-4mm-rope.html) · [OEM](https://shop.marlowropes.com/en-gb/d12-max-78-tv78) |
+| fixed length pigtails for steering lines | 2.5 mm | 3 ft | Kingfisher Ropes 2.5mm Compact Braid Rope Red or Yellow (`Article code: DB25XX SKU: DB25XX`) | ~$0.70 | [Shop](https://shop.foghmarine.com/compact-braid-25mm-rope.html) |
+| fixed length pigtails for steering lines | 2.5 mm | 3 ft | Kingfisher Ropes 2.5mm Compact Braid Rope Blue or Pink (`Article code: DB25XX SKU: DB25XX`) | ~$0.70 | [Shop](https://shop.foghmarine.com/compact-braid-25mm-rope.html) |
+| leader line for steering line for 22mm bar | 2.5 mm | 6 ft | Kingfisher Ropes 2.5mm Compact Braid Rope Red or Yellow (`Article code: DB25XX SKU: DB25XX`) | ~$0.70 | [Shop](https://shop.foghmarine.com/compact-braid-25mm-rope.html) |
+| leader line for steering line for 22mm bar | 2.5 mm | 6 ft | Kingfisher Ropes 2.5mm Compact Braid Rope Blue or Pink (`Article code: DB25XX SKU: DB25XX`) | ~$0.70 | [Shop](https://shop.foghmarine.com/compact-braid-25mm-rope.html) |
+| leader line for steering line for 24mm bar | 3mm | 6 ft | Kingfisher Ropes 3mm Compact Braid Rope Red or Yellow (`Article code: DB03XX SKU: DB03XX`) | ~$1.10 | [Shop](https://shop.foghmarine.com/compact-braid-3mm-rope.html) |
+| leader line for steering line for 24mm bar | 3mm | 6 ft | Kingfisher Ropes 3mm Compact Braid Rope Blue or Pink (`Article code: DB03XX SKU: DB03XX`) | ~$1.10 | [Shop](https://shop.foghmarine.com/compact-braid-3mm-rope.html) |
+| safety line | 2.5mm | 6 ft | 2.5mm Marlow Excel D-12 Max SK78 Rope (`Article code: MRD12MAX-2.5 SKU: MRD12MAX-2.5`) | ~$1.35 | [Shop](https://shop.foghmarine.com/marlow-excel-d-12-max-sk78-25mm-rope.html?id=41939664) · [OEM](https://shop.marlowropes.com/en-gb/d12-max-78-tv78) |
+| safety line (thicker) | 3mm | 6 ft | 3mm Marlow Excel D-12 Max SK78 Rope (`Article code: MRD12MAX-4 SKU: MRD12MAX-4`) | ~$2.20 | [Shop](https://shop.foghmarine.com/marlow-excel-d-12-max-sk78-3mm-black-rope.html) · [OEM](https://shop.marlowropes.com/en-gb/d12-max-78-tv78) |
+| adj. length pigtails for power lines | 2.5mm | 8 ft | 2.5mm Marlow Excel D-12 Max SK78 Rope (`Article code: MRD12MAX-2.5 SKU: MRD12MAX-2.5`) | ~$1.35 | [Shop](https://shop.foghmarine.com/marlow-excel-d-12-max-sk78-25mm-rope.html?id=41939664) · [OEM](https://shop.marlowropes.com/en-gb/d12-max-78-tv78) |
 
-*(If building with **Variant 8** inline titanium center-hole hub instead of Variant 7, price the SLM Titanium hub on JLC3DP and double the M2 bar-end bolts/nuts.)*
+## 2. Quick Release (QR) & Swivel
 
-### 1.2 Carbon Tube, Grip, Fasteners & Rings
-
-| Item | Specs / Params | Qty | Details | Unit Price (CAD) | Link |
+| Item | Params | Qty | Details | Unit Price (CAD) | Links |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| Carbon tube (24mm option) | OD 24mm / ID 22mm, L 600mm | 1 pc | 3K Twill Matte | ~$15.00 | [AliExpress](https://www.aliexpress.com/item/1005006772445126.html) |
-| Carbon tube (22mm option) | OD 22mm / ID 20mm, L 600mm | 1 pc | 3K Twill Matte | ~$13.75 | [AliExpress](https://www.aliexpress.com/item/1005006772445126.html) |
-| Heat-shrink grip tubing | D 25mm, 1m | 1 pc | Non-slip rod wrap | ~$4.00 | [AliExpress](https://www.aliexpress.com/item/1005003672543021.html) |
-| O-ring (bar ends) | OD 19mm / ID 15mm, CS 2mm | 2 pc | NBR rubber spacer (fits ID 18–22mm tubes) | ~$0.14 | [AliExpress](https://www.aliexpress.com/item/1005001460478918.html) |
-| TPU tube | OD 6mm / ID 4mm | 20 cm | Polyurethane tubing | ~$0.01/cm | [AliExpress](https://www.aliexpress.com/item/1005004687528154.html) |
-| Bridle metal rings | #9, OD 9mm / ID 6mm | 4 pc | 304/316 SS heavy-duty solid ring | ~$0.12 | [AliExpress](https://www.aliexpress.com/item/1005003827310501.html) |
-| Mid-part hex socket bolt (V7) | M2.5 or M3, 12mm or 14mm | 2 pc | DIN912 SS grade 12.9 | ~$0.06 | [AliExpress](https://www.aliexpress.com/item/32810872544.html) |
-| Mid-part hex nut (V7) | M2.5 or M3 | 2 pc | DIN934 304 SS | ~$0.12 | [AliExpress](https://www.aliexpress.com/item/32977174437.html) |
-| Bar-end countersunk bolt | M2 × 18mm | 8 pc (16 pc for V8) | DIN7991 SS flat countersunk | ~$0.06 | [AliExpress](https://www.aliexpress.com/item/32968097507.html) |
-| Bar-end hex nut | M2 | 8 pc (16 pc for V8) | DIN934 304 SS | ~$0.41 | [AliExpress](https://www.aliexpress.com/item/32977174437.html) |
-| Cleat-base titanium bolt | M3 × 18mm | 2 pc | DIN7991 GR2 Ti countersunk | ~$0.30 | [AliExpress](https://www.aliexpress.com/item/1005005148095177.html) |
-| Cleat-base titanium nut | M3 | 2 pc | DIN934 GR5 Ti hex nut | ~$0.80 | [AliExpress](https://www.aliexpress.com/item/1005005228721631.html) |
-| Bungee (bar-end caps) | 2.5mm | 3 ft | Paracord Planet shock cord | ~$1.20/ft | [Amazon.ca](https://www.amazon.ca/dp/B06XKXK98Z) |
-| Bungee (safety line) | 2.5mm | 2 ft | Paracord Planet shock cord | ~$1.20/ft | [Amazon.ca](https://www.amazon.ca/dp/B06XKXK98Z) |
+| ceramic bearing for swivel | 51103 17x30x9 | 1 pc | Flat ceramic bearing 51103 17x30x9 (incl shipping) | ~$20.13 | [Shop](https://www.aliexpress.com/item/1005004924283394.html?spm=a2g0o.order_list.order_list_main.23.56b01802ZyDELN) |
+| metal ring for safety | m3 ID15mm | 1 pc | 1pc M3 Heavy Duty Welded Round Rings 304 Stainless Steel Smooth Solid O Ring For Rigging Marine | ~$4.00 | [Shop](https://www.aliexpress.com/item/1005005646746570.html?spm=a2g0o.detail.pcDetailTopMoreOtherSeller.4.3d452xY52xY5xe) |
+| swivel housing | 5mm or 4.5mm diam loop, length 45mm | 1 pc | 3D Printing SLM(Metal) Material: 316L | ~$17.41 | [Shop](https://jlc3dp.com/) |
+| swivel shaft | 4.5x17x3x9 | 1 pc | 3D Printing SLM(Metal) Material: 316L | ~$17.70 | [Shop](https://jlc3dp.com/) |
+| swivel shaft retainer | — | 1 pc | 3D Printing SLS(Nylon) Material: 1172Pro Nylon | ~$1.43 | [Shop](https://jlc3dp.com/) |
+| swivel shaft cap (bottom stopper) | — | 1 pc | 3D Printing SLS(Nylon) Material: 1172Pro Nylon | ~$2.00 | [Shop](https://jlc3dp.com/) |
+| safety line end (stopper) | — | 1 pc | 3D Printing SLS(Nylon) Material: 3201PA-F Nylon | ~$1.43 | [Shop](https://jlc3dp.com/) |
+| QR case | for m4 or m6 bolt | 1 pc | 3D Printing SLS(Nylon) Material: 1172Pro Nylon (white) | ~$12.27 | [Shop](https://jlc3dp.com/) |
+| QR rope wheel | for 8mm or 6mm spacer | 1 pc | 3D Printing SLS(Nylon) Material: 3201PA-F Nylon | ~$1.43 | [Shop](https://jlc3dp.com/) |
+| safety leash ring | — | 1 pc | Grade 5 Titanium (.125") Laser Cutting | ~$10.42 | [Shop](https://sendcutsend.com/) |
+| safety leash ring | — | 1 pc | m3 OD20 (or m3 ID15), 304 or 316 SS | ~$1.77 | [Shop](https://www.aliexpress.com/item/1005006860012367.html?spm=a2g0o.order_list.order_list_main.28.700d1802Rfg1vl) |
+| QR side shackle (no pin version) | for 6mm bolt | 2 pc | Grade 5 Titanium (.125") Laser Cutting | ~$11.42 | [Shop](https://sendcutsend.com/) |
+| QR side shackle (pin version) | for 6mm bolt | 2 pc | Grade 5 Titanium (.125") Laser Cutting | ~$11.99 | [Shop](https://sendcutsend.com/) |
+| QR side claw | for 8mm spacer | 2 pc | Grade 5 Titanium (.125") Laser Cutting | ~$5.57 | [Shop](https://sendcutsend.com/) |
+| QR mid claw | for 8mm spacer | 1 pc | Grade 5 Titanium (.187") Laser Cutting | ~$9.56 | [Shop](https://sendcutsend.com/) |
+| QR side shackle (no pin version) | for 4mm bolt | 2 pc | Grade 5 Titanium (.125") Laser Cutting | ~$10.13 | [Shop](https://sendcutsend.com/) |
+| QR side shackle (pin version) | for 4mm bolt | 2 pc | Grade 5 Titanium (.125") Laser Cutting | ~$10.99 | [Shop](https://sendcutsend.com/) |
+| QR side claw | for 6mm spacer | 2 pc | Grade 5 Titanium (.125") Laser Cutting | ~$4.71 | [Shop](https://sendcutsend.com/) |
+| QR mid claw | for 6mm spacer | 1 pc | Grade 5 Titanium (.187") Laser Cutting | ~$8.14 | [Shop](https://sendcutsend.com/) |
+| QR bungee | 2.5mm | 1.14 ft | 2.5mm or other diameters (Amazon - Paracord Planet) | ~$1.20 | [Shop](https://www.amazon.ca/dp/B06XKXK98Z?ref=ppx_yo2ov_dt_b_fed_asin_title&th=1) |
+| QR bolt | M6 | 2 pc | Socket Head M6 Titanium screw M6x25mm | ~$0.73 | [Shop](https://www.aliexpress.com/item/1005007330019513.html) |
+| QR nut | M6 | 2 pc | DIN 934 Titanium Nut M6 | ~$0.57 | [Shop](https://www.mcmaster.com/catalog/130/3634/94150A335) |
+| QR titanium spacer (tube) | 8x1mm | 26 mm | Titanium Tube Pipe Length 100mm, 8x1mm | ~$0.05 | [Shop](https://www.aliexpress.com/item/1005004429547885.html?spm=a2g0o.productlist.main.1.2221XBv5XBv51B) |
+| QR titanium spacer (tube) | 6x1mm | 26 mm | Titanium Tube Pipe Length 100mm, 6x1mm | ~$0.04 | [Shop](https://www.aliexpress.com/item/1005004429547885.html?spm=a2g0o.productlist.main.1.2221XBv5XBv51B) |
+| QR titanium spacer (tube) | 8x1mm | 13 mm | Titanium Tube Pipe Length 100mm, 8x1mm | ~$0.05 | [Shop](https://www.aliexpress.com/item/1005004429547885.html?spm=a2g0o.productlist.main.1.2221XBv5XBv51B) |
+| QR titanium spacer (tube) | 6x1mm | 13 mm | Titanium Tube Pipe Length 100mm, 6x1mm | ~$0.04 | [Shop](https://www.aliexpress.com/item/1005004429547885.html?spm=a2g0o.productlist.main.1.2221XBv5XBv51B) |
+| Quick Release Pin | 1/4" (6.35mm) diam. and length 1" | 1 pc | Quick Release Pin 1/4" Diameter w/ Drop Cam & Spring, Usable Length 1", Full 316 Stainless Steel | ~$2.00 | [Shop](https://www.amazon.ca/dp/B07DF4BQH8?ref=ppx_yo2ov_dt_b_fed_asin_title) |
 
----
+## 3. Assembly & Drilling Tools
 
-## 2. Ropes, Flying Lines & Cleat (Fogh Marine)
-
-*(Use the [Interactive Rope Calculator](https://aniva.github.io/theperfectkitebar/docs/rope_calculator.html) to confirm exact cut lengths for your bar width and throw before ordering.)*
-
-| Item | Specs | Qty | Product / Article Code | Unit Price (CAD) | Links |
+| Item | Params | Qty | Details | Unit Price (CAD) | Links |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| Clamcleat | 1–6mm rope | 1 pc | Racing Micro Cleat (hard-anodized) | ~$12.00 | [Fogh Marine](https://shop.foghmarine.com/clamcleat-racing-micro-hard-anodized-alum-s-o.html) |
-| Chafe sleeve (sheeting line) | 4–6mm (XS) | 4 ft | Kingfisher Dyneema Chafe Sleeve (`DCXSBZ` / `DCXSB1`) | ~$1.65/ft | [Fogh Marine](https://shop.foghmarine.com/chafe-sleeve-dyneema-black-xs-4-6mm.html?id=89656568) |
-| Sheeting (power) line | 4mm | 7 ft | Marlow Excel D-12 Max SK78 (`MRD12MAX-4`) | ~$2.20/ft | [Fogh Marine](https://shop.foghmarine.com/marlow-excel-d-12-max-sk78-4mm-rope.html) · [Marlow](https://shop.marlowropes.com/en-gb/d12-max-78-tv78) |
-| Safety line | 2.5mm (or 3mm) | 6 ft | Marlow Excel D-12 Max SK78 (`MRD12MAX-2.5`) | ~$1.35/ft (`$2.20` for 3mm) | [Fogh Marine 2.5mm](https://shop.foghmarine.com/marlow-excel-d-12-max-sk78-25mm-rope.html?id=41939664) · [3mm](https://shop.foghmarine.com/marlow-excel-d-12-max-sk78-3mm-black-rope.html) |
-| Adj. pigtails (front lines) | 2.5mm | 8 ft | Marlow Excel D-12 Max SK78 (`MRD12MAX-2.5`) | ~$1.35/ft | [Fogh Marine](https://shop.foghmarine.com/marlow-excel-d-12-max-sk78-25mm-rope.html?id=41939664) |
-| Steering pigtails (Red/Yellow) | 2.5mm | 3 ft | Kingfisher Compact Braid (`DB25XX`) | ~$0.70/ft | [Fogh Marine](https://shop.foghmarine.com/compact-braid-25mm-rope.html) |
-| Steering pigtails (Blue/Pink) | 2.5mm | 3 ft | Kingfisher Compact Braid (`DB25XX`) | ~$0.70/ft | [Fogh Marine](https://shop.foghmarine.com/compact-braid-25mm-rope.html) |
-| Leaders — 22mm bar (Red & Blue) | 2.5mm | 6 ft each | Kingfisher Compact Braid (`DB25XX`) | ~$0.70/ft | [Fogh Marine](https://shop.foghmarine.com/compact-braid-25mm-rope.html) |
-| Leaders — 24mm bar (Red & Blue) | 3mm | 6 ft each | Kingfisher Compact Braid (`DB03XX`) | ~$1.10/ft | [Fogh Marine](https://shop.foghmarine.com/compact-braid-3mm-rope.html) |
-| Front flying line (regular build) | 1.7mm (400 kgf) | ~40 m | Robline Capetown FL-400 SK78 (60m spool) | ~$1.05/m | [Fogh Marine](https://shop.foghmarine.com/fse-capetown-kiteline-mini-spool-17mm-x-60m.html) · [Robline](https://www.roblineropes.com/en/products/kite/product/detail/capetown/) |
-| Back flying line (regular build) | 1.3mm (380 kgf) | ~40 m | Robline Garda FL-389 SK99 (60m spool) | ~$0.95/m | [Fogh Marine](https://shop.foghmarine.com/13mm-robline-maui-fl-389-sk99-kite-line-57345571.html) · [Robline](https://www.roblineropes.com/en/products/kite/product/detail/garda/) |
-| Front flying line (thin build) | 1.4mm (380 kgf) | ~40 m | Robline Maui FL-389 SK99 (60m spool) | ~$1.23/m | [Fogh Marine](https://shop.foghmarine.com/13mm-robline-maui-fl-389-sk99-kite-line-57345571.html) · [Robline](https://www.roblineropes.com/en/products/kite/product/detail/maui/) |
-| Back flying line (thin build) | 1.1mm (290 kgf) | ~40 m | Robline Garda FL-299 SK99 (60m spool) | ~$0.94/m | [Robline](https://www.roblineropes.com/en/products/kite/product/detail/garda/) |
+| adapter for tool for drilling holes in the carbon tube | 24 or 22mm | 2 pc | CBY resin | ~$0.71 | [Shop](https://jlc3dp.com/) |
+| tool for drilling holes in the carbon tube | 24 or 22mm | 1 pc | 3D Printing SLM(Metal) Material: 316L | ~$17.13 | [Shop](https://jlc3dp.com/) |
+| tool for carbon tube alignment | 24 or 22mm | 1 pc | CBY resin | ~$2.85 | [Shop](https://jlc3dp.com/) |
 
----
+## 4. Indicative Shipping (3D Prints & Laser Cut)
 
-## 3. Quick Release (QR) & Swivel
-
-| Item | Specs / Variant | Qty | Process / Material | Unit Price (CAD) | Link |
+| Item | Params | Qty | Details | Unit Price (CAD) | Links |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| Ceramic bearing (swivel) | `51103` (17×30×9 mm) | 1 pc | Flat ceramic thrust bearing | ~$20.13 | [AliExpress](https://www.aliexpress.com/item/1005004924283394.html) |
-| Safety metal ring | M3 ID 15mm (or OD 20mm) | 1 pc | Welded 304/316 SS round ring | ~$1.77–$4.00 | [AliExpress (ID15)](https://www.aliexpress.com/item/1005005646746570.html) · [AliExpress (OD20)](https://www.aliexpress.com/item/1005006860012367.html) |
-| Swivel housing | 4.5 or 5mm loop, L 45mm | 1 pc | SLM 316L Stainless Steel | ~$17.41 | [JLC3DP](https://jlc3dp.com/) |
-| Swivel shaft | 4.5×17×3×9 | 1 pc | SLM 316L Stainless Steel | ~$17.70 | [JLC3DP](https://jlc3dp.com/) |
-| Swivel shaft retainer | — | 1 pc | SLS `1172Pro` Nylon | ~$1.43 | [JLC3DP](https://jlc3dp.com/) |
-| Swivel shaft cap (bottom stopper) | — | 1 pc | SLS `1172Pro` Nylon | ~$2.00 | [JLC3DP](https://jlc3dp.com/) |
-| Safety line end (stopper) | — | 1 pc | SLS `3201PA-F` Nylon | ~$1.43 | [JLC3DP](https://jlc3dp.com/) |
-| QR case | M4 or M6 bolt | 1 pc | SLS `1172Pro` Nylon | ~$12.27 | [JLC3DP](https://jlc3dp.com/) |
-| QR rope wheel | 6mm or 8mm spacer | 1 pc | SLS `3201PA-F` Nylon | ~$1.43 | [JLC3DP](https://jlc3dp.com/) |
-| Safety leash ring (laser option) | `.125"` Ti | 1 pc | Grade 5 Titanium Laser Cut | ~$10.42 | [SendCutSend](https://sendcutsend.com/) |
-| QR side shackle (M6 bolt) | Pin or no-pin version | 2 pc | Grade 5 Titanium (`.125"`) Laser Cut | ~$11.42–$11.99 | [SendCutSend](https://sendcutsend.com/) |
-| QR side claw (8mm spacer) | For M6 setup | 2 pc | Grade 5 Titanium (`.125"`) Laser Cut | ~$5.57 | [SendCutSend](https://sendcutsend.com/) |
-| QR mid claw (8mm spacer) | For M6 setup | 1 pc | Grade 5 Titanium (`.187"`) Laser Cut | ~$9.56 | [SendCutSend](https://sendcutsend.com/) |
-| QR side shackle (M4 bolt) | Pin or no-pin version | 2 pc | Grade 5 Titanium (`.125"`) Laser Cut | ~$10.13–$10.99 | [SendCutSend](https://sendcutsend.com/) |
-| QR side claw (6mm spacer) | For M4 setup | 2 pc | Grade 5 Titanium (`.125"`) Laser Cut | ~$4.71 | [SendCutSend](https://sendcutsend.com/) |
-| QR mid claw (6mm spacer) | For M4 setup | 1 pc | Grade 5 Titanium (`.187"`) Laser Cut | ~$8.14 | [SendCutSend](https://sendcutsend.com/) |
-| QR bungee | 2.5mm | ~1.14 ft | Paracord Planet shock cord | ~$1.20/ft | [Amazon.ca](https://www.amazon.ca/dp/B06XKXK98Z) |
-| QR bolt | M6 × 25mm (or M4) | 2 pc | Socket head Titanium screw | ~$0.73 | [AliExpress](https://www.aliexpress.com/item/1005007330019513.html) |
-| QR nut | M6 (or M4) | 2 pc | DIN 934 Titanium nut | ~$0.57 | [McMaster-Carr](https://www.mcmaster.com/catalog/130/3634/94150A335) |
-| QR titanium spacer tube | 8×1mm or 6×1mm | ~13–26 mm | Cut from 100mm Ti tube | ~$0.04–$0.05/mm | [AliExpress](https://www.aliexpress.com/item/1005004429547885.html) |
-| Quick release pin | 1/4" (6.35mm) × 1" | 1 pc | 316 SS drop-cam & spring pin (Amazon or AliExpress) | ~$2.00+ | [Amazon.ca](https://www.amazon.ca/dp/B07DF4BQH8) |
-
----
-
-## 4. Assembly & Drilling Tools (JLC3DP)
-
-| Item | Specs | Qty | Material | Unit Price (CAD) | Link |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| Carbon tube drilling jig | 22mm or 24mm | 1 pc | SLM 316L Stainless Steel | ~$17.13 | [JLC3DP](https://jlc3dp.com/) |
-| Drilling jig adapter | 22mm or 24mm | 2 pc | CBY Resin | ~$0.71 | [JLC3DP](https://jlc3dp.com/) |
-| Carbon tube alignment tool | 22mm or 24mm | 1 pc | CBY Resin | ~$2.85 | [JLC3DP](https://jlc3dp.com/) |
-
----
-
-## 5. Indicative Shipping & Total Cost Summary
-
-| Cost Component | Indicative Estimate (CAD) | Notes |
-| :--- | :--- | :--- |
-| **JLC3DP Shipping** | ~$21.41 | Global Standard Direct Line (~2 weeks) |
-| **SendCutSend Shipping** | ~$27.12 | Priority International UPS from USA |
-| **Complete Build Total** | **~$350 – $430 CAD** | Varies by variant (V7 vs V8), flying-line choice, spares, shipping, and local taxes (HST) |
+| QR 3D printed parts shipping | — | 1 pc | Shiping by JLC3D "Global Standard Direct Line" 2wk | ~$21.41 | [Shop](https://jlc3dp.com/) |
+| Laset cut parts shipping | — | 1 pc | Priority International UPS from USA | ~$27.12 | [Shop](https://sendcutsend.com/) |

@@ -94,20 +94,7 @@ List of parts to 3D print, we recommend using [https://jlc3dp.com](https://jlc3d
 
 #### Other parts
 
-| Item | Quantity | Details | Link |
-| --- | --- | --- | --- |
-| Carbon Tube | 1 | OD 22mm - ID 20 mm | [AliExpress](https://www.aliexpress.com/item/1005006772445126.html?spm=a2g0o.order_list.order_list_main.301.394e1802gatE3m) [[note](#annex---aliexpress)] |
-| Heat Shrink Tubing | 1 | OD 25mm - 1m thickness | [AliExpress](https://www.aliexpress.com/item/1005003672543021.html?spm=a2g0o.order_list.order_list_main.17.3b241802Iq3Un6) [[note](#annex---aliexpress)] |
-| ORing | 2 | OD 19mm ID 15mm, CS 2mm | [AliExpress](https://www.aliexpress.com/item/1005001460478918.html?spm=a2g0o.order_list.order_list_main.5.252e1802sT4wbP) [[note](#annex---aliexpress)] |
-| Bungee | 3ft | 2.5mm or other diameters (Amazon - Paracord Planet) | [Amazon](https://www.amazon.ca/gp/product/B06XKXK98Z/ref=ppx_yo_dt_b_search_asin_title?ie=UTF8&th=1&psc=1) |
-| Leader Line (red) | 6ft | Kingfisher Ropes 2.5mm Compact Braid Rope | [Fogh Marine](https://shop.foghmarine.com/compact-braid-25mm-rope.html) |
-| Leader Line (blue) | 6ft | Kingfisher Ropes 2.5mm Compact Braid Rope Red | [Fogh Marine](https://shop.foghmarine.com/compact-braid-25mm-rope.html) |
-| Metal rings (for adjustable leaders) - Stainless Steel | 2 | OD 9mm - ID 6mm | [AliExpress](https://www.aliexpress.com/item/1005003827310501.html?spm=a2g0o.order_list.order_list_main.91.56b01802ZyDELN) [[note](#annex---aliexpress)] |
-| Hex socket bolt (for center hole) - 316 Stainless Steel - DIN 912 | 2 | M2.5 - 12mm | [McMaster](https://www.mcmaster.com/92290A062/) |
-| Nut (for center hole) - 316 Stainless Steel - DIN 934 | 2 | M2.5 | [McMaster](https://www.mcmaster.com/94150A310/) |
-| Countersunk bolt (for bar ends) - 304 Stainless Steel - DIN 7991 | 8 | M2 - 18mm | [MacMaster](https://www.mcmaster.com/92125a101/) |
-| Nut (for bar ends) - 316 Stainless Steel - DIN 934 | 8 | M2 | [MacMaster](https://www.mcmaster.com/94150A305/) |
-| Whipping Twine (for line splicing) | 40m | 0.8mm | [Amazon](https://www.amazon.ca/dp/B08M25M796?ref=nb_sb_ss_w_as-reorder_k0_1_13&amp=&crid=1YG6P32AT41NK&amp=&sprefix=whipping+line) |
+For carbon tube, heat-shrink grip, O-rings, bolts, nuts, leader lines, bridle rings, and whipping twine, see **[Bill of Materials — Bar, Trim, Ropes & Flying Lines](bom.md#1-bar-trim-ropes--flying-lines)** (and use the [Interactive Rope Calculator](https://aniva.github.io/theperfectkitebar/docs/rope_calculator.html) for exact cut lengths).
 
 ## Assembly
 
@@ -228,9 +215,7 @@ List of parts to 3D print, we recommend using [https://jlc3dp.com](https://jlc3d
 
 #### Other parts
 
-| Item | Quantity | Details | Link |
-| --- | --- | --- | --- |
-| QR titanium spacer (tube) | 2x 13mm | OD 6mm - ID 4mm | [AlliExpress](https://www.aliexpress.com/item/1005004429547885.html?spm=a2g0o.productlist.main.1.2221XBv5XBv51B) [[note](#annex---aliexpress)] |
+For QR titanium spacer tubes, bolts/nuts, bungee, release pin, and SendCutSend laser-cut titanium parts, see **[Bill of Materials — Quick Release (QR) & Swivel](bom.md#2-quick-release-qr--swivel)**.
 
 ## Swivel assembly instructions
 
@@ -251,11 +236,7 @@ List of parts to 3D print, we recommend using [https://jlc3dp.com](https://jlc3d
 
 #### Other parts
 
-| Item | Quantity | Details | Link |
-| --- | --- | --- | --- |
-| Ceramic Bearing | 1 | t | [AlliExpress](https://www.aliexpress.com/item/1005004924283394.html?spm=a2g0o.order_list.order_list_main.23.56b01802ZyDELN) [[note](#annex---aliexpress)] |
-| Metal Ring for Safety | 1 | m3 ID15mm (M3 Heavy Duty Welded Round Rings 304 Stainless Steel Smooth Solid O Ring For Rigging Marine_ | [AlliExpress](https://www.aliexpress.com/item/1005005646746570.html?spm=a2g0o.detail.pcDetailTopMoreOtherSeller.4.3d452xY52xY5xe) [[note](#annex---aliexpress)] |
-| Safety line | 6ft | 2.5mm Marlow Excel D-12 Max SK78 Rope |  |
+For the `51103` ceramic bearing, welded safety ring, and 2.5mm SK78 safety line, see **[Bill of Materials — Quick Release (QR) & Swivel](bom.md#2-quick-release-qr--swivel)**.
 
 ## Assembly
 
@@ -359,27 +340,4 @@ Metal QR parts (shackle and claw) are laser-cut in Grade 5 Titanium via [SendCut
 
 ## Annex - FogMarine
 
-Sample Order from Fog Marine
-
-1. Racing Micro Cleat 1-6mm (1/32" - 1/4") Rope - clear
-2. Dyneema Chafe Cover XS (4–6mm) Black
-- 4ft × $1.65 = $6.60
-- Use: Cover over power line (for smoother handling)
-3. 4mm Marlow Excel D-12 Max SK78 Rope
-- 7ft × $2.20 = $15.40
-- Use: Power line
-4. 2.5mm Compact Braid Rope RED
-- 3ft × $0.80 = $2.40
-- Use: Pigtails on steering lines
-5. 2.5mm Compact Braid Rope BLUE
-- 3ft × $0.80 = $2.40
-- Use: Pigtails on steering lines
-6. 2.5mm Compact Braid Rope BLUE
-- 6ft × $1.10 = $6.60
-- Use: Leaders
-7. 2.5mm Compact Braid Rope RED
-- 6ft × $1.10 = $6.60
-- Use: Leaders
-8. 2.5mm Marlow Excel D-12 Max SK78 Rope
-- 15ft × $1.35 = $20.25
-- Use: Safety line and adjustable pigtails on front lines
+All ropes, chafe sleeve, and the Racing Micro Cleat can be sourced together from [Fogh Marine](https://shop.foghmarine.com/). See **[Bill of Materials — Bar, Trim, Ropes & Flying Lines](bom.md#1-bar-trim-ropes--flying-lines)** for exact SKUs, indicative CAD pricing, and product links (and use the [Interactive Rope Calculator](https://aniva.github.io/theperfectkitebar/docs/rope_calculator.html) to confirm cut lengths before ordering).
