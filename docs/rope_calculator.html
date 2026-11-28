@@ -909,17 +909,22 @@
                     <image href="../images/calculator/qr_case.png" x="394" y="684" width="72" height="47" preserveAspectRatio="xMidYMid meet"/>
                     <text x="386" y="711" class="hw-label" text-anchor="end">Quick Release</text>
 
-                    <!-- ROPES: STEERING LEADERS (Red, from outer Bar End J-horns upwards) -->
+                    <!-- ROPES: STEERING LEADERS (Red, passing through J-horn channel to bottom loop) -->
                     <g id="svg-leaders" class="svg-group" data-target="svg-leaders">
-                        <!-- Left Leader -->
-                        <path d="M 118 416 L 118 190" stroke="var(--rope-red)" stroke-width="3" stroke-linecap="round" class="rope-stroke"/>
-                        <circle cx="118" cy="186" r="5" fill="none" stroke="var(--rope-red)" stroke-width="2.2"/>
-                        <!-- Right Leader -->
-                        <path d="M 742 416 L 742 190" stroke="var(--rope-red)" stroke-width="3" stroke-linecap="round" class="rope-stroke"/>
-                        <circle cx="742" cy="186" r="5" fill="none" stroke="var(--rope-red)" stroke-width="2.2"/>
+                        <!-- Left Leader: external line + internal J-channel + bottom anchor loop -->
+                        <path d="M 134 190 L 134 418" stroke="var(--rope-red)" stroke-width="3" stroke-linecap="round" class="rope-stroke"/>
+                        <path d="M 134 418 L 140 470" stroke="var(--rope-red)" stroke-width="2.5" stroke-dasharray="4 3" stroke-opacity="0.8" stroke-linecap="round" class="rope-stroke"/>
+                        <ellipse cx="140" cy="477" rx="5" ry="7" fill="none" stroke="var(--rope-red)" stroke-width="2.4" class="rope-stroke"/>
+                        <circle cx="134" cy="186" r="5" fill="none" stroke="var(--rope-red)" stroke-width="2.2"/>
+
+                        <!-- Right Leader: external line + internal J-channel + bottom anchor loop -->
+                        <path d="M 726 190 L 726 418" stroke="var(--rope-red)" stroke-width="3" stroke-linecap="round" class="rope-stroke"/>
+                        <path d="M 726 418 L 720 470" stroke="var(--rope-red)" stroke-width="2.5" stroke-dasharray="4 3" stroke-opacity="0.8" stroke-linecap="round" class="rope-stroke"/>
+                        <ellipse cx="720" cy="477" rx="5" ry="7" fill="none" stroke="var(--rope-red)" stroke-width="2.4" class="rope-stroke"/>
+                        <circle cx="726" cy="186" r="5" fill="none" stroke="var(--rope-red)" stroke-width="2.2"/>
 
                         <!-- Leader Callout -->
-                        <line x1="742" y1="305" x2="685" y2="305" class="dim-line"/>
+                        <line x1="726" y1="305" x2="685" y2="305" class="dim-line"/>
                         <rect x="540" y="283" width="145" height="42" class="callout-pill"/>
                         <text x="612" y="299" class="callout-title" text-anchor="middle">Steering Leader (×2)</text>
                         <text x="612" y="316" class="callout-val" text-anchor="middle" id="svgLeaderVal">174.0 cm</text>
