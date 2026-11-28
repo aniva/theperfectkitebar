@@ -170,8 +170,10 @@ def main() -> None:
 
     renders = [
         # Bar End (OD 22mm, Variant 7): X horizontal, Z vertical, Y depth
-        ("bar_end_left.png", [(HW / "bar/carbon_tube_od22_id20mm/bar_end/leader_line_2.5mm/variant_7/bar-end_22-20_sls.stl", nylon_dark)], (0, 2, 1), True, False, 3.0),
-        ("bar_end_right.png", [(HW / "bar/carbon_tube_od22_id20mm/bar_end/leader_line_2.5mm/variant_7/bar-end_22-20_sls.stl", nylon_light)], (0, 2, 1), True, True, 3.0),
+        # Left bar end: flip_x=True so 100mm sleeve points RIGHT into the bar and J-horn is on the far LEFT
+        ("bar_end_left.png", [(HW / "bar/carbon_tube_od22_id20mm/bar_end/leader_line_2.5mm/variant_7/bar-end_22-20_sls.stl", nylon_dark)], (0, 2, 1), True, True, 3.0),
+        # Right bar end: flip_x=False so 100mm sleeve points LEFT into the bar and J-horn is on the far RIGHT
+        ("bar_end_right.png", [(HW / "bar/carbon_tube_od22_id20mm/bar_end/leader_line_2.5mm/variant_7/bar-end_22-20_sls.stl", nylon_light)], (0, 2, 1), True, False, 3.0),
         # Center Piece Variant 7 (SLS clamp): X horizontal, Y vertical, Z depth
         ("center_v7.png", [(HW / "bar/carbon_tube_od22_id20mm/bar_center_piece/variant_7/bar-center-piece_22_m2.5x12_sls.stl", nylon_dark)], (0, 1, 2), True, False, 3.5),
         # Center Piece Variant 8 (SLM titanium hub): X horizontal, Z vertical, Y depth
@@ -188,7 +190,7 @@ def main() -> None:
         ], (2, 0, 1), True, False, 3.5),
         ("trim_stopper.png", [
             (HW / "trim/sheeting_rope_4mm/cleat/variant_3/trim_stopper_4_mjf.stl", nylon_light),
-        ], (2, 0, 1), True, False, 3.5),
+        ], (2, 0, 1), False, False, 3.5),
         # V-Splitter: Y horizontal, Z vertical, X depth
         ("v_splitter.png", [
             (HW / "trim/sheeting_rope_4mm/front_line_1.4mm/v-splitter/variant_3/v-splitter_4x14_mjf.stl", mjf_grey),
