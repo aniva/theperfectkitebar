@@ -38,6 +38,8 @@ To build the bar to your target length, two **OD 22mm / ID 20mm** carbon fiber t
 
 ### Installed on Assembled Bar (Titanium SLM)
 
+> **Polishing Note:** Straight out of the SLM printer, the titanium part has a rough, matte finish and does **not** look this polished—the images below show the result after user polishing. Polishing the exterior is optional for visual appeal, **but polishing the inside of the center hole is mandatory** to reduce friction and wear on the sheeting line (inside its chafe sleeve).
+
 <table>
   <tr>
     <td><img src="variant_8/bar-center-piece_22-20_slm_installed_01.jpeg" alt="Variant 8 Titanium Hub Installed Side 1" width="320"></td>

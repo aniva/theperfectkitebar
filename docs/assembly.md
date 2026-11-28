@@ -152,6 +152,13 @@ Et voila
 
 ![Assembly step 22](../images/assembly/step_22.jpg)
 
+### Variant 8 — SLM Titanium Central Piece
+
+If you are building with the [Variant 8 Inline SLM Titanium Center-Hole Hub](../hardware/bar/carbon_tube_od22_id20mm/bar_center_piece/README.md#variant-8-inline-slm-titanium-center-hole-hub) (split 22mm OD / 20mm ID carbon tubes) instead of the Variant 7 snap-on clamp:
+
+- Drill both inner ends of the two carbon tube halves using the same 2mm bolt drilling jig used for the bar ends, and bolt them onto the titanium hub sleeves.
+- **Polishing (Important):** Straight out of the SLM printer, the titanium part has a rough, matte finish and does **not** look polished—the photos in the Variant 8 hardware page show user-polished parts. Polishing the outside is optional for visual appeal, **but polishing the inside of the center hole is mandatory** to reduce friction and wear on the sheeting line (inside its chafe sleeve).
+
 ## QR assembly instructions
 
 ### 4mm bolt - Variant 6
