@@ -3,26 +3,26 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TPKB Splicing & Sizing Calculator</title>
+    <title>TPKB Rigging & Splicing Calculator</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
             --bg-primary: #0b0f19;
-            --bg-secondary: #131c2e;
-            --bg-tertiary: #1e293b;
+            --bg-secondary: #121a2b;
+            --bg-tertiary: #1b263b;
             --accent: #6366f1;
-            --accent-glow: rgba(99, 102, 241, 0.15);
+            --accent-soft: rgba(99, 102, 241, 0.14);
             --text-primary: #f8fafc;
             --text-secondary: #94a3b8;
-            --border: #334155;
+            --border: #2c3a52;
             --success: #10b981;
-            --rope-blue: #3b82f6;
-            --rope-orange: #f97316;
-            --rope-red: #ef4444;
-            --rope-green: #10b981;
-            --glow-color: rgba(99, 102, 241, 0.6);
+            --rope-blue: #38bdf8;
+            --rope-chafe: #cbd5e1;
+            --rope-orange: #f59e0b;
+            --rope-red: #f43f5e;
+            --rope-purple: #a855f7;
         }
 
         * {
@@ -35,1311 +35,1245 @@
             font-family: 'Outfit', sans-serif;
             background-color: var(--bg-primary);
             color: var(--text-primary);
-            display: flex;
             min-height: 100vh;
-            overflow: hidden;
+            line-height: 1.45;
         }
 
-        /* 3-Column Layout */
-        .sidebar {
-            width: 360px;
-            background-color: var(--bg-secondary);
-            border-right: 1px solid var(--border);
-            padding: 1.5rem;
+        .app-shell {
+            max-width: 1520px;
+            margin: 0 auto;
+            padding: 1.25rem 1.5rem 2rem;
             display: flex;
             flex-direction: column;
-            gap: 1.25rem;
-            overflow-y: auto;
-            height: 100vh;
-            position: sticky;
-            top: 0;
-            flex-shrink: 0;
+            gap: 1.15rem;
         }
 
-        .main-content {
-            flex: 1;
-            padding: 2.5rem;
-            overflow-y: auto;
+        /* Top Header */
+        .top-header {
             display: flex;
-            flex-direction: column;
-            gap: 2rem;
-            height: 100vh;
-        }
-
-        .diagrams-column {
-            width: 400px;
-            background-color: var(--bg-secondary);
-            border-left: 1px solid var(--border);
-            padding: 1.5rem;
-            display: flex;
-            flex-direction: column;
-            gap: 1.5rem;
-            overflow-y: auto;
-            height: 100vh;
-            flex-shrink: 0;
-        }
-
-        /* Scrollbar Styling */
-        ::-webkit-scrollbar {
-            width: 6px;
-        }
-        ::-webkit-scrollbar-track {
-            background: rgba(0, 0, 0, 0.1);
-        }
-        ::-webkit-scrollbar-thumb {
-            background: var(--border);
-            border-radius: 3px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: var(--text-secondary);
-        }
-
-        /* Sidebar Elements */
-        .sidebar-header {
-            margin-bottom: 0.25rem;
-        }
-
-        .sidebar-header h2 {
-            font-size: 1.35rem;
-            font-weight: 700;
-            color: var(--text-primary);
-            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
             align-items: center;
-            gap: 0.5rem;
+            gap: 1rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 1px solid var(--border);
         }
 
-        .sidebar-header p {
-            font-size: 0.8rem;
+        .title-block h1 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            background: linear-gradient(135deg, #ffffff 0%, #94a3b8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .title-block p {
+            font-size: 0.86rem;
             color: var(--text-secondary);
-            margin-top: 0.25rem;
+            margin-top: 0.2rem;
         }
 
-        .reset-btn {
-            width: 100%;
-            padding: 0.65rem;
+        .header-actions {
+            display: flex;
+            gap: 0.6rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 0.55rem 0.95rem;
             background-color: var(--bg-tertiary);
             border: 1px solid var(--border);
             border-radius: 8px;
             color: var(--text-primary);
             font-family: inherit;
             font-weight: 600;
-            font-size: 0.85rem;
+            font-size: 0.84rem;
             cursor: pointer;
-            transition: background-color 0.2s, border-color 0.2s;
-            display: flex;
+            transition: background-color 0.2s, border-color 0.2s, transform 0.1s;
+            display: inline-flex;
             align-items: center;
-            justify-content: center;
-            gap: 0.5rem;
+            gap: 0.45rem;
         }
 
-        .reset-btn:hover {
-            background-color: #475569;
+        .btn:hover {
+            background-color: #293854;
             border-color: var(--text-secondary);
         }
 
-        .input-group {
+        .btn-primary {
+            background-color: rgba(99, 102, 241, 0.2);
+            border-color: rgba(99, 102, 241, 0.55);
+            color: #c7d2fe;
+        }
+
+        .btn-primary:hover {
+            background-color: rgba(99, 102, 241, 0.35);
+            border-color: var(--accent);
+        }
+
+        /* Top Controls Strip (Layout B) */
+        .controls-panel {
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1rem 1.15rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.85rem;
+        }
+
+        .controls-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 0.85rem;
+        }
+
+        .ctrl-box {
+            background-color: var(--bg-primary);
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            padding: 0.7rem 0.85rem;
             display: flex;
             flex-direction: column;
             gap: 0.4rem;
-            padding: 0.5rem;
-            border-radius: 8px;
-            transition: background-color 0.2s;
+            transition: border-color 0.2s, box-shadow 0.2s;
         }
 
-        .input-group:hover, .input-group.highlighted {
-            background-color: rgba(99, 102, 241, 0.05);
+        .ctrl-box:hover, .ctrl-box.highlighted {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 2px var(--accent-soft);
         }
 
-        .input-label-container {
+        .ctrl-top {
             display: flex;
             justify-content: space-between;
-            align-items: baseline;
+            align-items: center;
+            gap: 0.5rem;
         }
 
-        .input-label {
-            font-size: 0.825rem;
+        .ctrl-label {
+            font-size: 0.78rem;
             font-weight: 600;
             color: var(--text-secondary);
         }
 
-        .input-val-display {
-            font-size: 0.85rem;
-            font-weight: 600;
-            color: var(--accent);
+        .ctrl-val {
+            font-size: 0.86rem;
+            font-weight: 700;
+            color: #a5b4fc;
+            white-space: nowrap;
         }
 
-        .input-field-wrapper {
-            position: relative;
+        .ctrl-row {
             display: flex;
             align-items: center;
+            gap: 0.5rem;
         }
 
-        .input-field-wrapper input[type="number"],
-        .input-field-wrapper select {
-            width: 100%;
-            padding: 0.6rem 0.85rem;
-            background-color: var(--bg-primary);
+        .ctrl-row select,
+        .ctrl-row input[type="number"] {
+            background-color: var(--bg-secondary);
             border: 1px solid var(--border);
             border-radius: 6px;
             color: var(--text-primary);
             font-family: inherit;
-            font-size: 0.95rem;
+            font-size: 0.85rem;
             font-weight: 500;
+            padding: 0.35rem 0.55rem;
             outline: none;
-            transition: border-color 0.2s, box-shadow 0.2s;
-            appearance: none;
         }
 
-        .input-field-wrapper select {
-            cursor: pointer;
-            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%2394a3b8'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'/%3E%3C/svg%3E");
-            background-repeat: no-repeat;
-            background-position: right 0.85rem center;
-            background-size: 1rem;
-            padding-right: 2.25rem;
-        }
-
-        .input-field-wrapper input[type="number"]:focus,
-        .input-field-wrapper select:focus {
-            border-color: var(--accent);
-            box-shadow: 0 0 0 3px var(--accent-glow);
-        }
-
-        .input-unit {
-            position: absolute;
-            right: 0.85rem;
-            color: var(--text-secondary);
-            font-size: 0.8rem;
-            font-weight: 600;
-            pointer-events: none;
-        }
-
-        .input-slider {
-            -webkit-appearance: none;
+        .ctrl-row select {
             width: 100%;
+            cursor: pointer;
+        }
+
+        .ctrl-row input[type="number"] {
+            width: 68px;
+            text-align: right;
+            flex-shrink: 0;
+        }
+
+        .ctrl-row input[type="range"] {
+            flex: 1;
+            -webkit-appearance: none;
             height: 4px;
             border-radius: 2px;
             background: var(--border);
             outline: none;
-            margin-top: 0.15rem;
         }
 
-        .input-slider::-webkit-slider-thumb {
+        .ctrl-row input[type="range"]::-webkit-slider-thumb {
             -webkit-appearance: none;
-            appearance: none;
             width: 14px;
             height: 14px;
             border-radius: 50%;
             background: var(--accent);
             cursor: pointer;
-            transition: transform 0.1s;
         }
 
-        .input-slider::-webkit-slider-thumb:hover {
-            transform: scale(1.25);
-        }
-
-        .constants-section {
-            background-color: var(--bg-primary);
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            padding: 0.85rem;
-            margin-top: 0.5rem;
-        }
-
-        .constants-title {
+        .ctrl-hint {
             font-size: 0.7rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
             color: var(--text-secondary);
-            margin-bottom: 0.4rem;
-            display: flex;
-            justify-content: space-between;
         }
 
-        .constant-row {
-            display: flex;
-            justify-content: space-between;
-            font-size: 0.75rem;
-            color: var(--text-secondary);
-            padding: 0.2rem 0;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.02);
+        details.advanced-drawer {
+            border-top: 1px dashed var(--border);
+            padding-top: 0.65rem;
         }
 
-        .constant-row:hover {
-            background-color: rgba(99, 102, 241, 0.05);
-            color: var(--text-primary);
-        }
-
-        .constant-row:last-child {
-            border-bottom: none;
-        }
-
-        .constant-name {
-            font-weight: 500;
-        }
-
-        .constant-val {
+        details.advanced-drawer summary {
+            cursor: pointer;
+            font-size: 0.82rem;
             font-weight: 600;
+            color: var(--text-secondary);
+            user-select: none;
+        }
+
+        details.advanced-drawer summary:hover {
             color: var(--text-primary);
         }
 
-        /* Middle Column - Results */
-        .main-header h1 {
-            font-size: 1.8rem;
-            font-weight: 700;
-            letter-spacing: -0.025em;
-            margin-bottom: 0.4rem;
-            background: linear-gradient(135deg, #fff 0%, var(--text-secondary) 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .main-header p {
-            color: var(--text-secondary);
-            font-size: 0.9rem;
-            line-height: 1.5;
-        }
-
-        .calc-card {
-            background-color: var(--bg-secondary);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 1.75rem;
-            display: flex;
-            flex-direction: column;
-            gap: 1.15rem;
-            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
-            position: relative;
-            overflow: hidden;
-            transition: border-color 0.3s, box-shadow 0.3s;
-        }
-
-        .calc-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 4px;
-            height: 100%;
-            background-color: var(--accent);
-        }
-
-        .calc-card.highlighted {
-            border-color: var(--accent);
-            box-shadow: 0 0 15px rgba(99, 102, 241, 0.2);
-        }
-
-        .card-header h3 {
-            font-size: 1.05rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-            color: var(--text-primary);
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            flex-wrap: wrap;
-        }
-
-        .section-badge {
-            font-size: 0.65rem;
-            font-weight: 700;
-            background-color: rgba(99, 102, 241, 0.1);
-            border: 1px solid rgba(99, 102, 241, 0.4);
-            color: #a5b4fc;
-            padding: 0.15rem 0.45rem;
-            border-radius: 4px;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-        }
-
-        .card-header p {
-            color: var(--text-secondary);
-            font-size: 0.825rem;
-            margin-top: 0.25rem;
-        }
-
-        .results-container {
+        .advanced-body {
+            margin-top: 0.75rem;
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
             gap: 0.85rem;
         }
 
-        .result-tile {
+        .const-card {
             background-color: var(--bg-primary);
             border: 1px solid var(--border);
-            border-radius: 10px;
-            padding: 1.15rem;
+            border-radius: 9px;
+            padding: 0.75rem 0.9rem;
+            font-size: 0.78rem;
+        }
+
+        .const-card h4 {
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: #a5b4fc;
+            margin-bottom: 0.4rem;
+        }
+
+        .const-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.18rem 0;
+            color: var(--text-secondary);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+        }
+
+        .const-row:last-child {
+            border-bottom: none;
+        }
+
+        .const-row strong {
+            color: var(--text-primary);
+        }
+
+        /* Main Workspace: Cut List Left + Interactive Schematic Right */
+        .workspace {
+            display: grid;
+            grid-template-columns: 420px 1fr;
+            gap: 1.25rem;
+            align-items: start;
+        }
+
+        @media (max-width: 1080px) {
+            .workspace {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .cutlist-col {
             display: flex;
             flex-direction: column;
-            gap: 0.2rem;
-            transition: border-color 0.3s, box-shadow 0.3s;
-            cursor: pointer;
+            gap: 0.9rem;
         }
 
-        .result-tile:hover, .result-tile.highlighted {
-            border-color: var(--accent);
-            box-shadow: 0 0 8px rgba(99, 102, 241, 0.15);
-        }
-
-        .result-label {
-            font-size: 0.725rem;
-            font-weight: 600;
-            color: var(--text-secondary);
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-        }
-
-        .result-value-row {
-            display: flex;
-            align-items: baseline;
-            gap: 0.3rem;
-        }
-
-        .result-value {
-            font-size: 1.6rem;
-            font-weight: 700;
-            color: var(--text-primary);
-        }
-
-        .result-unit {
-            font-size: 0.85rem;
-            font-weight: 600;
-            color: var(--accent);
-        }
-
-        .result-value-alt {
-            font-size: 0.8rem;
-            color: var(--text-secondary);
-            margin-top: 0.15rem;
-        }
-
-        .formula-box {
-            background-color: rgba(0, 0, 0, 0.2);
-            border: 1px dashed var(--border);
-            border-radius: 6px;
-            padding: 0.8rem;
-            font-family: monospace;
-            font-size: 0.775rem;
-            color: var(--text-secondary);
-            line-height: 1.4;
-        }
-
-        .formula-title {
-            font-size: 0.7rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-            color: var(--accent);
-            margin-bottom: 0.25rem;
-        }
-
-        .guidance-box {
-            background-color: rgba(16, 185, 129, 0.04);
-            border: 1px solid rgba(16, 185, 129, 0.2);
-            border-radius: 10px;
-            padding: 1.15rem;
-            display: flex;
-            gap: 0.75rem;
-        }
-
-        .guidance-icon {
-            font-size: 1.25rem;
-            color: var(--success);
-            line-height: 1;
-        }
-
-        .guidance-text h4 {
-            font-size: 0.875rem;
-            font-weight: 600;
-            color: var(--text-primary);
-            margin-bottom: 0.25rem;
-        }
-
-        .guidance-text p {
-            font-size: 0.825rem;
-            color: var(--text-secondary);
-            line-height: 1.4;
-        }
-
-        /* Right Column - Diagrams */
-        .diagram-section {
-            background-color: var(--bg-primary);
+        .section-card {
+            background-color: var(--bg-secondary);
             border: 1px solid var(--border);
             border-radius: 12px;
-            padding: 1.25rem;
+            padding: 1.05rem;
             display: flex;
             flex-direction: column;
             gap: 0.75rem;
-            transition: border-color 0.3s;
         }
 
-        .diagram-section.highlighted {
-            border-color: var(--accent);
-            box-shadow: 0 0 12px rgba(99, 102, 241, 0.15);
+        .section-title {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.5rem;
         }
 
-        .diagram-title {
-            font-size: 0.8rem;
+        .section-title h2 {
+            font-size: 0.95rem;
             font-weight: 700;
             text-transform: uppercase;
-            letter-spacing: 0.05em;
-            color: var(--text-secondary);
-            border-bottom: 1px solid var(--border);
-            padding-bottom: 0.4rem;
+            letter-spacing: 0.04em;
         }
 
-        .diagram-container {
-            width: 100%;
+        .badge {
+            font-size: 0.68rem;
+            font-weight: 700;
+            background-color: var(--accent-soft);
+            border: 1px solid rgba(99, 102, 241, 0.4);
+            color: #c7d2fe;
+            padding: 0.15rem 0.5rem;
+            border-radius: 999px;
+        }
+
+        .cut-item {
+            background-color: var(--bg-primary);
+            border: 1px solid var(--border);
+            border-left: 4px solid var(--border);
+            border-radius: 9px;
+            padding: 0.75rem 0.9rem;
+            cursor: pointer;
+            transition: border-color 0.2s, box-shadow 0.2s, transform 0.15s;
             display: flex;
+            justify-content: space-between;
             align-items: center;
-            justify-content: center;
-            background-color: rgba(0, 0, 0, 0.15);
-            border-radius: 8px;
-            padding: 0.5rem;
+            gap: 0.75rem;
         }
 
-        .diagram-container svg {
+        .cut-item.color-blue { border-left-color: var(--rope-blue); }
+        .cut-item.color-chafe { border-left-color: var(--rope-chafe); }
+        .cut-item.color-orange { border-left-color: var(--rope-orange); }
+        .cut-item.color-red { border-left-color: var(--rope-red); }
+        .cut-item.color-purple { border-left-color: var(--rope-purple); }
+
+        .cut-item:hover,
+        .cut-item.highlighted {
+            border-color: var(--accent);
+            box-shadow: 0 0 12px var(--accent-soft);
+            transform: translateX(2px);
+        }
+
+        .cut-info {
+            display: flex;
+            flex-direction: column;
+            gap: 0.15rem;
+        }
+
+        .cut-name {
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .cut-sub {
+            font-size: 0.74rem;
+            color: var(--text-secondary);
+        }
+
+        .cut-measure {
+            text-align: right;
+            flex-shrink: 0;
+        }
+
+        .cut-cm {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .cut-cm span {
+            font-size: 0.78rem;
+            color: #a5b4fc;
+            font-weight: 600;
+        }
+
+        .cut-ft {
+            font-size: 0.73rem;
+            color: var(--text-secondary);
+        }
+
+        /* Schematic Column */
+        .schematic-col {
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1rem 1.15rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.85rem;
+            position: sticky;
+            top: 1rem;
+        }
+
+        .diagram-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.65rem;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 0.7rem;
+        }
+
+        .tab-group {
+            display: inline-flex;
+            background-color: var(--bg-primary);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 0.2rem;
+            gap: 0.2rem;
+        }
+
+        .tab-btn {
+            padding: 0.42rem 0.85rem;
+            border: none;
+            border-radius: 6px;
+            background: transparent;
+            color: var(--text-secondary);
+            font-family: inherit;
+            font-size: 0.82rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s, color 0.2s;
+        }
+
+        .tab-btn.active {
+            background-color: var(--accent);
+            color: #ffffff;
+        }
+
+        .legend-strip {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            font-size: 0.74rem;
+            color: var(--text-secondary);
+        }
+
+        .legend-dot {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+        }
+
+        .swatch {
+            width: 12px;
+            height: 4px;
+            border-radius: 2px;
+            display: inline-block;
+        }
+
+        .svg-stage {
+            background-color: #090d16;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 0.5rem;
+            width: 100%;
+            overflow: hidden;
+        }
+
+        .svg-stage svg {
             width: 100%;
             height: auto;
-            max-height: 380px;
+            display: block;
         }
 
-        /* Interactive SVG Elements */
-        .schematic-item {
-            transition: stroke 0.3s, stroke-width 0.3s, fill 0.3s, opacity 0.3s, filter 0.3s;
+        .hidden {
+            display: none !important;
         }
 
-        .schematic-item.interactive {
+        /* SVG Interactive Styling */
+        .svg-group {
             cursor: pointer;
+            transition: opacity 0.2s, filter 0.2s;
         }
 
-        .label-bg {
-            fill: var(--bg-primary);
-            stroke: var(--border);
-            stroke-width: 1px;
-            rx: 4px;
+        .svg-stage.dimmed .svg-group:not(.highlighted) {
+            opacity: 0.32;
         }
 
-        .label-text {
-            fill: var(--text-secondary);
-            font-family: inherit;
+        .svg-group.highlighted .rope-stroke {
+            filter: drop-shadow(0 0 8px currentColor);
+        }
+
+        .callout-pill {
+            fill: #121a2b;
+            stroke: #3b4b68;
+            stroke-width: 1.2;
+            rx: 5;
+        }
+
+        .svg-group.highlighted .callout-pill {
+            fill: #1e1b4b;
+            stroke: #818cf8;
+            stroke-width: 2;
+        }
+
+        .callout-title {
+            fill: #cbd5e1;
+            font-family: 'Outfit', sans-serif;
             font-size: 11px;
+            font-weight: 600;
+        }
+
+        .callout-val {
+            fill: #ffffff;
+            font-family: 'Outfit', sans-serif;
+            font-size: 12.5px;
             font-weight: 700;
-            text-anchor: middle;
-            dominant-baseline: middle;
         }
 
-        /* Hover Glow Styles */
-        .highlighted .schematic-item.rope-blue,
-        .schematic-item.rope-blue:hover {
-            stroke: #60a5fa !important;
-            stroke-width: 5px !important;
-            filter: drop-shadow(0 0 6px rgba(96, 165, 250, 0.8));
+        .hw-label {
+            fill: #94a3b8;
+            font-family: 'Outfit', sans-serif;
+            font-size: 10.5px;
+            font-weight: 600;
+            letter-spacing: 0.03em;
         }
 
-        .highlighted .schematic-item.rope-orange,
-        .schematic-item.rope-orange:hover {
-            stroke: #fb923c !important;
-            stroke-width: 5px !important;
-            filter: drop-shadow(0 0 6px rgba(251, 146, 60, 0.8));
+        .dim-line {
+            stroke: #64748b;
+            stroke-width: 1.2;
         }
 
-        .highlighted .schematic-item.rope-red,
-        .schematic-item.rope-red:hover {
-            stroke: #f87171 !important;
-            stroke-width: 5px !important;
-            filter: drop-shadow(0 0 6px rgba(248, 113, 113, 0.8));
-        }
-
-        .highlighted .schematic-item.rope-green,
-        .schematic-item.rope-green:hover {
-            stroke: #34d399 !important;
-            stroke-width: 4px !important;
-            filter: drop-shadow(0 0 6px rgba(52, 211, 153, 0.8));
-        }
-
-        .highlighted .schematic-item.hardware-fill,
-        .schematic-item.hardware-fill:hover {
-            fill: var(--accent) !important;
-            stroke: var(--text-primary) !important;
-            filter: drop-shadow(0 0 5px var(--glow-color));
-        }
-
-        .highlighted .label-bg {
-            stroke: var(--accent) !important;
-            fill: var(--accent-glow) !important;
-        }
-
-        .highlighted .label-text {
-            fill: var(--text-primary) !important;
+        .svg-group.highlighted .dim-line {
+            stroke: #a5b4fc;
+            stroke-width: 1.8;
         }
     </style>
 </head>
 <body>
+<div class="app-shell">
 
-    <!-- 1. LEFT COLUMN: inputs & constants -->
-    <div class="sidebar">
-        <div class="sidebar-header">
-            <h2>⚙️ System Inputs</h2>
-            <p>Adjustable & Fixed Specs</p>
+    <!-- Header -->
+    <header class="top-header">
+        <div class="title-block">
+            <h1>TPKB Rigging &amp; Splicing Calculator</h1>
+            <p>Pulley-free routing: QR → Swivel → Bar Center → Cleat Base → V-Splitter → Back to Cleat &amp; Trim Knob (straight safety line, no bungee)</p>
         </div>
-
-        <button class="reset-btn" id="resetBtn">🔄 Reset to Defaults</button>
-
-        <!-- Changeable: Desired Throw -->
-        <div class="input-group" id="group-throw">
-            <div class="input-label-container">
-                <span class="input-label">Desired Throw (A1)</span>
-                <span class="input-val-display" id="desiredThrowVal">65 cm</span>
-            </div>
-            <div class="input-field-wrapper">
-                <input type="number" id="desiredThrow" value="65" min="40" max="70" step="1">
-                <span class="input-unit">cm</span>
-            </div>
-            <input type="range" class="input-slider" id="desiredThrowSlider" min="40" max="70" value="65">
+        <div class="header-actions">
+            <button class="btn btn-primary" id="copyListBtn">📋 Copy Cut List</button>
+            <button class="btn" id="resetBtn">🔄 Reset Defaults</button>
         </div>
+    </header>
 
-        <!-- Changeable: Depower Move -->
-        <div class="input-group" id="group-move">
-            <div class="input-label-container">
-                <span class="input-label">Depower Move [Cleat to Block] (B7)</span>
-                <span class="input-val-display" id="depowerMoveVal">25 cm</span>
-            </div>
-            <div class="input-field-wrapper">
-                <input type="number" id="depowerMove" value="25" min="10" max="50" step="1">
-                <span class="input-unit">cm</span>
-            </div>
-            <input type="range" class="input-slider" id="depowerMoveSlider" min="10" max="50" value="25">
-        </div>
-
-        <!-- Changeable: Bar Outer Diameter (B1) -->
-        <div class="input-group" id="group-diameter">
-            <div class="input-label-container">
-                <span class="input-label">Bar Outer Diameter (B1)</span>
-            </div>
-            <div class="input-field-wrapper">
-                <select id="outerDiameter">
-                    <option value="22">22 mm (uses 2.5mm rope)</option>
-                    <option value="24" selected>24 mm (uses 3.0mm rope)</option>
-                </select>
-            </div>
-        </div>
-
-        <!-- Changeable: General Splicing Shrinkage -->
-        <div class="input-group" id="group-shrinkage">
-            <div class="input-label-container">
-                <span class="input-label">Splicing Shrinkage</span>
-                <span class="input-val-display" id="splicingShrinkageVal">20 %</span>
-            </div>
-            <div class="input-field-wrapper">
-                <input type="number" id="splicingShrinkage" value="20" min="10" max="30" step="1">
-                <span class="input-unit">%</span>
-            </div>
-            <input type="range" class="input-slider" id="splicingShrinkageSlider" min="10" max="30" value="20">
-        </div>
-
-        <!-- Changeable: General Bury Ratio -->
-        <div class="input-group" id="group-bury-ratio">
-            <div class="input-label-container">
-                <span class="input-label">Splicing Bury Ratio</span>
-                <span class="input-val-display" id="buryRatioVal">50 x</span>
-            </div>
-            <div class="input-field-wrapper">
-                <input type="number" id="buryRatio" value="50" min="40" max="60" step="1">
-                <span class="input-unit">x</span>
-            </div>
-            <input type="range" class="input-slider" id="buryRatioSlider" min="40" max="60" value="50">
-        </div>
-
-        <!-- Changeable: Leader Adjustment -->
-        <div class="input-group" id="group-leader-adj">
-            <div class="input-label-container">
-                <span class="input-label">Leader Line Adjustment (C2)</span>
-                <span class="input-val-display" id="leaderAdjustmentVal">30 cm</span>
-            </div>
-            <div class="input-field-wrapper">
-                <input type="number" id="leaderAdjustment" value="30" min="20" max="50" step="1">
-                <span class="input-unit">cm</span>
-            </div>
-            <input type="range" class="input-slider" id="leaderAdjustmentSlider" min="20" max="50" value="30">
-        </div>
-
-        <!-- Changeable: Power Pigtail Adjustment -->
-        <div class="input-group" id="group-power-adj">
-            <div class="input-label-container">
-                <span class="input-label">Power Pigtail Adjustment</span>
-                <span class="input-val-display" id="powerAdjustmentVal">20 cm</span>
-            </div>
-            <div class="input-field-wrapper">
-                <input type="number" id="powerAdjustment" value="20" min="10" max="30" step="1">
-                <span class="input-unit">cm</span>
-            </div>
-            <input type="range" class="input-slider" id="powerAdjustmentSlider" min="10" max="30" value="20">
-            <p style="font-size: 0.7rem; color: var(--text-secondary); margin-top: 0.15rem;">Finished length (C4) must be at least 20cm longer than this.</p>
-        </div>
-
-        <!-- Changeable: Pigtail Finished Length -->
-        <div class="input-group" id="group-pigtail-len">
-            <div class="input-label-container">
-                <span class="input-label">Pigtail Finished Length (C4)</span>
-                <span class="input-val-display" id="pigtailFinishedLengthVal">40 cm</span>
-            </div>
-            <div class="input-field-wrapper">
-                <input type="number" id="pigtailFinishedLength" value="40" min="30" max="50" step="1">
-                <span class="input-unit">cm</span>
-            </div>
-            <input type="range" class="input-slider" id="pigtailFinishedLengthSlider" min="30" max="50" value="40">
-            <p style="font-size: 0.7rem; color: var(--text-secondary); margin-top: 0.15rem;">Must be at least 20cm longer than Power Adjustment.</p>
-        </div>
-
-        <!-- FIXED PARAMETERS -->
-        <div class="constants-section">
-            <div class="constants-title">
-                <span>Group A Parameters</span>
-                <span>Value</span>
-            </div>
-            <div class="constant-row" id="row-sheeting-diam">
-                <span class="constant-name">Sheeting Rope Diam. (A2)</span>
-                <span class="constant-val">0.4 cm (4.0mm)</span>
-            </div>
-            <div class="constant-row" id="row-loop-len">
-                <span class="constant-name">Sheeting Splice Loop (A3)</span>
-                <span class="constant-val">4 cm</span>
-            </div>
-            <div class="constant-row" id="row-tail">
-                <span class="constant-name">Depower Line Tail (A4)</span>
-                <span class="constant-val">9 cm</span>
-            </div>
-            <div class="constant-row" id="row-sleeve-fit">
-                <span class="constant-name">Chafe Sleeve Size</span>
-                <span class="constant-val">ID 4-6mm</span>
-            </div>
-
-            <div class="constants-title" style="margin-top: 0.85rem; border-top: 1px dashed var(--border); padding-top: 0.6rem;">
-                <span>Group B Parameters</span>
-                <span>Value</span>
-            </div>
-            <div class="constant-row" id="row-cleat-len">
-                <span class="constant-name">Cleat Length (B2)</span>
-                <span class="constant-val">6 cm</span>
-            </div>
-            <div class="constant-row" id="row-cleat-wid">
-                <span class="constant-name">Cleat Width (B3)</span>
-                <span class="constant-val">1 cm</span>
-            </div>
-            <div class="constant-row" id="row-holes">
-                <span class="constant-name">Cleat Holes (B4)</span>
-                <span class="constant-val">4</span>
-            </div>
-            <div class="constant-row" id="row-block-diam">
-                <span class="constant-name">Upper Block Diam. (B5)</span>
-                <span class="constant-val">1 cm</span>
-            </div>
-            <div class="constant-row" id="row-block-height">
-                <span class="constant-name">Upper Block Height (B6)</span>
-                <span class="constant-val">2.5 cm</span>
-            </div>
-            <div class="constant-row" id="row-ratio">
-                <span class="constant-name">Depower Ratio (B8)</span>
-                <span class="constant-val">1/2 (2:1)</span>
-            </div>
-
-            <div class="constants-title" style="margin-top: 0.85rem; border-top: 1px dashed var(--border); padding-top: 0.6rem;">
-                <span>Group C Parameters</span>
-                <span>Value</span>
-            </div>
-            <div class="constant-row" id="row-leader-loop-bottom">
-                <span class="constant-name">Leader Splice Loop Bottom</span>
-                <span class="constant-val">3.5 cm</span>
-            </div>
-            <div class="constant-row" id="row-leader-loop-top">
-                <span class="constant-name">Leader Splice Loop Top</span>
-                <span class="constant-val">2.5 cm</span>
-            </div>
-            <div class="constant-row" id="row-pigtail-loop">
-                <span class="constant-name">Pigtail Loop Length</span>
-                <span class="constant-val">3.5 cm</span>
-            </div>
-            <div class="constant-row" id="row-pigtail-knot">
-                <span class="constant-name">Pigtail Loop Knot Length</span>
-                <span class="constant-val">4 cm</span>
-            </div>
-        </div>
-    </div>
-
-    <!-- 2. MIDDLE COLUMN: calculation outputs -->
-    <div class="main-content">
-        <div class="main-header">
-            <h1>TPKB Rigging & Splicing Calculator</h1>
-            <p>Unified dimensions calculator for sheeting lines, safety cores, steering leaders, and pigtails. Hover over values to view them in the right-side diagrams.</p>
-        </div>
-
-        <div style="display: flex; flex-direction: column; gap: 1.5rem;">
-            
-            <!-- Card 1: Sheeting & Chafe Sleeve -->
-            <div class="calc-card" id="card-sheeting">
-                <div class="card-header">
-                    <h3>Sheeting Line & Chafe Sleeve <span class="section-badge">Group A, B</span></h3>
-                    <p>Calculates required rope length for the 4.0mm sheeting line and protective sleeve.</p>
+    <!-- Top Controls Bar (Layout B) -->
+    <section class="controls-panel" aria-label="Rigging Configuration">
+        <div class="controls-grid">
+            <div class="ctrl-box" id="ctrl-bar">
+                <div class="ctrl-top">
+                    <span class="ctrl-label">Bar Tube &amp; Center Piece</span>
+                    <span class="ctrl-val" id="ropeDiaDisplay">24 mm / 3.0mm</span>
                 </div>
-                <div class="results-container">
-                    <div class="result-tile" id="tile-sheeting-raw">
-                        <span class="result-label">Sheeting Line Required Rope Length</span>
-                        <div class="result-value-row">
-                            <span class="result-value" id="sheetingRawVal">185.5</span>
-                            <span class="result-unit">cm</span>
-                        </div>
-                        <span class="result-value-alt" id="sheetingRawValFt">6.09 ft</span>
+                <div class="ctrl-row">
+                    <select id="outerDiameter">
+                        <option value="22">22 mm OD (uses 2.5mm lines)</option>
+                        <option value="24" selected>24 mm OD (uses 3.0mm lines)</option>
+                    </select>
+                </div>
+                <div class="ctrl-row">
+                    <select id="centerVariant">
+                        <option value="v7" selected>Center: Variant 7 (SLS Clamp)</option>
+                        <option value="v8">Center: Variant 8 (SLM Titanium Hub)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="ctrl-box" id="ctrl-throw">
+                <div class="ctrl-top">
+                    <span class="ctrl-label">Desired Throw (A1)</span>
+                    <span class="ctrl-val" id="desiredThrowVal">65 cm</span>
+                </div>
+                <div class="ctrl-row">
+                    <input type="range" id="desiredThrowSlider" min="40" max="70" value="65">
+                    <input type="number" id="desiredThrow" min="40" max="70" value="65">
+                </div>
+                <span class="ctrl-hint">Bar travel from Swivel to Cleat Base</span>
+            </div>
+
+            <div class="ctrl-box" id="ctrl-move">
+                <div class="ctrl-top">
+                    <span class="ctrl-label">Depower Move (Cleat → V-Splitter)</span>
+                    <span class="ctrl-val" id="depowerMoveVal">25 cm</span>
+                </div>
+                <div class="ctrl-row">
+                    <input type="range" id="depowerMoveSlider" min="10" max="50" value="25">
+                    <input type="number" id="depowerMove" min="10" max="50" value="25">
+                </div>
+                <span class="ctrl-hint">2:1 trim travel between Cleat &amp; V-Splitter</span>
+            </div>
+
+            <div class="ctrl-box" id="ctrl-leader-adj">
+                <div class="ctrl-top">
+                    <span class="ctrl-label">Leader Adjustment (C2)</span>
+                    <span class="ctrl-val" id="leaderAdjustmentVal">30 cm</span>
+                </div>
+                <div class="ctrl-row">
+                    <input type="range" id="leaderAdjustmentSlider" min="20" max="50" value="30">
+                    <input type="number" id="leaderAdjustment" min="20" max="50" value="30">
+                </div>
+                <span class="ctrl-hint">Adjustable steering leader span</span>
+            </div>
+
+            <div class="ctrl-box" id="ctrl-power-adj">
+                <div class="ctrl-top">
+                    <span class="ctrl-label">Power Pigtail Adjustment</span>
+                    <span class="ctrl-val" id="powerAdjustmentVal">20 cm</span>
+                </div>
+                <div class="ctrl-row">
+                    <input type="range" id="powerAdjustmentSlider" min="10" max="30" value="20">
+                    <input type="number" id="powerAdjustment" min="10" max="30" value="20">
+                </div>
+                <span class="ctrl-hint">C4 stays ≥ 20 cm longer than this</span>
+            </div>
+
+            <div class="ctrl-box" id="ctrl-pigtail-len">
+                <div class="ctrl-top">
+                    <span class="ctrl-label">Pigtail Finished Length (C4)</span>
+                    <span class="ctrl-val" id="pigtailFinishedLengthVal">40 cm</span>
+                </div>
+                <div class="ctrl-row">
+                    <input type="range" id="pigtailFinishedLengthSlider" min="30" max="50" value="40">
+                    <input type="number" id="pigtailFinishedLength" min="30" max="50" value="40">
+                </div>
+                <span class="ctrl-hint">Must be ≥ Power Adjustment + 20 cm</span>
+            </div>
+        </div>
+
+        <details class="advanced-drawer">
+            <summary>Splicing Ratios &amp; Fixed Hardware Constants</summary>
+            <div class="advanced-body">
+                <div class="ctrl-box" id="ctrl-shrink">
+                    <div class="ctrl-top">
+                        <span class="ctrl-label">Splicing Shrinkage</span>
+                        <span class="ctrl-val" id="splicingShrinkageVal">20 %</span>
                     </div>
-                    <div class="result-tile" id="tile-chafe-cut">
-                        <span class="result-label">Chafe Sleeve Required Length</span>
-                        <div class="result-value-row">
-                            <span class="result-value" id="chafeCutVal">97.0</span>
-                            <span class="result-unit">cm</span>
-                        </div>
-                        <span class="result-value-alt" id="chafeCutValFt">3.18 ft</span>
+                    <div class="ctrl-row">
+                        <input type="range" id="splicingShrinkageSlider" min="10" max="30" value="20">
+                        <input type="number" id="splicingShrinkage" min="10" max="30" value="20">
                     </div>
                 </div>
-                <div class="formula-box">
-                    <div class="formula-title">Mathematical Formulas</div>
-                    <div>Sheeting Required Rope Length = (Throw × 2) + (Depower Move / Depower Ratio) + Line Tail + Splice Loop + Block Height - 10 cm</div>
-                    <div style="margin-top: 0.25rem;">Chafe Sleeve Required Length = Throw + Depower Move + Splice Loop + 3 cm</div>
+
+                <div class="ctrl-box" id="ctrl-bury">
+                    <div class="ctrl-top">
+                        <span class="ctrl-label">Splicing Bury Ratio</span>
+                        <span class="ctrl-val" id="buryRatioVal">50 x</span>
+                    </div>
+                    <div class="ctrl-row">
+                        <input type="range" id="buryRatioSlider" min="40" max="60" value="50">
+                        <input type="number" id="buryRatio" min="40" max="60" value="50">
+                    </div>
+                </div>
+
+                <div class="const-card">
+                    <h4>Fixed Sheeting &amp; Trim Specs</h4>
+                    <div class="const-row"><span>Sheeting Rope (A2)</span><strong>4.0 mm Dyneema</strong></div>
+                    <div class="const-row"><span>Chafe Sleeve</span><strong>ID 4–6 mm Dyneema</strong></div>
+                    <div class="const-row"><span>Sheeting Splice Loop (A3)</span><strong>4.0 cm</strong></div>
+                    <div class="const-row"><span>Trim Tail &amp; Knob (A4)</span><strong>9.0 cm</strong></div>
+                    <div class="const-row"><span>Trim Advantage</span><strong>2:1 (Cleat ↔ V-Splitter)</strong></div>
+                </div>
+
+                <div class="const-card">
+                    <h4>Fixed Pigtail &amp; Leader Specs</h4>
+                    <div class="const-row"><span>Leader Loop (Bottom / Top)</span><strong>3.5 cm / 2.5 cm</strong></div>
+                    <div class="const-row"><span>Pigtail Loop Length</span><strong>3.5 cm</strong></div>
+                    <div class="const-row"><span>Pigtail Loop Knot Length</span><strong>4.0 cm</strong></div>
+                    <div class="const-row"><span>Safety Line Routing</span><strong>Straight w/ Metal Ring</strong></div>
+                    <div class="const-row"><span>Calculated Bury Length</span><strong id="buryCalcDisplay">15.0 cm</strong></div>
                 </div>
             </div>
+        </details>
+    </section>
 
-            <!-- Card 2: Leader & Safety Lines -->
-            <div class="calc-card" id="card-leaders">
-                <div class="card-header">
-                    <h3>Steering Leaders & Safety Line <span class="section-badge" id="diameter-badge-1">using 3.0mm rope</span></h3>
-                    <p>Calculates required rope lengths for the steering leaders and safety override line.</p>
-                </div>
-                <div class="results-container">
-                    <div class="result-tile" id="tile-leader-raw">
-                        <span class="result-label">Leader Line Required Rope Length</span>
-                        <div class="result-value-row">
-                            <span class="result-value" id="leaderRawVal">174.0</span>
-                            <span class="result-unit">cm</span>
-                        </div>
-                        <span class="result-value-alt" id="leaderRawValFt">5.71 ft</span>
-                    </div>
-                    <div class="result-tile" id="tile-safety-raw">
-                        <span class="result-label">Safety Line Required Rope Length</span>
-                        <div class="result-value-row">
-                            <span class="result-value" id="safetyRawVal">160.5</span>
-                            <span class="result-unit">cm</span>
-                        </div>
-                        <span class="result-value-alt" id="safetyRawValFt">5.27 ft</span>
-                    </div>
-                </div>
-                <div class="formula-box">
-                    <div class="formula-title">Mathematical Formulas</div>
-                    <div>Leader Required Rope Length = (Throw + Depower Move + Leader Adjustment) × (1 + Splicing Shrinkage) + Leader Adjustment</div>
-                    <div style="margin-top: 0.25rem;">Safety Required Rope Length = Sheeting Required Rope Length - Depower Move [approx. reference]</div>
-                </div>
-            </div>
+    <!-- Main Workspace: Cut List Left + Interactive Diagram Right -->
+    <main class="workspace">
 
-            <!-- Card 3: Pigtails Sizing -->
-            <div class="calc-card" id="card-pigtails">
-                <div class="card-header">
-                    <h3>Steering & Power Pigtails <span class="section-badge" id="diameter-badge-2">using 3.0mm rope</span></h3>
-                    <p>Splicing dimensions for pigtail ends based on selected rope diameter and bury ratios.</p>
+        <!-- Left: Cut & Shopping List -->
+        <section class="cutlist-col" aria-label="Cut and Shopping List">
+            <div class="section-card">
+                <div class="section-title">
+                    <h2>Center Lines</h2>
+                    <span class="badge">4.0mm Sheeting + Safety</span>
                 </div>
-                <div class="results-container">
-                    <div class="result-tile" id="tile-steer-pig">
-                        <span class="result-label">Steering Pigtail (Loop-to-Loop)</span>
-                        <div class="result-value-row">
-                            <span class="result-value" id="steerPigVal">83.5</span>
-                            <span class="result-unit">cm</span>
-                        </div>
-                        <span class="result-value-alt" id="steerPigValFt">2.74 ft</span>
-                    </div>
-                    <div class="result-tile" id="tile-power-pig">
-                        <span class="result-label">Power Pigtail (Adjustable Loop-to-Knot)</span>
-                        <div class="result-value-row">
-                            <span class="result-value" id="powerPigVal">99.5</span>
-                            <span class="result-unit">cm</span>
-                        </div>
-                        <span class="result-value-alt" id="powerPigValFt">3.26 ft</span>
-                    </div>
-                </div>
-                <div class="formula-box">
-                    <div class="formula-title">Mathematical Formulas (Bury = Rope Dia. × Bury Ratio)</div>
-                    <div>Steering Pigtail = Finished Length + 2 × Bury × (1 + Splicing Shrinkage) + Loop Knot Length (4) + Pigtail Loop Length (3.5)</div>
-                    <div style="margin-top: 0.25rem;">Power Pigtail (Adjustable) = Finished Length + 2 × Bury × (1 + Splicing Shrinkage) + Power Adjustment + Pigtail Loop Length (3.5)</div>
-                </div>
-            </div>
 
-            <!-- Card 4: Accessory Reference -->
-            <div class="calc-card" id="card-accessories">
-                <div class="card-header">
-                    <h3>Accessory Bungees & Tubes <span class="section-badge">Static hardware reference</span></h3>
-                    <p>Fixed specifications for bar-end bungees, quick-release safety bungee, and protective tubing.</p>
+                <div class="cut-item color-blue" data-target="svg-sheeting" data-tab="bar">
+                    <div class="cut-info">
+                        <span class="cut-name">Sheeting Line Required Rope Length</span>
+                        <span class="cut-sub">4.0mm Dyneema (Swivel → Bar → Cleat ↔ V-Splitter → Knob)</span>
+                    </div>
+                    <div class="cut-measure">
+                        <div class="cut-cm"><span id="sheetingRawVal">185.5</span> <span>cm</span></div>
+                        <div class="cut-ft" id="sheetingRawValFt">6.09 ft</div>
+                    </div>
                 </div>
-                <div class="results-container">
-                    <div class="result-tile" id="tile-bungee-65">
-                        <span class="result-label">Bungee for 65mm end</span>
-                        <div class="result-value-row">
-                            <span class="result-value">30.0</span>
-                            <span class="result-unit">cm</span>
-                        </div>
-                        <span class="result-value-alt">25cm base + 5cm tail</span>
+
+                <div class="cut-item color-chafe" data-target="svg-chafe" data-tab="bar">
+                    <div class="cut-info">
+                        <span class="cut-name">Chafe Sleeve Required Length</span>
+                        <span class="cut-sub">ID 4–6mm Dyneema cover over throw &amp; bar pass-through</span>
                     </div>
-                    <div class="result-tile" id="tile-bungee-100">
-                        <span class="result-label">Bungee for 100mm end</span>
-                        <div class="result-value-row">
-                            <span class="result-value">24.0</span>
-                            <span class="result-unit">cm</span>
-                        </div>
-                        <span class="result-value-alt">19cm base + 5cm tail</span>
+                    <div class="cut-measure">
+                        <div class="cut-cm"><span id="chafeCutVal">97.0</span> <span>cm</span></div>
+                        <div class="cut-ft" id="chafeCutValFt">3.18 ft</div>
                     </div>
-                    <div class="result-tile" id="tile-putube">
-                        <span class="result-label">PU length for bar end (half for each end)</span>
-                        <div class="result-value-row">
-                            <span class="result-value" id="puTubeVal">100.0</span>
-                            <span class="result-unit">mm</span>
-                        </div>
-                        <span class="result-value-alt">Lined for OD 24mm Bar</span>
+                </div>
+
+                <div class="cut-item color-orange" data-target="svg-safety" data-tab="bar">
+                    <div class="cut-info">
+                        <span class="cut-name">Safety Line Required Rope Length</span>
+                        <span class="cut-sub"><span class="rope-label">3.0mm</span> straight rope w/ metal ring through swivel</span>
                     </div>
-                    <div class="result-tile" id="tile-bungee-qr">
-                        <span class="result-label">Safety Bungee for QR</span>
-                        <div class="result-value-row">
-                            <span class="result-value">35.0</span>
-                            <span class="result-unit">cm</span>
-                        </div>
-                        <span class="result-value-alt">2.5mm elastic core</span>
+                    <div class="cut-measure">
+                        <div class="cut-cm"><span id="safetyRawVal">160.5</span> <span>cm</span></div>
+                        <div class="cut-ft" id="safetyRawValFt">5.27 ft</div>
                     </div>
                 </div>
             </div>
 
-        </div>
-    </div>
+            <div class="section-card">
+                <div class="section-title">
+                    <h2>Steering Leaders</h2>
+                    <span class="badge rope-badge">3.0mm rope</span>
+                </div>
 
-    <!-- 3. RIGHT COLUMN: interactive SVG layout diagrams -->
-    <div class="diagrams-column">
-        
-        <!-- SVG 1: Bar Assembly Routing -->
-        <div class="diagram-section" id="diag-sec-assembly">
-            <div class="diagram-title">Diagram 1: Bar Assembly Routing</div>
-            <div class="diagram-container">
-                <svg viewBox="0 0 300 480" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <!-- BACKGROUND MESH -->
-                    <rect x="0" y="0" width="300" height="480" rx="10" fill="#0d1321" />
-                    
-                    <!-- UPPER BLOCK -->
-                    <g id="svg-block" class="schematic-item interactive">
-                        <path d="M120 20 h60 v15 a15 15 0 0 1 -15 15 h-30 a15 15 0 0 1 -15 -15 Z" fill="#475569" stroke="#64748b" stroke-width="1.5" class="schematic-item hardware-fill" />
-                        <circle cx="150" cy="35" r="5" fill="#0f172a" />
-                        <rect x="110" y="3" width="80" height="15" rx="3" class="label-bg" />
-                        <text x="150" y="11" class="label-text">B5/B6 (Block)</text>
+                <div class="cut-item color-red" data-target="svg-leaders" data-tab="bar">
+                    <div class="cut-info">
+                        <span class="cut-name">Leader Line Required Rope Length (×2)</span>
+                        <span class="cut-sub"><span class="rope-label">3.0mm</span> rope, per bar end side</span>
+                    </div>
+                    <div class="cut-measure">
+                        <div class="cut-cm"><span id="leaderRawVal">174.0</span> <span>cm</span></div>
+                        <div class="cut-ft" id="leaderRawValFt">5.71 ft</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-card">
+                <div class="section-title">
+                    <h2>Pigtails</h2>
+                    <span class="badge rope-badge">3.0mm rope</span>
+                </div>
+
+                <div class="cut-item color-red" data-target="svg-steer-pigtail" data-tab="pigtails">
+                    <div class="cut-info">
+                        <span class="cut-name">Steering Pigtail (Loop-to-Loop) (×2)</span>
+                        <span class="cut-sub">Connects leader ring to rear flying lines</span>
+                    </div>
+                    <div class="cut-measure">
+                        <div class="cut-cm"><span id="steerPigVal">83.5</span> <span>cm</span></div>
+                        <div class="cut-ft" id="steerPigValFt">2.74 ft</div>
+                    </div>
+                </div>
+
+                <div class="cut-item color-purple" data-target="svg-power-pigtail" data-tab="pigtails">
+                    <div class="cut-info">
+                        <span class="cut-name">Power Pigtail (Adjustable Loop-to-Knot) (×2)</span>
+                        <span class="cut-sub">Connects V-Splitter / Safety to front flying lines</span>
+                    </div>
+                    <div class="cut-measure">
+                        <div class="cut-cm"><span id="powerPigVal">99.5</span> <span>cm</span></div>
+                        <div class="cut-ft" id="powerPigValFt">3.26 ft</div>
+                    </div>
+                </div>
+            </div>
+
+            <details class="section-card">
+                <summary style="cursor:pointer; font-size:0.85rem; font-weight:600; color:var(--text-secondary);">Formulas Used</summary>
+                <div style="margin-top:0.65rem; font-family:monospace; font-size:0.75rem; color:var(--text-secondary); display:flex; flex-direction:column; gap:0.4rem;">
+                    <div><strong>Sheeting:</strong> (Throw × 2) + (DepowerMove / 0.5) + Tail(9) + Loop(4) − 7.5</div>
+                    <div><strong>Chafe Sleeve:</strong> Throw + DepowerMove + Loop(4) + 3</div>
+                    <div><strong>Safety Line:</strong> Sheeting − DepowerMove</div>
+                    <div><strong>Leader Line:</strong> (Throw + DepowerMove + LeaderAdj) × (1 + Shrink) + LeaderAdj</div>
+                    <div><strong>Bury:</strong> RopeDia × BuryRatio</div>
+                    <div><strong>Steering Pigtail:</strong> C4 + 2 × Bury × (1 + Shrink) + Knot(4) + Loop(3.5)</div>
+                    <div><strong>Power Pigtail:</strong> C4 + 2 × Bury × (1 + Shrink) + PowerAdj + Loop(3.5)</div>
+                </div>
+            </details>
+        </section>
+
+        <!-- Right: Interactive CAD + Rope Schematic -->
+        <section class="schematic-col" aria-label="Interactive Hardware and Rope Schematic">
+            <div class="diagram-toolbar">
+                <div class="tab-group">
+                    <button class="tab-btn active" id="tabBarBtn" type="button">1. Full Bar Assembly</button>
+                    <button class="tab-btn" id="tabPigtailsBtn" type="button">2. Pigtails &amp; Splicing Detail</button>
+                </div>
+                <div class="legend-strip">
+                    <span class="legend-dot"><span class="swatch" style="background:var(--rope-blue)"></span>4mm Sheeting</span>
+                    <span class="legend-dot"><span class="swatch" style="background:var(--rope-chafe)"></span>Chafe Sleeve</span>
+                    <span class="legend-dot"><span class="swatch" style="background:var(--rope-orange)"></span>Safety Line</span>
+                    <span class="legend-dot"><span class="swatch" style="background:var(--rope-red)"></span>Leaders / Steer Pigtail</span>
+                    <span class="legend-dot"><span class="swatch" style="background:var(--rope-purple)"></span>Power Pigtail</span>
+                </div>
+            </div>
+
+            <!-- VIEW 1: FULL BAR ASSEMBLY -->
+            <div class="svg-stage" id="stageBar">
+                <svg id="svgBar" viewBox="0 0 860 760" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <marker id="arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                            <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#64748b"/>
+                        </marker>
+                        <marker id="arrowHi" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                            <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#a5b4fc"/>
+                        </marker>
+                    </defs>
+
+                    <!-- Subtle Grid Background -->
+                    <rect x="0" y="0" width="860" height="760" rx="8" fill="#090d16"/>
+                    <line x1="430" y1="20" x2="430" y2="740" stroke="#1e293b" stroke-width="1" stroke-dasharray="4 4"/>
+
+                    <!-- REAL CAD HARDWARE LAYER -->
+                    <!-- Front Lines leaving V-Splitter upwards -->
+                    <g id="svg-front-lines" class="svg-group" data-target="svg-power-pigtail">
+                        <path d="M 412 108 L 365 26" stroke="#a855f7" stroke-width="2.5" stroke-linecap="round" class="rope-stroke"/>
+                        <path d="M 448 108 L 495 26" stroke="#a855f7" stroke-width="2.5" stroke-linecap="round" class="rope-stroke"/>
+                        <text x="342" y="28" class="hw-label" text-anchor="end">Front Line (L)</text>
+                        <text x="518" y="28" class="hw-label" text-anchor="start">Front Line (R)</text>
                     </g>
 
-                    <!-- CHAFE SLEEVE (Throw area wrapper) -->
-                    <g id="svg-chafe" class="schematic-item interactive">
-                        <rect x="142" y="220" width="16" height="110" rx="4" fill="rgba(148, 163, 184, 0.08)" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4 2" />
-                        <rect x="20" y="270" width="70" height="18" rx="3" class="label-bg" />
-                        <text x="55" y="279" class="label-text">Chafe Sleeve</text>
+                    <!-- V-Splitter (STL render: 145x134) -->
+                    <image href="../images/calculator/v_splitter.png" x="398" y="102" width="64" height="59" preserveAspectRatio="xMidYMid meet"/>
+                    <text x="470" y="132" class="hw-label">V-Splitter</text>
+
+                    <!-- CARBON BAR TUBE -->
+                    <g id="svg-bar-tube">
+                        <!-- Tube body behind bar ends and center -->
+                        <rect x="148" y="458" width="564" height="24" rx="4" fill="#1e293b" stroke="#475569" stroke-width="1.5"/>
+                        <text x="270" y="474" class="hw-label" text-anchor="middle" id="svg-bar-label">Carbon Tube (OD 24mm / ID 22mm)</text>
                     </g>
 
-                    <!-- SHEETING LINE (Blue) -->
-                    <g id="svg-sheeting" class="schematic-item interactive">
-                        <!-- Upgoing sheeting rope from center -->
-                        <path d="M147 260 V220 M147 220 V35" stroke="var(--rope-blue)" stroke-width="3" stroke-linecap="round" class="schematic-item rope-blue" />
-                        <path d="M147 35 A 8 8 0 0 0 153 35" stroke="var(--rope-blue)" stroke-width="3" fill="none" class="schematic-item rope-blue" />
-                        <!-- Downgoing sheeting line -->
-                        <path d="M153 35 V220" stroke="var(--rope-blue)" stroke-width="3" stroke-linecap="round" class="schematic-item rope-blue" />
-                        <!-- Sheeting loop below bar -->
-                        <path d="M147 360 V420 C147 430, 153 430, 153 420 V360" stroke="var(--rope-blue)" stroke-width="3.5" fill="none" stroke-linecap="round" class="schematic-item rope-blue" />
-                        <!-- Exiting Tail -->
-                        <path d="M153 220 C153 235, 120 240, 100 245" stroke="var(--rope-blue)" stroke-width="2.5" fill="none" stroke-linecap="round" class="schematic-item rope-blue" />
-                        <rect x="90" y="242" width="10" height="6" rx="1.5" fill="var(--rope-blue)" />
+                    <!-- Bar Ends (STL renders: 446x208) -->
+                    <image href="../images/calculator/bar_end_left.png" x="112" y="388" width="145" height="68" preserveAspectRatio="xMidYMid meet" transform="translate(0, 26)"/>
+                    <image href="../images/calculator/bar_end_right.png" x="603" y="388" width="145" height="68" preserveAspectRatio="xMidYMid meet" transform="translate(0, 26)"/>
+
+                    <!-- Center Piece (toggleable V7 / V8 STL render) -->
+                    <image id="img-center-v7" href="../images/calculator/center_v7.png" x="399" y="438" width="62" height="70" preserveAspectRatio="xMidYMid meet"/>
+                    <image id="img-center-v8" href="../images/calculator/center_v8.png" x="346" y="455" width="168" height="30" preserveAspectRatio="xMidYMid meet" class="hidden"/>
+                    <text x="488" y="497" class="hw-label" id="svg-center-label">Center Piece (V7)</text>
+
+                    <!-- ROPES: CHAFE SLEEVE (Slate) -->
+                    <g id="svg-chafe" class="svg-group" data-target="svg-chafe">
+                        <!-- Sleeve covering sheeting line from Swivel cap (y=588) through Bar Center (y=470) up to Cleat (y=318) -->
+                        <line x1="426" y1="588" x2="426" y2="318" stroke="var(--rope-chafe)" stroke-width="9" stroke-opacity="0.32" stroke-linecap="round" class="rope-stroke"/>
+                        <line x1="426" y1="588" x2="426" y2="318" stroke="var(--rope-chafe)" stroke-width="1.5" stroke-dasharray="5 3" stroke-opacity="0.85"/>
+                        <!-- Callout left side -->
+                        <line x1="420" y1="408" x2="295" y2="408" class="dim-line"/>
+                        <rect x="135" y="386" width="160" height="42" class="callout-pill"/>
+                        <text x="215" y="402" class="callout-title" text-anchor="middle">Chafe Sleeve (ID 4–6mm)</text>
+                        <text x="215" y="419" class="callout-val" text-anchor="middle" id="svgChafeVal">97.0 cm</text>
                     </g>
 
-                    <!-- SAFETY LINE (Orange) -->
-                    <g id="svg-safety" class="schematic-item interactive">
-                        <!-- Safety Line running parallel to sheeting line -->
-                        <path d="M157 435 V325 M157 325 V220 M157 220 V45" stroke="var(--rope-orange)" stroke-width="2" stroke-linecap="round" class="schematic-item rope-orange" />
-                        <!-- Knot above the bar throw -->
-                        <circle cx="157" cy="45" r="3" fill="var(--rope-orange)" class="schematic-item rope-orange" />
-                        <rect x="210" y="130" width="70" height="18" rx="3" class="label-bg" />
-                        <text x="245" y="139" class="label-text">Safety Line</text>
+                    <!-- ROPES: 4mm SHEETING / POWER LINE (Blue, pulley-free routing) -->
+                    <g id="svg-sheeting" class="svg-group" data-target="svg-sheeting">
+                        <!-- Swivel -> Bar Center -> Cleat Base -> Up to V-Splitter -> Loops back down to Cleat -> Exits to Trim Stopper -->
+                        <path d="M 426 600 L 426 262 C 426 246 420 205 422 152 C 423 138 437 138 438 152 C 440 205 436 246 436 268 L 436 296 C 436 312 454 316 468 326"
+                              fill="none" stroke="var(--rope-blue)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" class="rope-stroke"/>
+                        <!-- Trim Stopper Knob (STL render: 101x123) on the exiting tail -->
+                        <image href="../images/calculator/trim_stopper.png" x="458" y="316" width="24" height="29" preserveAspectRatio="xMidYMid meet"/>
+                        <text x="488" y="335" class="hw-label">Trim Knob</text>
+
+                        <!-- Sheeting Total Length Callout -->
+                        <line x1="420" y1="530" x2="295" y2="530" class="dim-line"/>
+                        <rect x="125" y="508" width="170" height="42" class="callout-pill"/>
+                        <text x="210" y="524" class="callout-title" text-anchor="middle">Sheeting Line (4.0mm)</text>
+                        <text x="210" y="541" class="callout-val" text-anchor="middle" id="svgSheetingVal">185.5 cm</text>
                     </g>
 
-                    <!-- CLEAT BASE -->
-                    <g id="svg-cleat" class="schematic-item interactive">
-                        <rect x="135" y="210" width="30" height="15" rx="3" fill="#475569" stroke="#64748b" stroke-width="1.5" class="schematic-item hardware-fill" />
-                        <rect x="210" y="208" width="70" height="18" rx="3" class="label-bg" />
-                        <text x="245" y="217" class="label-text">B2-B4 (Cleat)</text>
+                    <!-- Cleat Base (STL render: 134x301) placed around the sheeting line -->
+                    <image href="../images/calculator/cleat_base.png" x="405" y="250" width="46" height="103" preserveAspectRatio="xMidYMid meet"/>
+                    <text x="458" y="275" class="hw-label">Cleat Base (No Pulley)</text>
+
+                    <!-- ROPES: STRAIGHT SAFETY LINE (Orange, NO BUNGEE) -->
+                    <g id="svg-safety" class="svg-group" data-target="svg-safety">
+                        <!-- Straight line from Metal Ring below Swivel -> through Swivel Cap -> through Bar Center -> up alongside trim to V-Splitter -->
+                        <line x1="442" y1="654" x2="442" y2="156" stroke="var(--rope-orange)" stroke-width="2.6" stroke-linecap="round" class="rope-stroke"/>
+                        <!-- Metal Safety Ring (for safety leash) -->
+                        <circle cx="442" cy="662" r="8" fill="none" stroke="#f59e0b" stroke-width="2.5"/>
+                        <text x="456" y="666" class="hw-label">Safety Leash Ring (No Bungee)</text>
+
+                        <!-- Safety Line Callout -->
+                        <line x1="446" y1="215" x2="555" y2="215" class="dim-line"/>
+                        <rect x="555" y="193" width="175" height="42" class="callout-pill"/>
+                        <text x="642" y="209" class="callout-title" text-anchor="middle">Safety Line (Straight)</text>
+                        <text x="642" y="226" class="callout-val" text-anchor="middle" id="svgSafetyVal">160.5 cm</text>
                     </g>
 
-                    <!-- PU TUBE (Inside bar center) -->
-                    <g id="svg-putube" class="schematic-item interactive">
-                        <!-- Tube covering center hole -->
-                        <rect x="144" y="325" width="12" height="35" rx="2" fill="rgba(248, 250, 252, 0.25)" stroke="#f8fafc" stroke-width="1" class="schematic-item" />
-                        <rect x="20" y="325" width="70" height="18" rx="3" class="label-bg" />
-                        <text x="55" y="334" class="label-text">PU Tube</text>
+                    <!-- Swivel Assembly (STL render: 158x266) & QR Case (STL render: 198x130) -->
+                    <image href="../images/calculator/swivel_assembly.png" x="401" y="575" width="58" height="98" preserveAspectRatio="xMidYMid meet"/>
+                    <text x="392" y="618" class="hw-label" text-anchor="end">Swivel + Cap</text>
+
+                    <image href="../images/calculator/qr_case.png" x="394" y="684" width="72" height="47" preserveAspectRatio="xMidYMid meet"/>
+                    <text x="386" y="711" class="hw-label" text-anchor="end">Quick Release</text>
+
+                    <!-- ROPES: STEERING LEADERS (Red, from Bar Ends upwards) -->
+                    <g id="svg-leaders" class="svg-group" data-target="svg-leaders">
+                        <!-- Left Leader -->
+                        <path d="M 122 414 L 122 190" stroke="var(--rope-red)" stroke-width="3" stroke-linecap="round" class="rope-stroke"/>
+                        <circle cx="122" cy="186" r="5" fill="none" stroke="var(--rope-red)" stroke-width="2.2"/>
+                        <!-- Right Leader -->
+                        <path d="M 738 414 L 738 190" stroke="var(--rope-red)" stroke-width="3" stroke-linecap="round" class="rope-stroke"/>
+                        <circle cx="738" cy="186" r="5" fill="none" stroke="var(--rope-red)" stroke-width="2.2"/>
+
+                        <!-- Leader Callout -->
+                        <line x1="738" y1="305" x2="680" y2="305" class="dim-line"/>
+                        <rect x="540" y="283" width="145" height="42" class="callout-pill"/>
+                        <text x="612" y="299" class="callout-title" text-anchor="middle">Steering Leader (×2)</text>
+                        <text x="612" y="316" class="callout-val" text-anchor="middle" id="svgLeaderVal">174.0 cm</text>
                     </g>
 
-                    <!-- BAR BODY -->
-                    <g id="svg-bar" class="schematic-item interactive">
-                        <!-- Bar tube outline -->
-                        <rect x="20" y="330" width="260" height="25" rx="4" fill="#1e293b" stroke="#334155" stroke-width="1.5" class="schematic-item" />
-                        <!-- Center piece hole -->
-                        <rect x="140" y="328" width="20" height="29" rx="3" fill="#475569" stroke="#64748b" stroke-width="1.5" class="schematic-item hardware-fill" />
-                        <rect x="210" y="358" width="70" height="18" rx="3" class="label-bg" />
-                        <text x="245" y="367" class="label-text">B1 (Bar)</text>
+                    <!-- DIMENSION LINES: THROW & DEPOWER MOVE -->
+                    <g id="svg-dim-throw" class="svg-group">
+                        <line x1="340" y1="345" x2="340" y2="458" class="dim-line" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+                        <rect x="200" y="325" width="132" height="36" class="callout-pill"/>
+                        <text x="266" y="340" class="callout-title" text-anchor="middle">Throw (A1)</text>
+                        <text x="266" y="355" class="callout-val" text-anchor="middle" id="svgThrowVal">65 cm</text>
                     </g>
 
-                    <!-- LEADER LINES & PIGTAILS (Red, on the right bar end) -->
-                    <g id="svg-leader" class="schematic-item interactive">
-                        <!-- Right bar end connector loop -->
-                        <path d="M275 342 h10 v-60 C285 240, 275 220, 260 210 V190" stroke="var(--rope-red)" stroke-width="2.5" fill="none" stroke-linecap="round" class="schematic-item rope-red" />
-                        <!-- Pigtail connecting loop-to-loop -->
-                        <ellipse cx="260" cy="188" rx="3" ry="5" stroke="var(--rope-red)" stroke-width="2" fill="none" class="schematic-item rope-red" />
-                        <ellipse cx="260" cy="180" rx="5" ry="3" stroke="var(--rope-red)" stroke-width="2" fill="none" class="schematic-item rope-red" />
-                        <!-- Power and Steering line links -->
-                        <path d="M260 178 V60" stroke="var(--rope-red)" stroke-width="2" stroke-linecap="round" class="schematic-item rope-red" />
-                        <rect x="210" y="278" width="70" height="18" rx="3" class="label-bg" />
-                        <text x="245" y="287" class="label-text">Leaders (C4)</text>
-                    </g>
-
-                    <!-- QUICK RELEASE SAFETY -->
-                    <g id="svg-qr" class="schematic-item interactive">
-                        <!-- QR Claw & Ring housing -->
-                        <path d="M125 430 h50 v25 a10 10 0 0 1 -10 10 h-30 a10 10 0 0 1 -10 -10 Z" fill="#475569" stroke="#64748b" stroke-width="1.5" class="schematic-item hardware-fill" />
-                        <circle cx="150" cy="442" r="4" fill="#0f172a" />
-                        <rect x="20" y="430" width="70" height="18" rx="3" class="label-bg" />
-                        <text x="55" y="439" class="label-text">Quick Release</text>
+                    <g id="svg-dim-move" class="svg-group">
+                        <line x1="520" y1="154" x2="520" y2="255" class="dim-line" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+                        <rect x="530" y="136" width="150" height="36" class="callout-pill"/>
+                        <text x="605" y="151" class="callout-title" text-anchor="middle">Depower Move</text>
+                        <text x="605" y="166" class="callout-val" text-anchor="middle" id="svgMoveVal">25 cm</text>
                     </g>
                 </svg>
             </div>
-        </div>
 
-        <!-- SVG 2: Bar End for Bungee -->
-        <div class="diagram-section" id="diag-sec-barend">
-            <div class="diagram-title">Diagram 2: Bar End Bungee System</div>
-            <div class="diagram-container">
-                <svg viewBox="0 0 300 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <rect x="0" y="0" width="300" height="120" rx="10" fill="#0d1321" />
-                    
-                    <!-- Hollow Bar end cross-section -->
-                    <g class="schematic-item">
-                        <rect x="30" y="35" width="240" height="50" rx="3" fill="#1e293b" stroke="#334155" stroke-width="1.5" />
-                        <rect x="30" y="45" width="220" height="30" fill="#0f172a" />
+            <!-- VIEW 2: PIGTAILS & SPLICING DETAIL -->
+            <div class="svg-stage hidden" id="stagePigtails">
+                <svg id="svgPigtails" viewBox="0 0 860 440" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <marker id="pArrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                            <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#64748b"/>
+                        </marker>
+                    </defs>
+
+                    <rect x="0" y="0" width="860" height="440" rx="8" fill="#090d16"/>
+
+                    <!-- 1. STEERING PIGTAIL (Loop-to-Loop) -->
+                    <g id="svg-steer-pigtail" class="svg-group" data-target="svg-steer-pigtail">
+                        <text x="40" y="42" class="callout-val">1. Steering Pigtail (Loop-to-Loop)</text>
+                        <text x="40" y="60" class="hw-label" id="svgSteerSub">3.0mm rope · Bury = 15.0 cm · Total Cut = 83.5 cm</text>
+
+                        <!-- Total Cut Badge -->
+                        <rect x="665" y="28" width="155" height="42" class="callout-pill"/>
+                        <text x="742" y="44" class="callout-title" text-anchor="middle">Required Cut Length</text>
+                        <text x="742" y="61" class="callout-val" text-anchor="middle" id="svgSteerTotal">83.5 cm</text>
+
+                        <!-- Rope Schematic -->
+                        <!-- Left Loop (3.5cm) -->
+                        <ellipse cx="75" cy="115" rx="22" ry="12" fill="none" stroke="var(--rope-red)" stroke-width="3.5" class="rope-stroke"/>
+                        <!-- Left Bury -->
+                        <rect x="97" y="109" width="145" height="12" rx="4" fill="rgba(244,63,94,0.22)" stroke="var(--rope-red)" stroke-width="2" stroke-dasharray="4 2"/>
+                        <!-- Main Body (Finished C4) -->
+                        <line x1="242" y1="115" x2="555" y2="115" stroke="var(--rope-red)" stroke-width="4" class="rope-stroke"/>
+                        <!-- Right Bury -->
+                        <rect x="555" y="109" width="145" height="12" rx="4" fill="rgba(244,63,94,0.22)" stroke="var(--rope-red)" stroke-width="2" stroke-dasharray="4 2"/>
+                        <!-- Right Loop Knot (4.0cm) -->
+                        <ellipse cx="725" cy="115" rx="25" ry="12" fill="none" stroke="var(--rope-red)" stroke-width="3.5" class="rope-stroke"/>
+                        <circle cx="702" cy="115" r="6" fill="var(--rope-red)"/>
+
+                        <!-- Dimension Arrows -->
+                        <line x1="53" y1="152" x2="97" y2="152" class="dim-line"/>
+                        <text x="75" y="168" class="hw-label" text-anchor="middle">Loop 3.5cm</text>
+
+                        <line x1="97" y1="152" x2="242" y2="152" class="dim-line" marker-start="url(#pArrow)" marker-end="url(#pArrow)"/>
+                        <text x="170" y="168" class="hw-label" text-anchor="middle" id="svgSteerBury1">Bury+Shrink: 18.0cm</text>
+
+                        <line x1="242" y1="152" x2="555" y2="152" class="dim-line" marker-start="url(#pArrow)" marker-end="url(#pArrow)"/>
+                        <text x="398" y="168" class="hw-label" text-anchor="middle" id="svgSteerC4">Finished (C4): 40 cm</text>
+
+                        <line x1="555" y1="152" x2="700" y2="152" class="dim-line" marker-start="url(#pArrow)" marker-end="url(#pArrow)"/>
+                        <text x="627" y="168" class="hw-label" text-anchor="middle" id="svgSteerBury2">Bury+Shrink: 18.0cm</text>
+
+                        <line x1="700" y1="152" x2="750" y2="152" class="dim-line"/>
+                        <text x="725" y="168" class="hw-label" text-anchor="middle">Knot 4cm</text>
                     </g>
 
-                    <!-- Leader Line (Red) -->
-                    <g id="svg-barend-leader" class="schematic-item interactive">
-                        <path d="M10 60 h100" stroke="var(--rope-red)" stroke-width="3" stroke-linecap="round" class="schematic-item rope-red" />
-                        <!-- Leader stopper knot -->
-                        <circle cx="110" cy="60" r="5" fill="var(--rope-red)" class="schematic-item rope-red" />
-                        <text x="65" y="25" class="label-text" fill="var(--rope-red)">Leader Line</text>
-                    </g>
+                    <line x1="40" y1="215" x2="820" y2="215" stroke="#1e293b" stroke-width="1.5"/>
 
-                    <!-- Bungee Core (Green dashed) inside leader line -->
-                    <g id="svg-barend-bungee" class="schematic-item interactive">
-                        <!-- Zigzag or dashed bungee representation -->
-                        <path d="M110 60 h150" stroke="var(--rope-green)" stroke-width="2.5" stroke-dasharray="5 3" class="schematic-item rope-green" />
-                        <!-- Anchor knot -->
-                        <circle cx="260" cy="60" r="5" fill="var(--rope-green)" class="schematic-item rope-green" />
-                        <text x="180" y="105" class="label-text" fill="var(--rope-green)">Internal Bungee Core</text>
+                    <!-- 2. POWER PIGTAIL (Adjustable Loop-to-Knot) -->
+                    <g id="svg-power-pigtail" class="svg-group" data-target="svg-power-pigtail">
+                        <text x="40" y="252" class="callout-val">2. Power Pigtail (Adjustable Loop-to-Knot)</text>
+                        <text x="40" y="270" class="hw-label" id="svgPowerSub">3.0mm rope · Bury = 15.0 cm · Adjustment = 20 cm · Total Cut = 99.5 cm</text>
+
+                        <!-- Total Cut Badge -->
+                        <rect x="665" y="238" width="155" height="42" class="callout-pill"/>
+                        <text x="742" y="254" class="callout-title" text-anchor="middle">Required Cut Length</text>
+                        <text x="742" y="271" class="callout-val" text-anchor="middle" id="svgPowerTotal">99.5 cm</text>
+
+                        <!-- Rope Schematic -->
+                        <!-- Left Loop (3.5cm) -->
+                        <ellipse cx="75" cy="328" rx="22" ry="12" fill="none" stroke="var(--rope-purple)" stroke-width="3.5" class="rope-stroke"/>
+                        <!-- Left Bury -->
+                        <rect x="97" y="322" width="130" height="12" rx="4" fill="rgba(168,85,247,0.22)" stroke="var(--rope-purple)" stroke-width="2" stroke-dasharray="4 2"/>
+                        <!-- Main Body (C4) -->
+                        <line x1="227" y1="328" x2="470" y2="328" stroke="var(--rope-purple)" stroke-width="4" class="rope-stroke"/>
+                        <!-- Right Bury -->
+                        <rect x="470" y="322" width="130" height="12" rx="4" fill="rgba(168,85,247,0.22)" stroke="var(--rope-purple)" stroke-width="2" stroke-dasharray="4 2"/>
+                        <!-- Adjustable Knot Span -->
+                        <line x1="600" y1="328" x2="775" y2="328" stroke="var(--rope-purple)" stroke-width="4" stroke-linecap="round" class="rope-stroke"/>
+                        <circle cx="635" cy="328" r="6" fill="var(--rope-purple)"/>
+                        <circle cx="705" cy="328" r="6" fill="var(--rope-purple)"/>
+                        <circle cx="775" cy="328" r="7" fill="var(--rope-purple)" stroke="#ffffff" stroke-width="1.5"/>
+
+                        <!-- Dimension Arrows -->
+                        <line x1="53" y1="365" x2="97" y2="365" class="dim-line"/>
+                        <text x="75" y="381" class="hw-label" text-anchor="middle">Loop 3.5cm</text>
+
+                        <line x1="97" y1="365" x2="227" y2="365" class="dim-line" marker-start="url(#pArrow)" marker-end="url(#pArrow)"/>
+                        <text x="162" y="381" class="hw-label" text-anchor="middle" id="svgPowerBury1">Bury+Shrink: 18.0cm</text>
+
+                        <line x1="227" y1="365" x2="470" y2="365" class="dim-line" marker-start="url(#pArrow)" marker-end="url(#pArrow)"/>
+                        <text x="348" y="381" class="hw-label" text-anchor="middle" id="svgPowerC4">Finished (C4): 40 cm</text>
+
+                        <line x1="470" y1="365" x2="600" y2="365" class="dim-line" marker-start="url(#pArrow)" marker-end="url(#pArrow)"/>
+                        <text x="535" y="381" class="hw-label" text-anchor="middle" id="svgPowerBury2">Bury+Shrink: 18.0cm</text>
+
+                        <line x1="600" y1="365" x2="775" y2="365" class="dim-line" marker-start="url(#pArrow)" marker-end="url(#pArrow)"/>
+                        <text x="687" y="381" class="hw-label" text-anchor="middle" id="svgPowerAdj">Adjustment: 20 cm</text>
                     </g>
                 </svg>
             </div>
-        </div>
+        </section>
+    </main>
+</div>
 
-        <!-- SVG 3: QR for Bungee -->
-        <div class="diagram-section" id="diag-sec-qr">
-            <div class="diagram-title">Diagram 3: Quick Release Safety Bungee</div>
-            <div class="diagram-container">
-                <svg viewBox="0 0 300 160" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <rect x="0" y="0" width="300" height="160" rx="10" fill="#0d1321" />
+<script>
+    const DEFAULTS = {
+        outerDiameter: "24",
+        centerVariant: "v7",
+        desiredThrow: 65,
+        depowerMove: 25,
+        leaderAdjustment: 30,
+        powerAdjustment: 20,
+        pigtailFinishedLength: 40,
+        splicingShrinkage: 20,
+        buryRatio: 50
+    };
 
-                    <!-- Quick Release Housing Cuff -->
-                    <rect x="110" y="15" width="80" height="60" rx="8" fill="#1e293b" stroke="#334155" stroke-width="1.5" class="schematic-item" />
-                    <!-- Release Latch / Claw -->
-                    <rect x="135" y="5" width="30" height="15" rx="2" fill="#475569" stroke="#64748b" stroke-width="1.5" class="schematic-item hardware-fill" />
+    const CONSTANTS = {
+        depowerRatio: 0.5,
+        depowerLineTail: 9.0,
+        spliceLoop: 4.0,
+        sheetingOffset: -7.5, // combines tail/cleat/v-splitter geometry (yields 185.5 cm at defaults)
+        chafeOffset: 3.0,     // yields 97.0 cm at defaults
+        pigtailLoopLength: 3.5,
+        loopKnotLength: 4.0
+    };
 
-                    <!-- Safety line path through QR -->
-                    <path d="M150 0 V140" stroke="var(--rope-orange)" stroke-width="2" opacity="0.4" />
+    const CM_TO_FT = 0.0328084;
 
-                    <!-- QR Bungee core inside the claw (Green dashed) -->
-                    <g id="svg-qr-bungee" class="schematic-item interactive">
-                        <!-- Curved bungee elastic tensioner -->
-                        <path d="M130 55 C130 90, 170 90, 170 55" stroke="var(--rope-green)" stroke-width="3" stroke-dasharray="4 2" fill="none" class="schematic-item rope-green" />
-                        <circle cx="130" cy="55" r="4" fill="var(--rope-green)" />
-                        <circle cx="170" cy="55" r="4" fill="var(--rope-green)" />
-                        <text x="150" y="115" class="label-text" fill="var(--rope-green)">QR Safety Bungee (35cm)</text>
-                    </g>
+    function syncControl(numId, sliderId, displayId, unit, onChange) {
+        const num = document.getElementById(numId);
+        const slider = document.getElementById(sliderId);
+        const disp = document.getElementById(displayId);
 
-                    <circle cx="150" cy="28" r="3" fill="#ef4444" />
-                </svg>
-            </div>
-        </div>
-
-    </div>
-
-    <!-- Slicing Engine JS -->
-    <script>
-        // System Defaults & Changeable values
-        const DEFAULTS = {
-            desiredThrow: 65,
-            depowerMove: 25,
-            outerDiameter: "24",
-            splicingShrinkage: 20,
-            buryRatio: 50,
-            leaderAdjustment: 30,
-            powerAdjustment: 20,
-            pigtailFinishedLength: 40
-        };
-
-        // Fixed Design Constants
-        const CONSTANTS = {
-            depowerRatio: 0.5,
-            depowerLineTail: 9,
-            blockDiameter: 1.0,
-            blockHeight: 2.5,
-            cleatLength: 6.0,
-            cleatWidth: 1.0,
-            cleatHoles: 4,
-            sheetingDiameter: 0.4, // 4mm sheeting rope
-            spliceLoop: 4.0,
-            
-            // Splicing loops
-            leaderBottomLoop: 3.5,
-            leaderTopLoop: 2.5,
-            pigtailLoopLength: 3.5,
-            loopKnotLength: 4.0,
-            
-            // Chafe sleeve
-            chafeSleeveShrink: 0.28,
-            chafeSleeveBury: 5.0
-        };
-
-        const CM_TO_FT = 0.0328084;
-
-        // Sync inputs with optional constraint callback
-        function setupSync(numId, sliderId, displayId, unit, callback) {
-            const num = document.getElementById(numId);
-            const slider = document.getElementById(sliderId);
-            const display = document.getElementById(displayId);
-
-            if (num && slider) {
-                num.addEventListener('input', () => {
-                    slider.value = num.value;
-                    display.innerText = `${num.value} ${unit}`;
-                    if (callback) callback();
-                    calculate();
-                });
-                slider.addEventListener('input', () => {
-                    num.value = slider.value;
-                    display.innerText = `${slider.value} ${unit}`;
-                    if (callback) callback();
-                    calculate();
-                });
-            }
-        }
-
-        // Enforce physical constraints: finished length must be >= power adjustment + 20cm
-        function enforceConstraints(changedId) {
-            const powerAdjEl = document.getElementById('powerAdjustment');
-            const powerAdjSlider = document.getElementById('powerAdjustmentSlider');
-            const powerAdjVal = document.getElementById('powerAdjustmentVal');
-
-            const pigtailLenEl = document.getElementById('pigtailFinishedLength');
-            const pigtailLenSlider = document.getElementById('pigtailFinishedLengthSlider');
-            const pigtailLenVal = document.getElementById('pigtailFinishedLengthVal');
-
-            let powerAdj = parseFloat(powerAdjEl.value) || 20;
-            let pigtailLen = parseFloat(pigtailLenEl.value) || 40;
-
-            if (changedId === 'powerAdjustment') {
-                if (pigtailLen < powerAdj + 20) {
-                    pigtailLen = powerAdj + 20;
-                    pigtailLenEl.value = pigtailLen;
-                    pigtailLenSlider.value = pigtailLen;
-                    pigtailLenVal.innerText = `${pigtailLen} cm`;
-                }
-            } else if (changedId === 'pigtailFinishedLength') {
-                if (powerAdj > pigtailLen - 20) {
-                    powerAdj = pigtailLen - 20;
-                    powerAdjEl.value = powerAdj;
-                    powerAdjSlider.value = powerAdj;
-                    powerAdjVal.innerText = `${powerAdj} cm`;
-                }
-            }
-        }
-
-        setupSync('desiredThrow', 'desiredThrowSlider', 'desiredThrowVal', 'cm');
-        setupSync('depowerMove', 'depowerMoveSlider', 'depowerMoveVal', 'cm');
-        setupSync('splicingShrinkage', 'splicingShrinkageSlider', 'splicingShrinkageVal', '%');
-        setupSync('buryRatio', 'buryRatioSlider', 'buryRatioVal', 'x');
-        setupSync('leaderAdjustment', 'leaderAdjustmentSlider', 'leaderAdjustmentVal', 'cm');
-        setupSync('powerAdjustment', 'powerAdjustmentSlider', 'powerAdjustmentVal', 'cm', () => {
-            enforceConstraints('powerAdjustment');
-        });
-        setupSync('pigtailFinishedLength', 'pigtailFinishedLengthSlider', 'pigtailFinishedLengthVal', 'cm', () => {
-            enforceConstraints('pigtailFinishedLength');
-        });
-
-        document.getElementById('outerDiameter').addEventListener('change', calculate);
-
-        // Reset
-        document.getElementById('resetBtn').addEventListener('click', () => {
-            for (const [id, val] of Object.entries(DEFAULTS)) {
-                const el = document.getElementById(id);
-                if (el) {
-                    el.value = val;
-                    const slider = document.getElementById(id + 'Slider');
-                    if (slider) slider.value = val;
-                    const display = document.getElementById(id + 'Val');
-                    if (display) {
-                        display.innerText = (id === 'splicingShrinkage') ? `${val} %` : (id === 'buryRatio') ? `${val} x` : `${val} cm`;
-                    }
-                }
-            }
+        const update = (val) => {
+            num.value = val;
+            slider.value = val;
+            disp.textContent = `${val} ${unit}`;
+            if (onChange) onChange();
             calculate();
+        };
+
+        num.addEventListener("input", () => update(num.value));
+        slider.addEventListener("input", () => update(slider.value));
+    }
+
+    function enforcePigtailConstraint(changed) {
+        const pAdjNum = document.getElementById("powerAdjustment");
+        const pAdjSlider = document.getElementById("powerAdjustmentSlider");
+        const pAdjVal = document.getElementById("powerAdjustmentVal");
+        const pLenNum = document.getElementById("pigtailFinishedLength");
+        const pLenSlider = document.getElementById("pigtailFinishedLengthSlider");
+        const pLenVal = document.getElementById("pigtailFinishedLengthVal");
+
+        let adj = parseFloat(pAdjNum.value) || 20;
+        let len = parseFloat(pLenNum.value) || 40;
+
+        if (changed === "powerAdjustment" && len < adj + 20) {
+            len = adj + 20;
+            pLenNum.value = len;
+            pLenSlider.value = len;
+            pLenVal.textContent = `${len} cm`;
+        } else if (changed === "pigtailFinishedLength" && adj > len - 20) {
+            adj = len - 20;
+            pAdjNum.value = adj;
+            pAdjSlider.value = adj;
+            pAdjVal.textContent = `${adj} cm`;
+        }
+    }
+
+    syncControl("desiredThrow", "desiredThrowSlider", "desiredThrowVal", "cm");
+    syncControl("depowerMove", "depowerMoveSlider", "depowerMoveVal", "cm");
+    syncControl("leaderAdjustment", "leaderAdjustmentSlider", "leaderAdjustmentVal", "cm");
+    syncControl("splicingShrinkage", "splicingShrinkageSlider", "splicingShrinkageVal", "%");
+    syncControl("buryRatio", "buryRatioSlider", "buryRatioVal", "x");
+    syncControl("powerAdjustment", "powerAdjustmentSlider", "powerAdjustmentVal", "cm", () => enforcePigtailConstraint("powerAdjustment"));
+    syncControl("pigtailFinishedLength", "pigtailFinishedLengthSlider", "pigtailFinishedLengthVal", "cm", () => enforcePigtailConstraint("pigtailFinishedLength"));
+
+    document.getElementById("outerDiameter").addEventListener("change", calculate);
+    document.getElementById("centerVariant").addEventListener("change", calculate);
+
+    // Tab switching
+    const tabBarBtn = document.getElementById("tabBarBtn");
+    const tabPigtailsBtn = document.getElementById("tabPigtailsBtn");
+    const stageBar = document.getElementById("stageBar");
+    const stagePigtails = document.getElementById("stagePigtails");
+
+    function switchTab(tabName) {
+        const isBar = tabName === "bar";
+        tabBarBtn.classList.toggle("active", isBar);
+        tabPigtailsBtn.classList.toggle("active", !isBar);
+        stageBar.classList.toggle("hidden", !isBar);
+        stagePigtails.classList.toggle("hidden", isBar);
+    }
+
+    tabBarBtn.addEventListener("click", () => switchTab("bar"));
+    tabPigtailsBtn.addEventListener("click", () => switchTab("pigtails"));
+
+    function calculate() {
+        const od = parseFloat(document.getElementById("outerDiameter").value) || 24;
+        const centerVar = document.getElementById("centerVariant").value;
+        const throwLen = parseFloat(document.getElementById("desiredThrow").value) || 65;
+        const depowerMove = parseFloat(document.getElementById("depowerMove").value) || 25;
+        const leaderAdj = parseFloat(document.getElementById("leaderAdjustment").value) || 30;
+        const powerAdj = parseFloat(document.getElementById("powerAdjustment").value) || 20;
+        const c4 = parseFloat(document.getElementById("pigtailFinishedLength").value) || 40;
+        const shrink = (parseFloat(document.getElementById("splicingShrinkage").value) || 20) / 100.0;
+        const buryRatio = parseFloat(document.getElementById("buryRatio").value) || 50;
+
+        const is22 = od === 22;
+        const ropeDiaCm = is22 ? 0.25 : 0.30;
+        const ropeLabel = is22 ? "2.5mm" : "3.0mm";
+
+        document.getElementById("ropeDiaDisplay").textContent = `${od} mm / ${ropeLabel}`;
+        document.querySelectorAll(".rope-badge").forEach(el => el.textContent = `${ropeLabel} rope`);
+        document.querySelectorAll(".rope-label").forEach(el => el.textContent = ropeLabel);
+
+        // Toggle V7 vs V8 CAD center piece image
+        document.getElementById("img-center-v7").classList.toggle("hidden", centerVar !== "v7");
+        document.getElementById("img-center-v8").classList.toggle("hidden", centerVar !== "v8");
+        document.getElementById("svg-bar-label").textContent = `Carbon Tube (OD ${od}mm / ID ${od - 2}mm)`;
+        document.getElementById("svg-center-label").textContent = centerVar === "v7" ? "Center Piece (V7 SLS)" : "Center Piece (V8 Titanium)";
+
+        // Core formulas
+        const sheetingRaw = (throwLen * 2) + (depowerMove / CONSTANTS.depowerRatio) + CONSTANTS.depowerLineTail + CONSTANTS.spliceLoop + CONSTANTS.sheetingOffset;
+        const chafeCut = throwLen + depowerMove + CONSTANTS.spliceLoop + CONSTANTS.chafeOffset;
+        const safetyRaw = sheetingRaw - depowerMove;
+        const leaderRaw = (throwLen + depowerMove + leaderAdj) * (1 + shrink) + leaderAdj;
+
+        const bury = ropeDiaCm * buryRatio;
+        const buryWithShrink = bury * (1 + shrink);
+        const steerPig = c4 + 2 * buryWithShrink + CONSTANTS.loopKnotLength + CONSTANTS.pigtailLoopLength;
+        const powerPig = c4 + 2 * buryWithShrink + powerAdj + CONSTANTS.pigtailLoopLength;
+
+        // Update Cut List
+        const setVal = (id, val) => {
+            document.getElementById(id).textContent = val.toFixed(1);
+            document.getElementById(id + "Ft").textContent = `${(val * CM_TO_FT).toFixed(2)} ft`;
+        };
+        setVal("sheetingRawVal", sheetingRaw);
+        setVal("chafeCutVal", chafeCut);
+        setVal("safetyRawVal", safetyRaw);
+        setVal("leaderRawVal", leaderRaw);
+        setVal("steerPigVal", steerPig);
+        setVal("powerPigVal", powerPig);
+        document.getElementById("buryCalcDisplay").textContent = `${bury.toFixed(1)} cm`;
+
+        // Update Bar SVG callouts
+        document.getElementById("svgSheetingVal").textContent = `${sheetingRaw.toFixed(1)} cm`;
+        document.getElementById("svgChafeVal").textContent = `${chafeCut.toFixed(1)} cm`;
+        document.getElementById("svgSafetyVal").textContent = `${safetyRaw.toFixed(1)} cm`;
+        document.getElementById("svgLeaderVal").textContent = `${leaderRaw.toFixed(1)} cm`;
+        document.getElementById("svgThrowVal").textContent = `${throwLen} cm`;
+        document.getElementById("svgMoveVal").textContent = `${depowerMove} cm`;
+
+        // Update Pigtail SVG callouts
+        document.getElementById("svgSteerSub").textContent = `${ropeLabel} rope · Bury = ${bury.toFixed(1)} cm · Total Cut = ${steerPig.toFixed(1)} cm`;
+        document.getElementById("svgSteerTotal").textContent = `${steerPig.toFixed(1)} cm`;
+        document.getElementById("svgSteerBury1").textContent = `Bury+Shrink: ${buryWithShrink.toFixed(1)}cm`;
+        document.getElementById("svgSteerBury2").textContent = `Bury+Shrink: ${buryWithShrink.toFixed(1)}cm`;
+        document.getElementById("svgSteerC4").textContent = `Finished (C4): ${c4} cm`;
+
+        document.getElementById("svgPowerSub").textContent = `${ropeLabel} rope · Bury = ${bury.toFixed(1)} cm · Adjustment = ${powerAdj} cm · Total Cut = ${powerPig.toFixed(1)} cm`;
+        document.getElementById("svgPowerTotal").textContent = `${powerPig.toFixed(1)} cm`;
+        document.getElementById("svgPowerBury1").textContent = `Bury+Shrink: ${buryWithShrink.toFixed(1)}cm`;
+        document.getElementById("svgPowerBury2").textContent = `Bury+Shrink: ${buryWithShrink.toFixed(1)}cm`;
+        document.getElementById("svgPowerC4").textContent = `Finished (C4): ${c4} cm`;
+        document.getElementById("svgPowerAdj").textContent = `Adjustment: ${powerAdj} cm`;
+    }
+
+    // Bidirectional hover highlighting
+    function setHighlight(targetId, active) {
+        if (!targetId) return;
+        const stage = targetId.includes("pigtail") ? stagePigtails : stageBar;
+        stage.classList.toggle("dimmed", active);
+        document.querySelectorAll(`[data-target="${targetId}"]`).forEach(el => {
+            el.classList.toggle("highlighted", active);
         });
+    }
 
-        // Main Calculation Function
-        function calculate() {
-            // Adjustable Inputs
-            const desiredThrow = parseFloat(document.getElementById('desiredThrow').value) || 0;
-            const depowerMove = parseFloat(document.getElementById('depowerMove').value) || 0;
-            const outerDiameter = parseFloat(document.getElementById('outerDiameter').value) || 24;
-            const splicingShrinkage = (parseFloat(document.getElementById('splicingShrinkage').value) || 20) / 100.0;
-            const buryRatio = parseFloat(document.getElementById('buryRatio').value) || 50;
-            const leaderAdjustment = parseFloat(document.getElementById('leaderAdjustment').value) || 30;
-            const powerAdjustment = parseFloat(document.getElementById('powerAdjustment').value) || 20;
-            const pigtailFinishedLength = parseFloat(document.getElementById('pigtailFinishedLength').value) || 40;
+    document.querySelectorAll(".cut-item").forEach(item => {
+        const target = item.dataset.target;
+        const tab = item.dataset.tab;
+        item.addEventListener("mouseenter", () => setHighlight(target, true));
+        item.addEventListener("mouseleave", () => setHighlight(target, false));
+        item.addEventListener("click", () => {
+            if (tab) switchTab(tab);
+            setHighlight(target, true);
+        });
+    });
 
-            // Rope selection rules based on Bar OD
-            const is22mm = (outerDiameter === 22);
-            const leaderRopeDiameter = is22mm ? 0.25 : 0.30; // 2.5mm vs 3mm
-            const ropeLabel = is22mm ? "2.5mm" : "3.0mm";
+    document.querySelectorAll(".svg-group[data-target]").forEach(g => {
+        const target = g.dataset.target;
+        g.addEventListener("mouseenter", () => setHighlight(target, true));
+        g.addEventListener("mouseleave", () => setHighlight(target, false));
+    });
 
-            // Update badges in UI cards
-            document.getElementById('diameter-badge-1').innerText = `using ${ropeLabel} rope`;
-            document.getElementById('diameter-badge-2').innerText = `using ${ropeLabel} rope`;
-
-            // Calculations
-            // 1. Sheeting Line
-            const sheetingRaw = (desiredThrow * 2) + (depowerMove / CONSTANTS.depowerRatio) + CONSTANTS.depowerLineTail + CONSTANTS.spliceLoop + CONSTANTS.blockHeight - 10;
-
-            document.getElementById('sheetingRawVal').innerText = sheetingRaw.toFixed(1);
-            document.getElementById('sheetingRawValFt').innerText = `${(sheetingRaw * CM_TO_FT).toFixed(2)} ft`;
-
-            // 2. Chafe Sleeve
-            const chafeCut = desiredThrow + depowerMove + CONSTANTS.spliceLoop + 3;
-
-            document.getElementById('chafeCutVal').innerText = chafeCut.toFixed(1);
-            document.getElementById('chafeCutValFt').innerText = `${(chafeCut * CM_TO_FT).toFixed(2)} ft`;
-
-            // 3. Leader Lines
-            const leaderRaw = (desiredThrow + depowerMove + leaderAdjustment) * (1 + splicingShrinkage) + leaderAdjustment;
-
-            document.getElementById('leaderRawVal').innerText = leaderRaw.toFixed(1);
-            document.getElementById('leaderRawValFt').innerText = `${(leaderRaw * CM_TO_FT).toFixed(2)} ft`;
-
-            // 4. Safety Line
-            const safetyRaw = sheetingRaw - depowerMove;
-
-            document.getElementById('safetyRawVal').innerText = safetyRaw.toFixed(1);
-            document.getElementById('safetyRawValFt').innerText = `${(safetyRaw * CM_TO_FT).toFixed(2)} ft`;
-
-            // 5. Pigtails (splicing bury is dynamic based on rope diameter and ratio)
-            const pigtailBury = leaderRopeDiameter * buryRatio; // e.g. 0.25 * 50 = 12.5cm
-            const steerPig = pigtailFinishedLength + 2 * pigtailBury * (1 + splicingShrinkage) + CONSTANTS.loopKnotLength + CONSTANTS.pigtailLoopLength;
-            const powerPig = pigtailFinishedLength + 2 * pigtailBury * (1 + splicingShrinkage) + powerAdjustment + CONSTANTS.pigtailLoopLength;
-
-            document.getElementById('steerPigVal').innerText = steerPig.toFixed(1);
-            document.getElementById('steerPigValFt').innerText = `${(steerPig * CM_TO_FT).toFixed(2)} ft`;
-            document.getElementById('powerPigVal').innerText = powerPig.toFixed(1);
-            document.getElementById('powerPigValFt').innerText = `${(powerPig * CM_TO_FT).toFixed(2)} ft`;
-        }
-
-        // --- HOVER INTERACTIVE ACTIONS ---
-        function wireHighlight(cardId, tileId, svgGroupIds, diagSecIds) {
-            const card = document.getElementById(cardId);
-            const tile = document.getElementById(tileId);
-
-            function add() {
-                if (card) card.classList.add('highlighted');
-                if (tile) tile.classList.add('highlighted');
-                svgGroupIds.forEach(id => {
-                    const g = document.getElementById(id);
-                    if (g) g.classList.add('highlighted');
-                });
-                diagSecIds.forEach(id => {
-                    const sec = document.getElementById(id);
-                    if (sec) sec.classList.add('highlighted');
-                });
+    // Reset button
+    document.getElementById("resetBtn").addEventListener("click", () => {
+        for (const [k, v] of Object.entries(DEFAULTS)) {
+            const el = document.getElementById(k);
+            if (el) el.value = v;
+            const sl = document.getElementById(k + "Slider");
+            if (sl) sl.value = v;
+            const disp = document.getElementById(k + "Val");
+            if (disp) {
+                disp.textContent = k === "splicingShrinkage" ? `${v} %` : k === "buryRatio" ? `${v} x` : `${v} cm`;
             }
-
-            function remove() {
-                if (card) card.classList.remove('highlighted');
-                if (tile) tile.classList.remove('highlighted');
-                svgGroupIds.forEach(id => {
-                    const g = document.getElementById(id);
-                    if (g) g.classList.remove('highlighted');
-                });
-                diagSecIds.forEach(id => {
-                    const sec = document.getElementById(id);
-                    if (sec) sec.classList.remove('highlighted');
-                });
-            }
-
-            if (tile) {
-                tile.addEventListener('mouseenter', add);
-                tile.addEventListener('mouseleave', remove);
-            }
-            svgGroupIds.forEach(id => {
-                const g = document.getElementById(id);
-                if (g) {
-                    g.addEventListener('mouseenter', add);
-                    g.addEventListener('mouseleave', remove);
-                }
-            });
         }
-
-        // Connect tiles to respective SVG Groups and Diagram Cards
-        wireHighlight('card-sheeting', 'tile-sheeting-raw', ['svg-sheeting'], ['diag-sec-assembly']);
-        wireHighlight('card-sheeting', 'tile-chafe-cut', ['svg-chafe'], ['diag-sec-assembly']);
-        wireHighlight('card-leaders', 'tile-leader-raw', ['svg-leader', 'svg-barend-leader'], ['diag-sec-assembly', 'diag-sec-barend']);
-        wireHighlight('card-leaders', 'tile-safety-raw', ['svg-safety'], ['diag-sec-assembly']);
-        wireHighlight('card-pigtails', 'tile-steer-pig', ['svg-leader'], ['diag-sec-assembly']);
-        wireHighlight('card-pigtails', 'tile-power-pig', ['svg-leader'], ['diag-sec-assembly']);
-
-        wireHighlight('card-accessories', 'tile-bungee-65', ['svg-barend-bungee'], ['diag-sec-barend']);
-        wireHighlight('card-accessories', 'tile-bungee-100', ['svg-barend-bungee'], ['diag-sec-barend']);
-        wireHighlight('card-accessories', 'tile-putube', ['svg-putube'], ['diag-sec-assembly']);
-        wireHighlight('card-accessories', 'tile-bungee-qr', ['svg-qr-bungee'], ['diag-sec-qr']);
-
-        // Wire inputs highlighting
-        function wireInputHighlight(inputId, svgGroupIds) {
-            const el = document.getElementById(inputId);
-            if (!el) return;
-            el.addEventListener('mouseenter', () => {
-                svgGroupIds.forEach(id => {
-                    const g = document.getElementById(id);
-                    if (g) g.classList.add('highlighted');
-                });
-            });
-            el.addEventListener('mouseleave', () => {
-                svgGroupIds.forEach(id => {
-                    const g = document.getElementById(id);
-                    if (g) g.classList.remove('highlighted');
-                });
-            });
-        }
-        wireInputHighlight('group-throw', ['svg-bar']);
-        wireInputHighlight('group-move', ['svg-block', 'svg-sheeting']);
-        wireInputHighlight('group-diameter', ['svg-bar']);
-
-        // Run calculations on startup
         calculate();
-    </script>
+    });
+
+    // Copy Cut List button
+    document.getElementById("copyListBtn").addEventListener("click", async () => {
+        const od = document.getElementById("outerDiameter").value;
+        const ropeLabel = od === "22" ? "2.5mm" : "3.0mm";
+        const lines = [
+            `TPKB Cut List (Bar OD ${od}mm / ${ropeLabel} lines, Throw ${document.getElementById("desiredThrow").value}cm, Depower ${document.getElementById("depowerMove").value}cm):`,
+            `- Sheeting Line (4.0mm): ${document.getElementById("sheetingRawVal").textContent} cm`,
+            `- Chafe Sleeve (ID 4-6mm): ${document.getElementById("chafeCutVal").textContent} cm`,
+            `- Safety Line (${ropeLabel} straight): ${document.getElementById("safetyRawVal").textContent} cm`,
+            `- Steering Leaders (${ropeLabel} x2): ${document.getElementById("leaderRawVal").textContent} cm each`,
+            `- Steering Pigtails (${ropeLabel} x2): ${document.getElementById("steerPigVal").textContent} cm each`,
+            `- Power Pigtails (${ropeLabel} x2): ${document.getElementById("powerPigVal").textContent} cm each`
+        ].join("\n");
+        try {
+            await navigator.clipboard.writeText(lines);
+            const btn = document.getElementById("copyListBtn");
+            btn.textContent = "✅ Copied!";
+            setTimeout(() => (btn.textContent = "📋 Copy Cut List"), 1800);
+        } catch {
+            alert(lines);
+        }
+    });
+
+    calculate();
+</script>
 </body>
 </html>

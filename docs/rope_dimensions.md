@@ -30,23 +30,18 @@ The tail of the sheeting line exiting the left side of the cleat, ending with a 
 ### Bar Diameter `(B1)`
 The outer diameter of the hollow carbon control bar (21 mm, 22 mm, 23 mm, or 24 mm). It guides the leader lines inside the bar ends.
 
-### Cleat Dimensions `(B2, B3, B4)`
-The **Cleat** secures the sheeting line at the top of the throw.
+### Cleat & V-Splitter Trim `(B2, B3, B4)`
+The **Cleat Base** secures the sheeting line at the top of the throw, while the **V-Splitter** redirects the sheeting line back down to the cleat (2:1 pulley-free trim loop) and exits through the **Trim Stopper** knob.
 * **Cleat Length (B2)**: Fixed at `6 cm`.
 * **Cleat Width (B3)**: Fixed at `1 cm`.
 * **Cleat Holes (B4)**: Fixed at `4` routing holes.
 
-### Upper Block Dimensions `(B5, B6)`
-The **Upper Block** is the pulley redirection unit at the top of the trim system.
-* **Upper Block Diam. (B5)**: Fixed at `1.0 cm`.
-* **Upper Block Height (B6)**: Fixed at `2.5 cm`.
-
-### Depower Move [Cleat to Block] `(B7)`
-The **Depower Move** represents the physical distance between the Cleat (B2) and the Upper Block (B6) when fully extended. It determines the maximum adjustment travel of the trim system.
+### Depower Move [Cleat to V-Splitter] `(B7)`
+The **Depower Move** represents the physical distance between the Cleat Base (B2) and the V-Splitter when fully extended. It determines the maximum adjustment travel of the trim system.
 * **Range**: 10 cm to 50 cm (default is 25 cm).
 
 ### Depower Ratio `(B8)`
-The **Depower Ratio** is the 2:1 block-and-tackle mechanical advantage of the trim adjustment loops. Fixed at `1/2`.
+The **Depower Ratio** is the 2:1 mechanical advantage of the trim adjustment loop between the Cleat and the V-Splitter. Fixed at `1/2`.
 
 ---
 
@@ -66,8 +61,8 @@ These formulas are implemented dynamically in the [Interactive Calculator](https
 
 ### Sheeting Line Sizing
 * **Required Rope Length**:
-  $$\text{Required Length} = (\text{Throw} \times 2) + \frac{\text{Depower Move}}{\text{Depower Ratio}} + \text{Line Tail} + \text{Splice Loop} + \text{Block Height} - 10\text{ cm}$$
-  * *Example (65cm Throw, 25cm Move)*: $(65 \times 2) + (25 / 0.5) + 9 + 4 + 2.5 - 10 = 185.5\text{ cm}$
+  $$\text{Required Length} = (\text{Throw} \times 2) + \frac{\text{Depower Move}}{\text{Depower Ratio}} + \text{Line Tail} + \text{Splice Loop} - 7.5\text{ cm}$$
+  * *Example (65cm Throw, 25cm Move)*: $(65 \times 2) + (25 / 0.5) + 9 + 4 - 7.5 = 185.5\text{ cm}$
 
 ### Steering Leader & Safety Line Sizing
 * **Leader Line Required Rope Length**:
@@ -88,26 +83,24 @@ These formulas are implemented dynamically in the [Interactive Calculator](https
   $$\text{Power Pigtail (Adjustable)} = \text{Finished Length} + 2 \times \text{Bury} \times (1 + \text{Splicing Shrinkage}) + \text{Power Adjustment} + \text{Pigtail Loop Length}$$
   * *Example (40cm Finished Length, 15cm Bury, 20% Splicing Shrinkage, 20cm Power Adjustment, 3.5cm Loop)*: $40 + 2 \times 15 \times 1.20 + 20 + 3.5 = 99.5\text{ cm}$
 
-### Accessories & Chafe Sleeve
-* **Bungee for 65mm Bar End**: $30.0\text{ cm}$ ($25\text{cm base} + 5\text{cm tail}$)
-* **Bungee for 100mm Bar End**: $24.0\text{ cm}$ ($19\text{cm base} + 5\text{cm tail}$)
-* **PU length for bar end (half for each end)**: $100\text{ mm}$ (default)
-* **Safety Bungee for QR**: $35.0\text{ cm}$ (2.5mm elastic core)
+### Chafe Sleeve & Safety Line
+* **Chafe Sleeve Required Length**:
+  $$\text{Chafe Sleeve} = \text{Throw} + \text{Depower Move} + \text{Splice Loop} + 3\text{ cm}$$
+  * *Example (65cm Throw, 25cm Move)*: $65 + 25 + 4 + 3 = 97.0\text{ cm}$
+* **Safety Line**: Straight 2.5mm or 3.0mm Dyneema line with a welded stainless steel ring for the safety leash, passing directly through the swivel and bar center (no bungee).
 
 ---
 
 ## 3. Recommended Build Procedure
 
 1. **Calculate & Cut**: Enter your desired throw and depower move in the [Interactive Calculator](https://raw.githack.com/aniva/theperfectkitebar/main/docs/rope_calculator.html) to obtain your custom target lengths.
-2. **Sheeting Line Splice**:
-   * Splice the 4 cm loop at one end of the 4.0mm sheeting line.
-   * Lock-stitch the bury.
-   * Feed the line through the bar center, cleat base, upper block, and trim cleat.
+2. **Sheeting Line & Chafe Sleeve**:
+   * Splice the loop at the swivel end of the 4.0mm sheeting line and cover the working section with the ID 4–6mm chafe sleeve.
+   * Feed the line through the swivel, bar center, cleat base, V-splitter, and back down through the cleat with the trim stopper knob.
    * Cut the excess line once the finished length is reached, leaving a 9 cm tail.
-3. **Bungee Threading**:
-   * Cut a 32.5 cm piece of 2.5mm bungee elastic core.
-   * Insert the bungee core inside the 2.5mm Dyneema bungee line. The line will bunch up and shrink by 33%.
-   * Splice the leader line loops at the target finished dimensions.
+3. **Safety Line & Leaders**:
+   * Splice the straight safety line with the metal safety-leash ring and route it through the swivel cap and bar center up to the V-splitter.
+   * Splice the adjustable steering leader loops at the target finished dimensions.
 4. **Pigtail Rigging**:
    * Splice loops at both ends of the steering pigtails (loop-to-loop connection).
    * Splice the power pigtails with adjustable loops on one end and stopper knots on the other.
