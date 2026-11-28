@@ -45,3 +45,7 @@ This script installs executable hooks in Git’s configured hooks directory, usi
   * Syncs public GCS assets locally into your `hardware/` directory.
   * Compares local MD5 hashes with GCS metadata to perform smart, delta-only updates.
   * Backs up overwritten files into timestamped local `backup/` folders so you never lose local edits.
+* **`sync_assembly_doc.py`**:
+  * Fetches the latest [Bar Assembly Instructions Google Doc](https://docs.google.com/document/d/1mFv-3MVZ9bfA_YNBnJhy6OIoATGm-fL1KS-PPIM8Wjk/edit) export from Google Drive.
+  * Converts the document to GitHub-flavored Markdown at `docs/assembly.md` (preserving tables, links, and internal section bookmarks, while stripping review comments).
+  * Extracts and optimizes step-by-step assembly photos into `images/assembly/`, keeping them separate from `hardware/` component images.

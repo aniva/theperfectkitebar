@@ -1,31 +1,316 @@
-# How to assemble ThePerfectKiteBar
+# ThePerfectKiteBar — Complete Bar Assembly Instructions (22mm OD / 1.4mm Front Lines)
 
-For line cutting targets and rope splicing lengths, refer to the [Rope Splicing & Cutting Dimensions](rope_dimensions.md) guide.
+> **Source Document:** Synced from the [TPKB Assembly Instructions Google Doc](https://docs.google.com/document/d/1mFv-3MVZ9bfA_YNBnJhy6OIoATGm-fL1KS-PPIM8Wjk/edit) using `scripts/sync_assembly_doc.py`.
+> For dynamic rope cutting & splicing calculations, see the [Rope Splicing & Cutting Dimensions Guide](rope_dimensions.md) and the [Interactive Splicing & Sizing Calculator](https://raw.githack.com/aniva/theperfectkitebar/main/docs/rope_calculator.html).
 
-## Tools Required
+---
 
-You will need the following tools to assemble the bar:
+**ThePerfecKiteBar**
 
-- **Hacksaw** – For cutting carbon fiber tube.  
-- **Drill** – For precision hole-making.  
-- **Measuring Tape** – Ensures accurate component placement.  
+GitHub: [https://github.com/aniva/theperfectkitebar](https://github.com/aniva/theperfectkitebar)
 
-## EVA Non-Slip Heat Shrink Tube Installation
+Last Updated: Nov 19, 2025
 
-To install the **EVA non-slip heat shrink tube**, follow these steps:
+# Overview
 
-1. Use **100°C boiling water** or a **heat gun** to shrink the tube.  
-2. If using a heat gun, apply heat evenly, working from **one end to the middle**, while slowly rotating the bar.  
-3. Ensure the tube is **fully heated**; **insufficient heating may cause slipping or stretching** during use.  
-4. EVA heat shrink tubing typically **does not shrink lengthwise**, so you can cut it **to the exact required length** before installation.  
-5. **Cutting tip:** Use a **scalpel** to cut the tube while it is flat for a clean edge.  
-6. **Recommended tube size:**  
-   - **25mm diameter** tube fits both **OD 24mm carbon tubes** and **OD 22mm carbon tubes**.  
+Instructions on how to build a complete ThePerfectKiteBar (TPKP) with a carbon tube of **22mm outer diameter and 20mm inner diameter.**
 
-## Testing and Tuning
+## Bar assembly instructions
 
-Before using **ThePerfectKiteBar**, ensure optimal performance by following these steps:
+### Tube OD22mm - Variant 7
 
-- **Strength Testing** – Apply load gradually to verify the bar’s durability.  
-- **Balance Check** – Ensure the control bar is symmetrical for even response.  
-- **Line Tension Adjustment** – Tune the flying lines for **optimal kite control**.  
+![Assembly step 1](../images/assembly/step_01.jpg)
+
+## Parts
+
+List of parts to 3D print, we recommend using [https://jlc3dp.com](https://jlc3dp.com/), see [here](#annex---jlc3dp) for more details.
+
+#### 3D Prints
+
+#### Bar Parts
+
+| Item | Quantity | Details | Link |
+| --- | --- | --- | --- |
+| Bar End | 2 | 1x [SLS 3201PA-F Nylon](https://jlc3dp.com/help/article/3201PA-F-Nylon) (black) AND then duplicate and choose: 1x [SLS 1172Pro Nylon](https://jlc3dp.com/help/article/Precimid-1172-Pro) (white) so you have two different colours for the bar ends | [STL](https://github.com/aniva/theperfectkitebar/blob/main/hardware/bar/carbon_tube_od22_id20mm/bar_end/leader_line_2.5mm/variant_7/bar-end_22-20_sls.stl) |
+| Bar End Knob | 2 | 1x [3SLS 3201PA-F Nylon](https://jlc3dp.com/help/article/3201PA-F-Nylon) (black) AND then duplicate and choose: 1x [SLS 1172Pro Nylon](https://jlc3dp.com/help/article/Precimid-1172-Pro) (white) so you have two different colours for the bar ends | [STL](https://github.com/aniva/theperfectkitebar/blob/main/hardware/bar/carbon_tube_od22_id20mm/bar_end/leader_line_2.5mm/variant_7/bar-end-knob_22-20_sls.stl) |
+| Centre Piece (m2.5x12) | 1 | [SLS 3201PA-F Nylon](https://jlc3dp.com/help/article/3201PA-F-Nylon) | [STL](https://github.com/aniva/theperfectkitebar/blob/main/hardware/bar/carbon_tube_od22_id20mm/bar_center_piece/variant_7/bar-center-piece_22_m2.5x12_sls.stl) |
+
+#### Tools
+
+| Item | Quantity | Details | Link |
+| --- | --- | --- | --- |
+| Drill guide | 1 | [316L-Stainless-Steel](https://jlc3dp.com/help/article/316L-Stainless-Steel) | [STL](https://github.com/aniva/theperfectkitebar/blob/main/hardware/tools/drilling/2mm_bolt/drill-guide_od22-od24_slm.stl) |
+| Drill guide adapter | 2 | [CBY Photosensitive Resin](https://jlc3dp.com/help/article/CBY-Photosensitive-Resin) | [STL](https://github.com/aniva/theperfectkitebar/blob/main/hardware/tools/drilling/2mm_bolt/drill-guide-adapter_od22_sla.stl) |
+| Alignment Jig | 2 | [CBY Photosensitive Resin](https://jlc3dp.com/help/article/CBY-Photosensitive-Resin) | [STL](https://github.com/aniva/theperfectkitebar/blob/main/hardware/tools/drilling/2mm_bolt/alignment_jig_od22_sla.stl) |
+
+#### Other parts
+
+| Item | Quantity | Details | Link |
+| --- | --- | --- | --- |
+| Carbon Tube | 1 | OD 22mm - ID 20 mm | [AliExpress](https://www.aliexpress.com/item/1005006772445126.html?spm=a2g0o.order_list.order_list_main.301.394e1802gatE3m) [[note](#annex---aliexpress)] |
+| Heat Shrink Tubing | 1 | OD 25mm - 1m thickness | [AliExpress](https://www.aliexpress.com/item/1005003672543021.html?spm=a2g0o.order_list.order_list_main.17.3b241802Iq3Un6) [[note](#annex---aliexpress)] |
+| ORing | 2 | OD 19mm ID 15mm, CS 2mm | [AliExpress](https://www.aliexpress.com/item/1005001460478918.html?spm=a2g0o.order_list.order_list_main.5.252e1802sT4wbP) [[note](#annex---aliexpress)] |
+| Bungee | 3ft | 2.5mm or other diameters (Amazon - Paracord Planet) | [Amazon](https://www.amazon.ca/gp/product/B06XKXK98Z/ref=ppx_yo_dt_b_search_asin_title?ie=UTF8&th=1&psc=1) |
+| Leader Line (red) | 6ft | Kingfisher Ropes 2.5mm Compact Braid Rope | [Fogh Marine](https://shop.foghmarine.com/compact-braid-25mm-rope.html) |
+| Leader Line (blue) | 6ft | Kingfisher Ropes 2.5mm Compact Braid Rope Red | [Fogh Marine](https://shop.foghmarine.com/compact-braid-25mm-rope.html) |
+| Metal rings (for adjustable leaders) - Stainless Steel | 2 | OD 9mm - ID 6mm | [AliExpress](https://www.aliexpress.com/item/1005003827310501.html?spm=a2g0o.order_list.order_list_main.91.56b01802ZyDELN) [[note](#annex---aliexpress)] |
+| Hex socket bolt (for center hole) - 316 Stainless Steel - DIN 912 | 2 | M2.5 - 12mm | [McMaster](https://www.mcmaster.com/92290A062/) |
+| Nut (for center hole) - 316 Stainless Steel - DIN 934 | 2 | M2.5 | [McMaster](https://www.mcmaster.com/94150A310/) |
+| Countersunk bolt (for bar ends) - 304 Stainless Steel - DIN 7991 | 8 | M2 - 18mm | [MacMaster](https://www.mcmaster.com/92125a101/) |
+| Nut (for bar ends) - 316 Stainless Steel - DIN 934 | 8 | M2 | [MacMaster](https://www.mcmaster.com/94150A305/) |
+| Whipping Twine (for line splicing) | 40m | 0.8mm | [Amazon](https://www.amazon.ca/dp/B08M25M796?ref=nb_sb_ss_w_as-reorder_k0_1_13&amp=&crid=1YG6P32AT41NK&amp=&sprefix=whipping+line) |
+
+## Assembly
+
+### Cleaning 3D parts
+
+Before assembling the 3D parts, you must clean them thoroughly. The prints have a considerable amount of residue buildup in the holes and channels that must be cleared out. You can use small brushes or wires to remove the debris. Please note that this process will create a significant amount of plastic dust, so make sure to do it in an appropriate location.
+
+### Installing bar end bungees
+
+1 - Insert the bungee on the bar end. 
+
+![Assembly step 2](../images/assembly/step_02.jpg)
+
+2- Make a figure 8 knots on one side and leave a long enough tail.
+
+![Assembly step 3](../images/assembly/step_03.jpg)
+
+3 - Make a second knot on the opposite side, make sure there is enough tension for the cap but enough to place the cap on the bar end.
+
+![Assembly step 4](../images/assembly/step_04.jpg)
+
+4 - Once you are happy with the knot placement, cut the bungee tails while leaving around 1cm which you will place inside the bar channel. Add the O-Ring.  Repeat the process for the other bar end.
+
+![Assembly step 5](../images/assembly/step_05.jpg)
+
+### Cutting carbon tube & drilling holes
+
+### Making, installing adjustable leaders
+
+We will follow the process for both 6ft leader lines. First we mark the end of the leader with a 12cm (part that will be buried) and 17cm (length of 5cm for the loop).
+
+![Assembly step 6](../images/assembly/step_06.jpg)
+
+Then, loosen the lines from that last point and do the same 15cm further.
+
+![Assembly step 7](../images/assembly/step_07.jpg)
+
+Then, insert a looped wire inside those two points.
+
+![Assembly step 8](../images/assembly/step_08.jpg)
+
+Use the loop to pull the end of the line back inside itself. It should look like this.
+
+![Assembly step 9](../images/assembly/step_09.jpg)
+
+To taper the end, remove and cut two or three braids at 2cm and at 1cm.
+
+![Assembly step 10](../images/assembly/step_10.jpg)
+
+After that, gently pull the sleeve over the lines, make sure the loop starts and ends at the mark we set earlier.
+
+![Assembly step 11](../images/assembly/step_11.jpg)
+
+When done, insert the line into the bar end, and secure the loop like so, the line must sit tight and deep in the insert.
+
+![Assembly step 12](../images/assembly/step_12.jpg)
+
+![Assembly step 13](../images/assembly/step_13.jpg)
+
+Once this is done, do not forget to insert the ring, we will use this to adjust the length of the leader lines.
+
+![Assembly step 14](../images/assembly/step_14.jpg)
+
+Now proceed by making a loop at the other side of the line. Follow the extract same steps mentioned before.
+
+![Assembly step 15](../images/assembly/step_15.jpg)
+
+The new loops need to be secured. For that we will use the Robline Whipping Twine stitched a few cm of the ends. For a clean cut, we suggest burning the end with a lighter.
+
+![Assembly step 16](../images/assembly/step_16.jpg)
+
+![Assembly step 17](../images/assembly/step_17.jpg)
+
+### Final assembly with grip
+
+For both bar ends, make sure to place the O-Ring and secure the nuts tightly. To secure them in place, screw them with the bolt which you then remove. Then install one bar end only, in our case the red leader will be used for the left side.
+
+![Assembly step 18](../images/assembly/step_18.jpg)
+
+![Assembly step 19](../images/assembly/step_19.jpg)
+
+The grip should start from the end of the bar (left-side), to approximately 4m inside the middle part. In our case that’s about **TODO** cm. Use a heat gun to secure the grip in place, note that the bar end is plastic, so don’t over heat that side. After installing, insert the middle hole, the other grip and finally the other bar end like so.
+
+![Assembly step 20](../images/assembly/step_20.jpg)
+
+Then proceed to secure the other grip with a heat gun.
+
+![Assembly step 21](../images/assembly/step_21.jpg)
+
+Et voila
+
+![Assembly step 22](../images/assembly/step_22.jpg)
+
+## QR assembly instructions
+
+### 4mm bolt - Variant 6
+
+## Parts
+
+List of parts to 3D print, we recommend using [https://jlc3dp.com](https://jlc3dp.com/), see [here](#annex---jlc3dp) for more details.
+
+#### 3D Prints
+
+#### QR Parts
+
+| Item | Quantity | Details | Link |
+| --- | --- | --- | --- |
+| QR Case | 1 | [SLS 3201PA-F Nylon](https://jlc3dp.com/help/article/3201PA-F-Nylon) (black) | [STL](https://github.com/aniva/theperfectkitebar/blob/749f86c8f5551f4d8672b70101d38b576acc4239/hardware/quick_release/4mm_bolt/titanium_gr5_0.125_0.187in/variant_6/qr-case_m4_sls.stl) |
+| Wheel | 1 | [MJF PA12-HP-Nylon](https://jlc3dp.com/help/article/PA12-HP-Nylon) | [STL](https://github.com/aniva/theperfectkitebar/blob/749f86c8f5551f4d8672b70101d38b576acc4239/hardware/quick_release/4mm_bolt/titanium_gr5_0.125_0.187in/variant_6/slider-rope-wheel_7x12.5.stl) |
+
+#### Other parts
+
+| Item | Quantity | Details | Link |
+| --- | --- | --- | --- |
+| QR titanium spacer (tube) | 2x 13mm | OD 6mm - ID 4mm | [AlliExpress](https://www.aliexpress.com/item/1005004429547885.html?spm=a2g0o.productlist.main.1.2221XBv5XBv51B) [[note](#annex---aliexpress)] |
+
+## Swivel assembly instructions
+
+## Parts
+
+List of parts to 3D print, we recommend using [https://jlc3dp.com](https://jlc3dp.com/), see [here](#annex---jlc3dp) for more details.
+
+#### 3D Prints
+
+#### Swivel Parts
+
+| Item | Quantity | Details | Link |
+| --- | --- | --- | --- |
+| Swivel Cap | 1 | [SLS 3201PA-F Nylon](https://jlc3dp.com/help/article/3201PA-F-Nylon) | [STL](https://github.com/aniva/theperfectkitebar/blob/c854ea01d97799a941306836fb42b6cf8d601892/hardware/swivel/sheeting_rope_4mm/bearing_ZR51103/swivel-cap/variant_4/swivel-cap_sls.stl) |
+| Swivel Cap retainer | 1 | [SLS 3201PA-F Nylon](https://jlc3dp.com/help/article/3201PA-F-Nylon) | [STL](https://github.com/aniva/theperfectkitebar/blob/c854ea01d97799a941306836fb42b6cf8d601892/hardware/swivel/sheeting_rope_4mm/bearing_ZR51103/swivel-cap/variant_4/swivel-cap-retainer_sls.stl) |
+| Swivel Housing | 1 | SLM [316L Stainless Steel](https://jlc3dp.com/help/article/316L-Stainless-Steel) | [STL](https://github.com/aniva/theperfectkitebar/blob/c854ea01d97799a941306836fb42b6cf8d601892/hardware/swivel/sheeting_rope_4mm/bearing_ZR51103/swivel_housing_and_shaft/variant_4/swivel-housing_4.5x42x17x3x9_slm.stl) |
+| Swivel Shaft | 1 | SLM [316L Stainless Steel](https://jlc3dp.com/help/article/316L-Stainless-Steel) | [STL](https://github.com/aniva/theperfectkitebar/blob/c854ea01d97799a941306836fb42b6cf8d601892/hardware/swivel/sheeting_rope_4mm/bearing_ZR51103/swivel_housing_and_shaft/variant_4/swivel-shaft_17x3x9_slm.stl) |
+
+#### Other parts
+
+| Item | Quantity | Details | Link |
+| --- | --- | --- | --- |
+| Ceramic Bearing | 1 | t | [AlliExpress](https://www.aliexpress.com/item/1005004924283394.html?spm=a2g0o.order_list.order_list_main.23.56b01802ZyDELN) [[note](#annex---aliexpress)] |
+| Metal Ring for Safety | 1 | m3 ID15mm (M3 Heavy Duty Welded Round Rings 304 Stainless Steel Smooth Solid O Ring For Rigging Marine_ | [AlliExpress](https://www.aliexpress.com/item/1005005646746570.html?spm=a2g0o.detail.pcDetailTopMoreOtherSeller.4.3d452xY52xY5xe) [[note](#annex---aliexpress)] |
+| Safety line | 6ft | 2.5mm Marlow Excel D-12 Max SK78 Rope |  |
+
+## Assembly
+
+### Splicing power line and shaft cover.
+
+1. Start by making a loop. Splice 20cm and leave 5cm for the loop. Do not stitch the loop.
+
+![Assembly step 23](../images/assembly/step_23.jpg)
+
+2. Keep 97cm of shaft length. Create a hole in the shaft. The tail length should be roughly ¾ the length of the loop. Insert the power line through that hole tail first. For easy insertion, slide the shaft on the tail, the process should be easy. Make sure to exit the shaft on the other side in a similar fashion. The “tail” will be spliced into the power line.
+
+![Assembly step 24](../images/assembly/step_24.jpg)
+
+3. You should have something like this. 
+
+![Assembly step 25](../images/assembly/step_25.jpg)
+
+4. From here, stitch the shaft and the power line up to the base of the loop. Splice the tail into the loop like so. Don’t splice the end of the rope just yet. 
+
+![Assembly step 26](../images/assembly/step_26.jpg)
+
+### Assembly of the Swivel and power line.
+
+1. Assemble the swivel like so. Make sure everything is aligned  perfectly 
+
+![Assembly step 27](../images/assembly/step_27.jpg)
+
+2. Pass the loop into the swivel like so (use a wire to facilitate the process). 
+
+![Assembly step 28](../images/assembly/step_28.jpg)
+
+3. Stop when the loop is passed like so. 
+
+![Assembly step 29](../images/assembly/step_29.jpg)
+
+4. Pass the end of the rope, make sure the knot is tight. 
+
+![Assembly step 30](../images/assembly/step_30.jpg)
+
+5. Insert the cap. Make sure the hole for the safety line is aligned with the hole behind the knot.                                        
+
+![Assembly step 31](../images/assembly/step_31.jpg)
+
+6. Splice the end of the sleeve into the rope. Make sure the sleeve is stretched fully before doing so. You don’t need to stitch the sleeve here. (It will be secured by the trim. 
+
+![Assembly step 32](../images/assembly/step_32.jpg)
+
+### Assembly of the safety line
+
+Splice one end of the 6t safety line. Follow the same process as the one done earlier for the 2.5mm leader lines. Then install the ring or the swivel.
+
+![Assembly step 33](../images/assembly/step_33.jpg)
+
+Insert the safety line and the power line in the bar like so.
+
+![Assembly step 34](../images/assembly/step_34.jpg)
+
+Then insert the trim bits like so, the distance from the end of the rope to the bottom of the plastic part should be around 60cm (throw).
+
+![Assembly step 35](../images/assembly/step_35.jpg)
+
+![Assembly step 36](../images/assembly/step_36.jpg)
+
+## Trim assembly instructions
+
+**Sheeting Rope 4mm - Front line 1.4 - Variant 3**
+
+## Parts
+
+List of parts to 3D print, we recommend using [https://jlc3dp.com](https://jlc3dp.com/), see [here](#annex---jlc3dp) for more details.
+
+#### 3D Prints
+
+#### Trim Parts
+
+| Item | Quantity | Details | Link |
+| --- | --- | --- | --- |
+| Cleat Base | 1 | [MJF PA12-HP-Nylon](https://jlc3dp.com/help/article/PA12-HP-Nylon) | [STL](https://github.com/aniva/theperfectkitebar/blob/749f86c8f5551f4d8672b70101d38b576acc4239/hardware/trim/sheeting_rope_4mm/cleat/variant_3/cleat-base_4_mjf.stl) |
+| Trim Stopper | 1 | [3201PA-F Nylon](https://jlc3dp.com/help/article/3201PA-F-Nylon) | [STL](https://github.com/aniva/theperfectkitebar/blob/749f86c8f5551f4d8672b70101d38b576acc4239/hardware/trim/sheeting_rope_4mm/cleat/variant_3/trim_stopper_4_mjf.stl) |
+| V-Spliter 1.4mm | 1 | [MJF PA12-HP-Nylon](https://jlc3dp.com/help/article/PA12-HP-Nylon) | [STL](https://github.com/aniva/theperfectkitebar/blob/749f86c8f5551f4d8672b70101d38b576acc4239/hardware/trim/sheeting_rope_4mm/front_line_1.4mm/v-splitter/variant_3/v-splitter_4x14_mjf.step) |
+
+## Annex - JLC3DP
+
+To begin, create an account and click [here](https://jlc3dp.com/3d-printing-quote) to start a new order. Upload the STL models referenced in the document. Once each part is uploaded, select the appropriate material and provide a detailed description to confirm they are not firearm components. We recommend selecting "Toy -> Other" and including "kite bar" in the description. Save each item to your cart to ensure your work is not lost. Please be aware that you may receive [an email with a warning](https://github.com/aniva/theperfectkitebar/blob/main/images/jlc3dp_warning.jpeg) about your order; you can simply reply to authorize the company to proceed.
+
+## Annex - AliExpress
+
+Aliexpress links sometimes just take you to the product - make sure you select the right item!
+
+## Annex - FogMarine
+
+Sample Order from Fog Marine
+
+1. Racing Micro Cleat 1-6mm (1/32" - 1/4") Rope - clear
+2. Dyneema Chafe Cover XS (4–6mm) Black
+- 4ft × $1.65 = $6.60
+- Use: Cover over power line (for smoother handling)
+3. 4mm Marlow Excel D-12 Max SK78 Rope
+- 7ft × $2.20 = $15.40
+- Use: Power line
+4. 2.5mm Compact Braid Rope RED
+- 3ft × $0.80 = $2.40
+- Use: Pigtails on steering lines
+5. 2.5mm Compact Braid Rope BLUE
+- 3ft × $0.80 = $2.40
+- Use: Pigtails on steering lines
+6. 2.5mm Compact Braid Rope BLUE
+- 6ft × $1.10 = $6.60
+- Use: Leaders
+7. 2.5mm Compact Braid Rope RED
+- 6ft × $1.10 = $6.60
+- Use: Leaders
+8. 2.5mm Marlow Excel D-12 Max SK78 Rope
+- 15ft × $1.35 = $20.25
+- Use: Safety line and adjustable pigtails on front lines
