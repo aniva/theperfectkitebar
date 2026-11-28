@@ -280,6 +280,12 @@ List of parts to 3D print, we recommend using [https://jlc3dp.com](https://jlc3d
 | Trim Stopper | 1 | [3201PA-F Nylon](https://jlc3dp.com/help/article/3201PA-F-Nylon) | [STL](https://github.com/aniva/theperfectkitebar/blob/749f86c8f5551f4d8672b70101d38b576acc4239/hardware/trim/sheeting_rope_4mm/cleat/variant_3/trim_stopper_4_mjf.stl) |
 | V-Spliter 1.4mm | 1 | [MJF PA12-HP-Nylon](https://jlc3dp.com/help/article/PA12-HP-Nylon) | [STL](https://github.com/aniva/theperfectkitebar/blob/749f86c8f5551f4d8672b70101d38b576acc4239/hardware/trim/sheeting_rope_4mm/front_line_1.4mm/v-splitter/variant_3/v-splitter_4x14_mjf.step) |
 
+## Final Line Check & Trimming
+
+Once assembly is complete, anchor all four lines (e.g., to a tree or fixed point), pull the bar to full power (sheeted all the way in with the trim fully released), and verify that all four lines are equal in length. Adjust the steering-line knots or front-line pigtails as needed so the bar is properly trimmed before your first session.
+
+<img src="../images/assembly/bar_22-20_v7_rigged-field-check_01.jpg" alt="Rigged bar line check and trimming in the field" width="520">
+
 ## Annex - JLC3DP
 
 To begin, create an account and click [here](https://jlc3dp.com/3d-printing-quote) to start a new order. Upload the STL models referenced in the document. Once each part is uploaded, select the appropriate material and provide a detailed description to confirm they are not firearm components. We recommend selecting "Toy -> Other" and including "kite bar" in the description. Save each item to your cart to ensure your work is not lost. Please be aware that you may receive [an email with a warning](https://github.com/aniva/theperfectkitebar/blob/main/images/jlc3dp_warning.jpeg) about your order; you can simply reply to authorize the company to proceed.
