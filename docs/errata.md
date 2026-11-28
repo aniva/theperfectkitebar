@@ -14,3 +14,15 @@ Real-world component failures, wear incidents, and lessons learned during multi-
   - **Proactive replacement**: Replace the ~35 cm 2.5mm elastic bungee cord on a preventative schedule (e.g., every season or after heavy saltwater/UV exposure).
 
 <img src="../images/errata/errata_qr-v6_bungee-wear_2026-07-28.jpg" alt="QR Variant 6 broken internal bungee after 2.5 seasons without replacement" width="480">
+
+---
+
+## 2. Harness Slider Rope Snap Mid-Jump & Swivel Cap Damage (`2026-09-13`)
+
+- **Affected Parts**: Harness slider rope (Stealth Bar, third-party hardware) → secondary shock damage to [Swivel Cap](../hardware/swivel/README.md) (`swivel-cap_sls`)
+- **What Happened**: The harness sliding rope snapped during a jump (not a direct TPKB bar failure). Because the kite released mid-air under jump load, the sudden shock broke the **SLS Swivel Cap**; the cap was easily replaced while the metal swivel housing, shaft, and ceramic bearing remained intact.
+- **Lesson & Maintenance**:
+  - Regularly inspect harness slider ropes for abrasion—especially before jumping sessions.
+  - Keep a spare printed **Swivel Cap** (`swivel-cap_sls`) in your repair kit so secondary shock damage can be repaired in minutes in the field.
+
+<img src="../images/errata/errata_harness-slider_rope-snap_2026-09-13.jpg" alt="Snapped harness slider rope after mid-jump failure" width="540">
