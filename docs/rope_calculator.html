@@ -886,8 +886,12 @@
 
                     <!-- ROPES: STRAIGHT SAFETY LINE (Orange, left of sheeting line, through back of cleat base to Left Front Line) -->
                     <g id="svg-safety" class="svg-group" data-target="svg-safety">
-                        <!-- Goes straight up on the left (x=415) through back spine of cleat base to top-left T-bar of V-Splitter (x=415, y=108) to meet Left Front Line, then down to Swivel Cap (y=584) -->
-                        <path d="M 415 108 L 415 576 C 415 586, 430 588, 430 598"
+                        <!-- Top segment: V-Splitter (y=108) down to Cleat Base top (y=248) -->
+                        <line x1="415" y1="108" x2="415" y2="248" stroke="var(--rope-orange)" stroke-width="2.6" stroke-linecap="round" class="rope-stroke"/>
+                        <!-- Dotted segment passing INSIDE the Cleat Base (y=248..352) -->
+                        <line x1="415" y1="248" x2="415" y2="352" stroke="var(--rope-orange)" stroke-width="2.4" stroke-dasharray="4 3" stroke-opacity="0.85" stroke-linecap="round" class="rope-stroke"/>
+                        <!-- Lower segment: Cleat Base bottom (y=352) down through Bar Center to Swivel Cap (y=584) -->
+                        <path d="M 415 352 L 415 576 C 415 586, 430 588, 430 598"
                               fill="none" stroke="var(--rope-orange)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" class="rope-stroke"/>
                         <circle cx="415" cy="108" r="4" fill="var(--rope-orange)"/>
 
