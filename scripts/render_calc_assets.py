@@ -196,10 +196,10 @@ def main() -> None:
         ("trim_stopper.png", [
             (HW / "trim/sheeting_rope_4mm/cleat/variant_3/trim_stopper_4_mjf.stl", nylon_light),
         ], (2, 0, 1), False, False, 3.5),
-        # V-Splitter: rotated 180 deg around Z axis (flip_x=True) so longer T-end is on the right for the safety line
+        # V-Splitter: longer T-end on the left (flip_x=False) for the left-side safety line
         ("v_splitter.png", [
             (HW / "trim/sheeting_rope_4mm/front_line_1.4mm/v-splitter/variant_3/v-splitter_4x14_mjf.stl", mjf_grey),
-        ], (1, 2, 0), True, True, 4.0),
+        ], (1, 2, 0), True, False, 4.0),
         # QR Case: X horizontal, Z vertical, Y depth
         ("qr_case.png", [
             (HW / "quick_release/4mm_bolt/titanium_gr5_0.125_0.187in/variant_6/qr-case_m4_sls.stl", nylon_dark),
