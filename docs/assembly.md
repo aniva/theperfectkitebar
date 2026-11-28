@@ -13,7 +13,55 @@ Last Updated: Nov 19, 2025
 
 # Overview
 
-Instructions on how to build a complete ThePerfectKiteBar (TPKP) with a carbon tube of **22mm outer diameter and 20mm inner diameter.**
+Instructions on how to build a complete ThePerfectKiteBar (TPKB) with a carbon tube of **22mm outer diameter and 20mm inner diameter.**
+
+## Build Process Overview
+
+```mermaid
+flowchart TD
+    subgraph P1["1. Plan & Order"]
+        A["Choose Variant & Specs<br/>(22/24mm tube, V7 vs V8, width, line sizes)"] --> B["Calculate Rope Lengths<br/>(Rope Calculator)"]
+        B --> C1["Order 3D Prints (JLC3DP)<br/>SLS + MJF + SLM + 2mm Drilling Jig"]
+        B --> C2["Order Hardware (AliExpress / Amazon)<br/>Carbon tube, bolts/nuts, O-rings, bearing, QR pin, grip, bungee"]
+        B --> C3["Order Laser-Cut Titanium (SendCutSend.com)<br/>QR shackle & claw (e.g. m4_for_m6 QR)"]
+        B --> C4["Order Ropes & Rigging (Fogh Marine)<br/>4mm & 2.5mm SK78, 2.5mm Braid, chafe sleeve, cleat, twine, flying lines"]
+        B --> C5["Gather Tools<br/>2mm drill, splicing fid/wire, sewing kit, heat gun, polishing tools"]
+    end
+
+    subgraph P2["2. Receive & Prep"]
+        C1 & C2 & C3 & C4 & C5 --> D["Receive & Inspect Parts<br/>Test-fit bearing, tube, print materials"]
+        D --> E{"Variant 8 SLM<br/>Titanium Hub?"}
+        E -- Yes --> F["Cut Tube in 2 Halves (Ends +5cm, V8 +40mm)<br/>Polish Inside Center Hole (Mandatory)<br/>Drill inner & outer ends w/ 2mm jig"]
+        E -- No (Variant 7) --> G["Cut Single Tube (Ends +5cm)<br/>Drill outer ends w/ 2mm jig"]
+    end
+
+    subgraph P3["3. Build & Rigging"]
+        F & G --> H["Splice & Stitch Leader Lines<br/>Seat in bar ends + add adjustment rings"]
+        H --> I["Assemble Bar, Center Piece & Grips<br/>Bolt bar ends, slide & heat-shrink grips"]
+        I --> J["Splice Power Line & Chafe Sleeve<br/>Assemble Ceramic Swivel & Cap"]
+        J --> K["Splice Safety Line + Ring<br/>Thread both through bar center hole"]
+        K --> L["Install Trim System (~60cm throw)<br/>Cleat base, stopper, micro cleat, V-splitter"]
+        L --> M["Assemble Quick Release (QR)<br/>Case, wheel, bungee, release pin, Ti shackle & claw"]
+        M --> N["Make & Attach Flying Lines + Pigtails<br/>Connect to leaders & V-splitter"]
+    end
+
+    subgraph P4["4. Trim & Test"]
+        N --> O["Land Line Check & Trim<br/>Anchor 4 lines, full power, equalize lengths"]
+        O --> P["Dry-Test QR Release Under Tension"]
+        P --> Q["Fly!"]
+    end
+```
+
+| Phase | Step | Reference |
+| :--- | :--- | :--- |
+| **1. Plan & Order** | Choose variant & inspect builds | [Community Builds](community_builds.md) · [Hardware Overview](../README.md#project-structure--navigation) |
+| **1. Plan & Order** | Calculate exact rope cut lengths | [Interactive Rope Calculator](https://aniva.github.io/theperfectkitebar/docs/rope_calculator.html) · [Rope Dimensions](rope_dimensions.md) |
+| **1. Plan & Order** | Order 3D prints + drilling jig | [3D Print Material Guide](../README.md#general-3d-print-material-selection-guide) · [JLC3DP Annex](#annex---jlc3dp) · [Tools](../hardware/tools/README.md) |
+| **1. Plan & Order** | Order SendCutSend Ti parts | [SendCutSend Annex](#annex---sendcutsend) |
+| **1. Plan & Order** | Order AliExpress / Amazon & Fogh Marine | [AliExpress Annex](#annex---aliexpress) · [Fogh Marine Annex](#annex---fogmarine) |
+| **2. Prep** | Cut tubes & polish Variant 8 SLM hub | [Variant 8 Section](#variant-8--slm-titanium-central-piece) · [Variant 8 Hardware Page](../hardware/bar/carbon_tube_od22_id20mm/bar_center_piece/README.md#installed-on-assembled-bar-titanium-slm) |
+| **3. Build** | Bar, leaders, swivel, QR & trim | [Bar & Grip](#final-assembly-with-grip) · [QR](#qr-assembly-instructions) · [Swivel & Lines](#assembly) · [Trim](#trim-assembly-instructions) |
+| **4. Trim & Test** | Final 4-line equalization & field check | [Final Line Check & Trimming](#final-line-check--trimming) |
 
 ## Bar assembly instructions
 
@@ -156,6 +204,7 @@ Et voila
 
 If you are building with the [Variant 8 Inline SLM Titanium Center-Hole Hub](../hardware/bar/carbon_tube_od22_id20mm/bar_center_piece/README.md#variant-8-inline-slm-titanium-center-hole-hub) (split 22mm OD / 20mm ID carbon tubes) instead of the Variant 7 snap-on clamp:
 
+- **Carbon Tube Length Calculation:** Cut the carbon tube into **two equal halves**. Remember that both bar ends combined add **~5 cm** to the total bar length, and the Variant 8 central piece adds **~40 mm (4 cm)** — so for a target bar width $W$, cut two halves totaling $W - 9\text{ cm}$ (e.g., for a 50 cm bar, cut two ~20.5 cm tube halves).
 - Drill both inner ends of the two carbon tube halves using the same 2mm bolt drilling jig used for the bar ends, and bolt them onto the titanium hub sleeves.
 - **Polishing (Important):** Straight out of the SLM printer, the titanium part has a rough, matte finish and does **not** look polished—the photos in the Variant 8 hardware page show user-polished parts. Polishing the outside is optional for visual appeal, **but polishing the inside of the center hole is mandatory** to reduce friction and wear on the sheeting line (inside its chafe sleeve).
 
@@ -299,7 +348,13 @@ To begin, create an account and click [here](https://jlc3dp.com/3d-printing-quot
 
 ## Annex - AliExpress
 
-Aliexpress links sometimes just take you to the product - make sure you select the right item!
+Aliexpress links sometimes just take you to the product - make sure you select the right item! Note that the QR release pin can be ordered from either **Amazon** or **AliExpress**.
+
+## Annex - SendCutSend
+
+Metal QR parts (shackle and claw) are laser-cut in Grade 5 Titanium via [SendCutSend.com](https://sendcutsend.com/). Below is a sample order for the `m4_for_m6` QR setup (`qr_shackle_m4_for_m6_v5_scs.step` and `qr_claw_m6_v5_scs.step`):
+
+<img src="../images/assembly/sendcutsend_sample_order.png" alt="Sample SendCutSend order for m4_for_m6 QR titanium shackle and claw" width="680">
 
 ## Annex - FogMarine
 
