@@ -26,3 +26,14 @@ Real-world component failures, wear incidents, and lessons learned during multi-
   - Keep a spare printed **Swivel Cap** (`swivel-cap_sls`) in your repair kit so secondary shock damage can be repaired in minutes in the field.
 
 <img src="../images/errata/errata_harness-slider_rope-snap_2026-09-13.jpg" alt="Snapped harness slider rope after mid-jump failure" width="540">
+
+---
+
+## 3. Cleat Base Fracture — Overpowered Surfboard Session (`2026-10-06`)
+
+- **Component**: [Trim — Cleat Base](../hardware/trim/README.md) (`cleat-base_4`)
+- **What Happened**: The cleat base fractured during an overpowered kitesurfing session on a surfboard. *(Reminder: **ThePerfectKiteBar is specifically designed and targeted for kite-foiling**, where line and trim loads are typically lower than overpowered surfboard or twintip riding.)*
+- **Root Cause**: Material/process choice—this failed part was printed in **SLS** (`3201PA-F`), whereas **MJF (`PA12-HP` or `PA11-HP`)** is the preferred and specified process for the cleat base due to stronger, more uniform mechanical properties.
+- **Resolution & Monitoring**: Replacing the cleat base with an **MJF** print and continuing to monitor whether the cleat base geometry needs additional structural reinforcement.
+
+<img src="../images/errata/errata_cleat-base_sls-break_2026-10-06.jpg" alt="Broken SLS cleat base from overpowered surfboard session" width="520">
