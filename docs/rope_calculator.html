@@ -889,11 +889,9 @@
 
                     <!-- ROPES: STRAIGHT SAFETY LINE (Orange, NO BUNGEE) -->
                     <g id="svg-safety" class="svg-group" data-target="svg-safety">
-                        <!-- Straight line from Metal Ring below Swivel -> through Swivel Cap -> through Bar Center -> up alongside trim to V-Splitter -->
-                        <line x1="442" y1="654" x2="442" y2="156" stroke="var(--rope-orange)" stroke-width="2.6" stroke-linecap="round" class="rope-stroke"/>
-                        <!-- Metal Safety Ring (for safety leash) -->
-                        <circle cx="442" cy="662" r="8" fill="none" stroke="#f59e0b" stroke-width="2.5"/>
-                        <text x="456" y="666" class="hw-label">Safety Leash Ring (No Bungee)</text>
+                        <!-- Straight line alongside trim down to Swivel Cap entry (y=584), then curves into center swivel tube (x=430) -->
+                        <path d="M 442 156 L 442 576 C 442 586, 430 588, 430 598"
+                              fill="none" stroke="var(--rope-orange)" stroke-width="2.6" stroke-linecap="round" class="rope-stroke"/>
 
                         <!-- Safety Line Callout -->
                         <line x1="446" y1="215" x2="555" y2="215" class="dim-line"/>
@@ -906,8 +904,17 @@
                     <image href="../images/calculator/swivel_assembly.png" x="401" y="575" width="58" height="98" preserveAspectRatio="xMidYMid meet"/>
                     <text x="392" y="618" class="hw-label" text-anchor="end">Swivel + Cap</text>
 
-                    <image href="../images/calculator/qr_case.png" x="394" y="684" width="72" height="47" preserveAspectRatio="xMidYMid meet"/>
-                    <text x="386" y="711" class="hw-label" text-anchor="end">Quick Release</text>
+                    <!-- Safety line passing INSIDE the hollow swivel shaft tube -> through housing -> Safety Leash Ring -->
+                    <g class="svg-group" data-target="svg-safety">
+                        <line x1="430" y1="598" x2="430" y2="640" stroke="var(--rope-orange)" stroke-width="2.4" stroke-dasharray="4 3" stroke-opacity="0.85" stroke-linecap="round" class="rope-stroke"/>
+                        <line x1="430" y1="640" x2="430" y2="670" stroke="var(--rope-orange)" stroke-width="2.6" stroke-linecap="round" class="rope-stroke"/>
+                        <!-- Metal Safety Ring (centered below swivel tube) -->
+                        <circle cx="430" cy="678" r="8" fill="none" stroke="#f59e0b" stroke-width="2.5"/>
+                        <text x="446" y="682" class="hw-label">Safety Leash Ring (No Bungee)</text>
+                    </g>
+
+                    <image href="../images/calculator/qr_case.png" x="394" y="694" width="72" height="47" preserveAspectRatio="xMidYMid meet"/>
+                    <text x="386" y="721" class="hw-label" text-anchor="end">Quick Release</text>
 
                     <!-- ROPES: STEERING LEADERS (Red, passing through J-horn channel to bottom loop) -->
                     <g id="svg-leaders" class="svg-group" data-target="svg-leaders">
