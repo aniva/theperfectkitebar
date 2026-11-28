@@ -31,7 +31,7 @@ The tail of the sheeting line exiting the left side of the cleat, ending with a 
 The outer diameter of the hollow carbon control bar (21 mm, 22 mm, 23 mm, or 24 mm). It guides the leader lines inside the bar ends.
 
 ### Cleat & V-Splitter Trim `(B2, B3, B4)`
-The **Cleat Base** secures the sheeting line at the top of the throw, while the **V-Splitter** redirects the sheeting line back down to the cleat (2:1 pulley-free trim loop) and exits through the **Trim Stopper** knob.
+The **Cleat Base** secures the sheeting line at the top of the throw, while the **V-Splitter** redirects the sheeting line back down to the cleat (2:1 trim loop) and exits through the **Trim Stopper** knob.
 * **Cleat Length (B2)**: Fixed at `6 cm`.
 * **Cleat Width (B3)**: Fixed at `1 cm`.
 * **Cleat Holes (B4)**: Fixed at `4` routing holes.
@@ -87,7 +87,7 @@ These formulas are implemented dynamically in the [Interactive Calculator](https
 * **Chafe Sleeve Required Length**:
   $$\text{Chafe Sleeve} = \text{Throw} + \text{Depower Move} + \text{Splice Loop} + 3\text{ cm}$$
   * *Example (65cm Throw, 25cm Move)*: $65 + 25 + 4 + 3 = 97.0\text{ cm}$
-* **Safety Line**: Straight 2.5mm or 3.0mm Dyneema line with a welded stainless steel ring for the safety leash, passing directly through the swivel and bar center (no bungee).
+* **Safety Line**: Straight 2.5mm or 3.0mm Dyneema line with a welded stainless steel ring for the safety leash, passing directly through the swivel and bar center.
 
 ---
 
