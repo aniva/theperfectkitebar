@@ -75,6 +75,7 @@ class GDocHTMLParser(HTMLParser):
         self.bold_classes = bold_classes
         self.italic_classes = italic_classes
         self.in_body = False
+        self.in_comments_footer = False
         self.blocks: list[dict] = []
         self.bookmarks: dict[str, str] = {}
         self.pending_bookmark_ids: list[str] = []
@@ -110,7 +111,7 @@ class GDocHTMLParser(HTMLParser):
         if tag == "body":
             self.in_body = True
             return
-        if not self.in_body:
+        if not self.in_body or self.in_comments_footer:
             return
 
         cls_list = (attr.get("class") or "").split()
@@ -160,12 +161,15 @@ class GDocHTMLParser(HTMLParser):
             pass
         elif tag == "a":
             anchor_id = attr.get("id")
-            if anchor_id:
+            if anchor_id and not anchor_id.startswith("cmnt_ref"):
                 self.pending_bookmark_ids.append(anchor_id)
             href = attr.get("href")
             if href:
+                if href.startswith("#cmnt_ref"):
+                    self.in_comments_footer = True
+                    return
                 if href.startswith("#cmnt"):
-                    # Skip Google Doc comment anchor markers like [a], [b]
+                    # Skip Google Doc inline comment anchor markers like [a], [b]
                     self.link_href = "__SKIP_COMMENT__"
                     self.link_buf = []
                 else:
@@ -193,7 +197,7 @@ class GDocHTMLParser(HTMLParser):
                 self._flush_inline_to_target(token)
 
     def handle_endtag(self, tag: str) -> None:
-        if not self.in_body:
+        if not self.in_body or self.in_comments_footer:
             return
         if tag == "body":
             self.in_body = False
@@ -257,7 +261,7 @@ class GDocHTMLParser(HTMLParser):
                 self.span_stack.pop()
 
     def handle_data(self, data: str) -> None:
-        if not self.in_body:
+        if not self.in_body or self.in_comments_footer:
             return
         if not data:
             return
@@ -466,8 +470,9 @@ def convert_zip_to_markdown(zip_bytes: bytes) -> None:
                     md_lines.append(resolve_bookmarks(line))
 
         content = "\n".join(md_lines)
-        # Remove Google Docs comment footer if any slipped through via id links
+        # Defense-in-depth: strip any personal emails or comment footers
         content = re.sub(r"\n\[\[[a-z]+\]\]\(#cmnt_ref\d+\).*", "", content, flags=re.DOTALL)
+        content = re.sub(r"@?[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}", "[redacted]", content)
         content = re.sub(r"\n{3,}", "\n\n", content).strip() + "\n"
         OUTPUT_MD.write_text(content, encoding="utf-8")
         print(f"Synced {OUTPUT_MD.relative_to(REPO_ROOT)} ({img_counter} images saved to {OUTPUT_IMG_DIR.relative_to(REPO_ROOT)}/)")
