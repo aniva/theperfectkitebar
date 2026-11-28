@@ -415,7 +415,7 @@ def convert_zip_to_markdown(zip_bytes: bytes) -> None:
             "# ThePerfectKiteBar — Complete Bar Assembly Instructions (22mm OD / 1.4mm Front Lines)",
             "",
             f"> **Source Document:** Synced from the [TPKB Assembly Instructions Google Doc]({DOC_URL}) using `scripts/sync_assembly_doc.py`.",
-            "> For dynamic rope cutting & splicing calculations, see the [Rope Splicing & Cutting Dimensions Guide](rope_dimensions.md) and the [Interactive Splicing & Sizing Calculator](https://raw.githack.com/aniva/theperfectkitebar/main/docs/rope_calculator.html).",
+            "> For dynamic rope cutting & splicing calculations, see the [Rope Splicing & Cutting Dimensions Guide](rope_dimensions.md) and the [Interactive Splicing & Sizing Calculator](https://aniva.github.io/theperfectkitebar/docs/rope_calculator.html).",
             "",
             "---",
             "",

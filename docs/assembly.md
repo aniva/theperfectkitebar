@@ -1,7 +1,7 @@
 # ThePerfectKiteBar — Complete Bar Assembly Instructions (22mm OD / 1.4mm Front Lines)
 
 > **Source Document:** Synced from the [TPKB Assembly Instructions Google Doc](https://docs.google.com/document/d/1mFv-3MVZ9bfA_YNBnJhy6OIoATGm-fL1KS-PPIM8Wjk/edit) using `scripts/sync_assembly_doc.py`.
-> For dynamic rope cutting & splicing calculations, see the [Rope Splicing & Cutting Dimensions Guide](rope_dimensions.md) and the [Interactive Splicing & Sizing Calculator](https://raw.githack.com/aniva/theperfectkitebar/main/docs/rope_calculator.html).
+> For dynamic rope cutting & splicing calculations, see the [Rope Splicing & Cutting Dimensions Guide](rope_dimensions.md) and the [Interactive Splicing & Sizing Calculator](https://aniva.github.io/theperfectkitebar/docs/rope_calculator.html).
 
 ---
 
