@@ -170,10 +170,10 @@ def main() -> None:
 
     renders = [
         # Bar End (OD 22mm, Variant 7): X horizontal, Z vertical, Y depth
-        # Left bar end: flip_x=True so 100mm sleeve points RIGHT into the bar and J-horn is on the far LEFT
-        ("bar_end_left.png", [(HW / "bar/carbon_tube_od22_id20mm/bar_end/leader_line_2.5mm/variant_7/bar-end_22-20_sls.stl", nylon_dark)], (0, 2, 1), True, True, 3.0),
-        # Right bar end: flip_x=False so 100mm sleeve points LEFT into the bar and J-horn is on the far RIGHT
-        ("bar_end_right.png", [(HW / "bar/carbon_tube_od22_id20mm/bar_end/leader_line_2.5mm/variant_7/bar-end_22-20_sls.stl", nylon_light)], (0, 2, 1), True, False, 3.0),
+        # Left bar end: light colour, flip_x=True so 100mm sleeve points RIGHT into the bar and J-horn is on the far LEFT
+        ("bar_end_left.png", [(HW / "bar/carbon_tube_od22_id20mm/bar_end/leader_line_2.5mm/variant_7/bar-end_22-20_sls.stl", nylon_light)], (0, 2, 1), True, True, 3.0),
+        # Right bar end: dark colour, flip_x=False so 100mm sleeve points LEFT into the bar and J-horn is on the far RIGHT
+        ("bar_end_right.png", [(HW / "bar/carbon_tube_od22_id20mm/bar_end/leader_line_2.5mm/variant_7/bar-end_22-20_sls.stl", nylon_dark)], (0, 2, 1), True, False, 3.0),
         # Center Piece Variant 7 (SLS clamp): X horizontal, Y vertical, Z depth
         ("center_v7.png", [(HW / "bar/carbon_tube_od22_id20mm/bar_center_piece/variant_7/bar-center-piece_22_m2.5x12_sls.stl", nylon_dark)], (0, 1, 2), True, False, 3.5),
         # Center Piece Variant 8 (SLM titanium hub): X horizontal, Z vertical, Y depth
@@ -191,17 +191,24 @@ def main() -> None:
         ("trim_stopper.png", [
             (HW / "trim/sheeting_rope_4mm/cleat/variant_3/trim_stopper_4_mjf.stl", nylon_light),
         ], (2, 0, 1), False, False, 3.5),
-        # V-Splitter: Y horizontal, Z vertical, X depth
+        # V-Splitter: rotated 180 deg around Z axis (flip_x=True) so longer T-end is on the right for the safety line
         ("v_splitter.png", [
             (HW / "trim/sheeting_rope_4mm/front_line_1.4mm/v-splitter/variant_3/v-splitter_4x14_mjf.stl", mjf_grey),
-        ], (1, 2, 0), True, False, 4.0),
+        ], (1, 2, 0), True, True, 4.0),
         # QR Case: X horizontal, Z vertical, Y depth
         ("qr_case.png", [
             (HW / "quick_release/4mm_bolt/titanium_gr5_0.125_0.187in/variant_6/qr-case_m4_sls.stl", nylon_dark),
         ], (0, 2, 1), True, False, 3.5),
     ]
 
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--only", nargs="*", help="Only render specific output filenames")
+    args = ap.parse_args()
+
     for fname, meshes, axes, fy, fx, ppm in renders:
+        if args.only and fname not in args.only:
+            continue
         im = render_ortho(meshes, axes=axes, px_per_mm=ppm, flip_y=fy, flip_x=fx)
         out = OUT_DIR / fname
         im.save(out)
