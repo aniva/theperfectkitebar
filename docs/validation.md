@@ -5,16 +5,19 @@ This register distinguishes reported field experience from recorded test evidenc
 | Scope | Recorded status | Evidence and remaining work |
 | --- | --- | --- |
 | First functional bar | Field testing reported in spring 2024 | Root README; multi-season field use across water and snow conditions. |
+| Bar center piece variant 7 (22mm and 24mm OD) | Field-tested and in active use | Off-center SLS PA12 Nylon clamp; see [Bar README](../hardware/bar/README.md#variant-7-off-center-sls-nylon-clamp). |
+| Bar center piece variant 8 (22mm OD, SLM Titanium) | New design; awaiting field validation | Inline SLM Titanium center-hole hub for split 22mm OD / 20mm ID carbon tubes; see [22mm Center Piece](../hardware/bar/carbon_tube_od22_id20mm/bar_center_piece/README.md#variant-8-inline-slm-titanium-center-hole-hub). |
 | Printed materials | Multi-season use reported | Root README describes conditions (`3201PA-F` tested from -20°C to +30°C in freshwater, seawater, and snow); newer catalog materials (`3301PA`, `PA11-HP`, `PA12S-HP`) await component-specific field logs. |
 | Quick release variants 1–4 | Did not proceed to field testing | Quick-release README; omitted from published variants. |
 | Quick release variant 5 (M4 and M6) | Field-tested and validated | In active field use; see [Quick Release](../hardware/quick_release/README.md#variant-5-m4). |
-| Quick release variant 6 (M4 and M6) | Field-tested and validated | In active field use across both M4 and M6 versions; no accidental pin release or pin-retention issues occurred during field testing. See [Quick Release](../hardware/quick_release/README.md#variant-6). |
+| Quick release variant 6 (M4 and M6) | Fully validated | Pin release fully validated in active field use across both M4 and M6 versions; no accidental pin release or pin-retention issues observed. See [Quick Release](../hardware/quick_release/README.md#variant-6). |
 
 ## Outstanding work
 
+- [x] Validate Variant 6 (M4 and M6) quick-release pin retention in field testing (fully validated; no accidental pin release observed).
+- [ ] Field-test Bar Center Piece Variant 8 (SLM Titanium inline hub, 22mm OD) and record results.
 - [ ] Record exact component variants and Git commits for previously reported field tests.
 - [ ] Record formal load measurements for quick-release variants alongside existing field validation.
-- [x] Validate Variant 6 (M4 and M6) quick-release pin retention in field testing (no accidental pin release observed).
 - [ ] Associate any release with a component inventory and the validation records applicable to it.
 
 ## Recording a result
