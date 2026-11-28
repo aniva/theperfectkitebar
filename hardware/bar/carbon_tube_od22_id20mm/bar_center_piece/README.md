@@ -36,6 +36,16 @@ To build the bar to your target length, two **OD 22mm / ID 20mm** carbon fiber t
 
 <img src="variant_8/bar-center-piece_22-20_slm.png" width="55%">
 
+### Installed on Assembled Bar (Titanium SLM)
+
+<table>
+  <tr>
+    <td><img src="variant_8/bar-center-piece_22-20_slm_installed_01.jpeg" alt="Variant 8 Titanium Hub Installed Side 1" width="260"></td>
+    <td><img src="variant_8/bar-center-piece_22-20_slm_installed_02.jpeg" alt="Variant 8 Titanium Hub Installed Side 2" width="260"></td>
+    <td><img src="variant_8/bar-center-piece_22-20_slm_slot_03.jpeg" alt="Variant 8 Titanium Hub Center Slot" width="260"></td>
+  </tr>
+</table>
+
 ---
 
 ## Specifications
