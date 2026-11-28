@@ -867,14 +867,11 @@
                         <text x="215" y="419" class="callout-val" text-anchor="middle" id="svgChafeVal">97.0 cm</text>
                     </g>
 
-                    <!-- ROPES: 4mm SHEETING / POWER LINE (Blue, pulley-free routing) -->
+                    <!-- ROPES: 4mm SHEETING / POWER LINE (Blue) -->
                     <g id="svg-sheeting" class="svg-group" data-target="svg-sheeting">
-                        <!-- Swivel -> Bar Center -> Cleat Base -> Up to V-Splitter -> Loops back down to Cleat -> Exits to Trim Stopper -->
-                        <path d="M 426 600 L 426 262 C 426 246 420 205 422 152 C 423 138 437 138 438 152 C 440 205 436 246 436 268 L 436 296 C 436 312 454 316 468 326"
+                        <!-- Swivel -> Bar Center -> Cleat Base -> Up to V-Splitter -> Loops back down through Cleat -> Clipped Trim Knob -->
+                        <path d="M 426 600 L 426 262 C 426 246 420 205 422 152 C 423 138 437 138 438 152 C 440 205 436 246 436 268 L 436 292 C 436 306 460 302 460 278"
                               fill="none" stroke="var(--rope-blue)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" class="rope-stroke"/>
-                        <!-- Trim Stopper Knob (STL render: 101x123) on the exiting tail -->
-                        <image href="../images/calculator/trim_stopper.png" x="458" y="316" width="24" height="29" preserveAspectRatio="xMidYMid meet"/>
-                        <text x="488" y="335" class="hw-label">Trim Knob</text>
 
                         <!-- Sheeting Total Length Callout -->
                         <line x1="420" y1="530" x2="295" y2="530" class="dim-line"/>
@@ -883,9 +880,9 @@
                         <text x="210" y="541" class="callout-val" text-anchor="middle" id="svgSheetingVal">185.5 cm</text>
                     </g>
 
-                    <!-- Cleat Base (STL render: 134x301) placed around the sheeting line -->
-                    <image href="../images/calculator/cleat_base.png" x="405" y="250" width="46" height="103" preserveAspectRatio="xMidYMid meet"/>
-                    <text x="396" y="298" class="hw-label" text-anchor="end">Cleat Base</text>
+                    <!-- Complete Cleat Assembly (Cleat Base + Cleat + Clipped Trim Knob from STL) -->
+                    <image href="../images/calculator/cleat_assembly.png" x="405" y="245" width="69" height="109" preserveAspectRatio="xMidYMid meet"/>
+                    <text x="396" y="298" class="hw-label" text-anchor="end">Cleat &amp; Trim Knob</text>
 
                     <!-- ROPES: STRAIGHT SAFETY LINE (Orange) -->
                     <g id="svg-safety" class="svg-group" data-target="svg-safety">

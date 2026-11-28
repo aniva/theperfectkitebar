@@ -188,6 +188,11 @@ def main() -> None:
         ("cleat_base.png", [
             (HW / "trim/sheeting_rope_4mm/cleat/variant_3/cleat-base_4_mjf.stl", mjf_grey),
         ], (2, 0, 1), True, False, 3.5),
+        ("cleat_assembly.png", [
+            (Path("/mnt/c/Users/me/Downloads/cleat-base_stopper_4_mjf.stl")
+             if Path("/mnt/c/Users/me/Downloads/cleat-base_stopper_4_mjf.stl").exists()
+             else HW / "trim/sheeting_rope_4mm/cleat/variant_3/cleat-base_stopper_4_mjf.stl", mjf_grey),
+        ], (2, 0, 1), True, False, 3.5),
         ("trim_stopper.png", [
             (HW / "trim/sheeting_rope_4mm/cleat/variant_3/trim_stopper_4_mjf.stl", nylon_light),
         ], (2, 0, 1), False, False, 3.5),
