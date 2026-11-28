@@ -55,6 +55,7 @@ flowchart TD
 | Phase | Step | Reference |
 | :--- | :--- | :--- |
 | **1. Plan & Order** | Choose variant & inspect builds | [Community Builds](community_builds.md) · [Hardware Overview](../README.md#project-structure--navigation) |
+| **1. Plan & Order** | Review full BOM & indicative pricing | [Bill of Materials (BOM)](bom.md) |
 | **1. Plan & Order** | Calculate exact rope cut lengths | [Interactive Rope Calculator](https://aniva.github.io/theperfectkitebar/docs/rope_calculator.html) · [Rope Dimensions](rope_dimensions.md) |
 | **1. Plan & Order** | Order 3D prints + drilling jig | [3D Print Material Guide](../README.md#general-3d-print-material-selection-guide) · [JLC3DP Annex](#annex---jlc3dp) · [Tools](../hardware/tools/README.md) |
 | **1. Plan & Order** | Order SendCutSend Ti parts | [SendCutSend Annex](#annex---sendcutsend) |

@@ -33,6 +33,7 @@ Hardware components are organized under `/hardware/`, where the folder hierarchy
 
 **Rigging & Assembly Guides:**
 - **[Bar Assembly Instructions (22mm OD / 1.4mm Front Lines)](docs/assembly.md)** — Step-by-step build guide with BOM, photos, and splicing walkthrough (synced from [Google Docs](https://docs.google.com/document/d/1mFv-3MVZ9bfA_YNBnJhy6OIoATGm-fL1KS-PPIM8Wjk/edit))
+- **[Bill of Materials (BOM) & Indicative Pricing](docs/bom.md)** — Complete parts list, shop links, and indicative CAD cost breakdown (converted from [Google Sheets](https://docs.google.com/spreadsheets/d/15svGl55uW-zn0Cu85LUUS8AEBrIOmSCQ9AK3Igcy-KY/edit?usp=drivesdk))
 - **[Rope Splicing & Cutting Dimensions Guide](docs/rope_dimensions.md)** — Line routing physics, splicing formulas, and build procedure
 - **[Interactive Splicing & Sizing Calculator](https://aniva.github.io/theperfectkitebar/docs/rope_calculator.html)** — Unified web calculator for sheeting lines, safety line, leaders, and pigtails
 - **[Community & Custom Bars](docs/community_builds.md)** — Showcase of bars built by riders and custom builds for the community
