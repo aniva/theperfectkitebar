@@ -51,6 +51,15 @@ Based on the [Bill of Materials (BOM)](docs/bom.md) *(prices are indicative and 
 | **With Assumed Shipping** | **~$358 CAD** | **~$251 USD** | **~$229 EUR** | Assumes ~$21 CAD (JLC3DP) + ~$27 CAD (SendCutSend) + ~$35 CAD combined (Fogh Marine / AliExpress / Amazon) |
 | **Full Bar + New 40m Flying Line Set** | **~$443 CAD** | **~$310 USD** | **~$284 EUR** | Adds ~$85 CAD for a fresh set of front & back flying lines (plus ~$22 CAD for 3D-printed drilling jigs on a first build) |
 
+### What's New (Hardware Highlights)
+
+- **Bar Center Piece Variant 8 (22mm OD):** New inline **[SLM Titanium Center-Hole Hub](hardware/bar/carbon_tube_od22_id20mm/bar_center_piece/README.md#variant-8-inline-slm-titanium-center-hole-hub)** for split carbon tubes — now field-validated.
+- **Quick Release Variant 5 & 6:** **[Pin-release QR mechanism](hardware/quick_release/README.md)** fully validated in multi-season field testing, with `.dxf` laser-cutting exports for all titanium parts.
+- **8mm V-Splitter & Material Updates:** Updated **[8mm V-Splitter Variant 3](hardware/trim/README.md)** CAD exports and recommended **3301PA / PA11-HP** print materials ([Materials Guide](docs/materials.md)).
+- **36mm Swivel & DIY Tools:** Added compact **[36mm Swivel Housing](hardware/swivel/README.md)** and **[2mm Drilling Jig & Presser Foot](hardware/tools/README.md)**.
+
+👉 See the **[Full Hardware Changelog](docs/changelog.md)** for the complete timeline.
+
 ---
 
 ## License and Project Management
