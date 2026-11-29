@@ -2,6 +2,10 @@
 
 An open-hardware **DIY kite control bar system** optimized for **kite-foiling**, built for riders who want lightweight performance, parametric customization, and full field serviceability.
 
+<p align="center">
+  <img src="images/gallery/tpkb_two-bars_grass.jpg" alt="Two assembled TPKB bars on grass" width="680">
+</p>
+
 Development began in **2023**, driven by the lack of suitable off-the-shelf bars—most commercial options were too expensive, overly complex, unnecessarily heavy, or built around identical generic designs across brands. The first functional version of TPKB was **tested in Spring 2024**, followed by continuous refinements driven by real-world water and snow sessions.
 
 ### Design Priorities & Scope
