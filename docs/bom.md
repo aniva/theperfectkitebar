@@ -4,7 +4,7 @@
 >
 > **Source Spreadsheet:** Synced from [custom bar BOM (for sharing)](https://docs.google.com/spreadsheets/d/15svGl55uW-zn0Cu85LUUS8AEBrIOmSCQ9AK3Igcy-KY/edit?usp=drivesdk) using `scripts/sync_bom_sheet.py`.
 >
-> **Material Note:** Per [Errata & Field Incidents](errata.md), order structural nylon parts such as the **Cleat Base** and **V-Splitter** in **MJF (`PA12-HP` / `PA11-HP`)** rather than SLS. See also the [3D Print Material Selection Guide](../README.md#general-3d-print-material-selection-guide) and the [Interactive Rope Calculator](https://aniva.github.io/theperfectkitebar/docs/rope_calculator.html).
+> **Material Note:** Per [Errata & Field Incidents](errata.md), order structural nylon parts such as the **Cleat Base** and **V-Splitter** in **MJF (`PA12-HP` / `PA11-HP`)** rather than SLS. See also the [3D Print Material Selection Guide](materials.md) and the [Interactive Rope Calculator](https://aniva.github.io/theperfectkitebar/docs/rope_calculator.html).
 
 ---
 

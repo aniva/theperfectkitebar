@@ -57,7 +57,7 @@ flowchart TD
 | **1. Plan & Order** | Choose variant & inspect builds | [Community Builds](community_builds.md) · [Hardware Overview](../README.md#project-structure--navigation) |
 | **1. Plan & Order** | Review full BOM & indicative pricing | [Bill of Materials (BOM)](bom.md) |
 | **1. Plan & Order** | Calculate exact rope cut lengths | [Interactive Rope Calculator](https://aniva.github.io/theperfectkitebar/docs/rope_calculator.html) · [Rope Dimensions](rope_dimensions.md) |
-| **1. Plan & Order** | Order 3D prints + drilling jig | [3D Print Material Guide](../README.md#general-3d-print-material-selection-guide) · [JLC3DP Annex](#annex---jlc3dp) · [Tools](../hardware/tools/README.md) |
+| **1. Plan & Order** | Order 3D prints + drilling jig | [3D Print Material Guide](materials.md) · [JLC3DP Annex](#annex---jlc3dp) · [Tools](../hardware/tools/README.md) |
 | **1. Plan & Order** | Order SendCutSend Ti parts | [SendCutSend Annex](#annex---sendcutsend) |
 | **1. Plan & Order** | Order AliExpress / Amazon & Fogh Marine | [AliExpress Annex](#annex---aliexpress) · [Fogh Marine Annex](#annex---fogmarine) |
 | **2. Prep** | Cut tubes & polish Variant 8 SLM hub | [Variant 8 Section](#variant-8--slm-titanium-central-piece) · [Variant 8 Hardware Page](../hardware/bar/carbon_tube_od22_id20mm/bar_center_piece/README.md#installed-on-assembled-bar-titanium-slm) |

@@ -181,7 +181,7 @@ def generate_markdown(sheets: dict[str, list[dict[str, tuple[str, str]]]]) -> st
         ">",
         "> **Material Note:** Per [Errata & Field Incidents](errata.md), order structural nylon "
         "parts such as the **Cleat Base** and **V-Splitter** in **MJF (`PA12-HP` / `PA11-HP`)** "
-        "rather than SLS. See also the [3D Print Material Selection Guide](../README.md#general-3d-print-material-selection-guide) "
+        "rather than SLS. See also the [3D Print Material Selection Guide](materials.md) "
         "and the [Interactive Rope Calculator](https://aniva.github.io/theperfectkitebar/docs/rope_calculator.html).",
         "",
         "---",
