@@ -37,3 +37,13 @@ Real-world component failures, wear incidents, and lessons learned during multi-
 - **Resolution & Monitoring**: Replacing the cleat base with an **MJF** print and continuing to monitor whether the cleat base geometry needs additional structural reinforcement.
 
 <img src="../images/errata/errata_cleat-base_sls-break_2026-10-06.jpg" alt="Broken SLS cleat base from overpowered surfboard session" width="520">
+
+---
+
+## 4. Safety Stopper (Variant 3) Failure
+
+- **Component**: [Trim — Safety Stopper Variant 3 (1.4mm front line)](../hardware/trim/sheeting_rope_4mm/front_line_1.4mm/safety_stopper/variant_3/README.md) (`line_stopper_14_mjf`)
+- **What Happened**: Field testing of this safety stopper design was **not successful**—the stopper failed on the line during testing.
+- **Recommendation & Next Steps**: **Avoid building or using Variant 3** until a revised version is available. Contributors are welcome to iterate on the design.
+
+<img src="../images/errata/errata_safety-stopper_v3_failed.jpg" alt="Failed safety stopper variant 3 on front line" width="460">

@@ -11,6 +11,7 @@ This register distinguishes reported field experience from recorded test evidenc
 | Quick release variants 1–4 | Did not proceed to field testing | Quick-release README; omitted from published variants. |
 | Quick release variant 5 (M4 and M6) | Field-tested and validated | In active field use; see [Quick Release](../hardware/quick_release/README.md#variant-5-m4). |
 | Quick release variant 6 (M4 and M6) | Fully validated | Pin release fully validated in active field use across both M4 and M6 versions; no accidental pin release or pin-retention issues observed. See [Quick Release](../hardware/quick_release/README.md#variant-6). |
+| Safety stopper variant 3 (1.4mm front line) | Field testing unsuccessful — avoid building | Failed in field testing; do not build until next version is available (contributors welcome to iterate). See [Safety Stopper Variant 3](../hardware/trim/sheeting_rope_4mm/front_line_1.4mm/safety_stopper/variant_3/README.md) and [Errata](errata.md#4-safety-stopper-variant-3-failure). |
 
 ## Outstanding work
 
