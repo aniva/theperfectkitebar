@@ -47,7 +47,7 @@ Real-world riding, foil boosting, snowkiting, and close-up bar control photos fr
   <tr>
     <td align="center" width="50%">
       <img src="../images/gallery/tpkb_foil_wave-splash.jpg" alt="Foiling past breaking waves holding TPKB bar" width="420"><br>
-      <sub><b>Wave Splash Foil Ride</b> — One-handed bar control past breaking shoreline waves.</sub>
+      <sub><b>Fall Session on Lake Ontario</b> — Riding TPKB past breaking shoreline waves.</sub>
     </td>
     <td align="center" width="50%">
       <img src="../images/gallery/tpkb_foil_sunny-launch.jpg" alt="Walking into sunny water with foil and TPKB bar" width="380"><br>
