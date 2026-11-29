@@ -11,6 +11,23 @@ Development began in **2023**, driven by the lack of suitable off-the-shelf bars
 - **Parametric flexibility** in Shapr3D, allowing adaptation to different carbon tube diameters, rope sizes, bearings, and materials
 - **All-climate ergonomics**, featuring glove-friendly operation in freezing conditions (5°C and below) alongside corrosion-resistant reliability in tropical saltwater
 
+### TPKB in Action
+
+<table>
+  <tr>
+    <td align="center" width="58%">
+      <img src="images/gallery/tpkb_jump_blue-kite_trees.jpg" alt="Kite-foiler boosting above shoreline trees with TPKB" width="460"><br>
+      <sub>Boosting above the shoreline trees on TPKB</sub>
+    </td>
+    <td align="center" width="42%">
+      <img src="images/gallery/tpkb_surfr_10-2m_boost.jpg" alt="Surfr jump stats 10.2m jump with TPKB" width="260"><br>
+      <sub>Surfr log: <b>10.2 m</b> jump / <b>5.5 s</b> airtime</sub>
+    </td>
+  </tr>
+</table>
+
+👉 See more riding, close-up bar control, and winter session photos in **[TPKB in Action — Field Gallery](docs/in_action.md)**.
+
 ### Indicative Total Material Pricing
 
 Based on the [Bill of Materials (BOM)](docs/bom.md) *(prices are indicative and fluctuate with supplier quotes, FX rates, and local taxes)*:
@@ -47,6 +64,7 @@ Hardware components are organized under `/hardware/`, where the folder hierarchy
 - **[Rope Splicing & Cutting Dimensions Guide](docs/rope_dimensions.md)** — Line routing physics, splicing formulas, and build procedure
 - **[Interactive Splicing & Sizing Calculator](https://aniva.github.io/theperfectkitebar/docs/rope_calculator.html)** — Unified web calculator for sheeting lines, safety line, leaders, and pigtails
 - **[Community & Custom Bars](docs/community_builds.md)** — Showcase of bars built by riders and custom builds for the community
+- **[TPKB in Action — Field Gallery](docs/in_action.md)** — On-water, foil-jumping, snowkite, and close-up control photos
 
 ### Community & Build Support (WhatsApp Group)
 
