@@ -23,7 +23,7 @@ Real-world component failures, wear incidents, and lessons learned during multi-
 - **What Happened**: The harness sliding rope snapped during a jump (not a direct TPKB bar failure). Because the kite released mid-air under jump load, the sudden shock broke the **SLS Swivel Cap**; the cap was easily replaced while the metal swivel housing, shaft, and ceramic bearing remained intact.
 - **Lesson & Maintenance**:
   - Regularly inspect harness slider ropes for abrasion—especially before jumping sessions.
-  - Keep a spare printed **Swivel Cap** (`swivel-cap_sls`) in your repair kit so secondary shock damage can be repaired in minutes in the field.
+  - Keep a spare printed **Swivel Cap** (`swivel-cap_sls`) in your spares kit. Replacing it requires partial disassembly and is best done at home with minimal tools (mainly an awl): undo the trim knob knot, unthread the sheeting line from the cleat base, slide off the bar, and swap the cap. *(If the **Swivel Cap Retainer** is also damaged, you must remove the sheeting line from the swivel itself to install a new retainer.)*
 
 <img src="../images/errata/errata_harness-slider_rope-snap_2026-09-13.jpg" alt="Snapped harness slider rope after mid-jump failure" width="540">
 
