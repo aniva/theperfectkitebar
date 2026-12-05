@@ -49,7 +49,7 @@ Based on the [Bill of Materials (BOM)](docs/bom.md) *(prices are indicative and 
 | :--- | :--- | :--- | :--- | :--- |
 | **Bar, Swivel, QR & Control Ropes** *(excl. flying lines)* | **~$274 CAD** | **~$192 USD** | **~$175 EUR** | Materials only (3D prints, Ti laser cuts, carbon tube, hardware, Dyneema control lines & cleat) |
 | **With Assumed Shipping** | **~$358 CAD** | **~$251 USD** | **~$229 EUR** | Assumes ~$21 CAD (JLC3DP) + ~$27 CAD (SendCutSend) + ~$35 CAD combined (Fogh Marine / AliExpress / Amazon) |
-| **Full Bar + New 40m Flying Line Set** | **~$443 CAD** | **~$310 USD** | **~$284 EUR** | Adds ~$85 CAD for a fresh set of front & back flying lines (plus ~$22 CAD for 3D-printed drilling jigs on a first build) |
+| **Full Bar + New ~20m 4-Line Set** | **~$443 CAD** | **~$310 USD** | **~$284 EUR** | Adds ~$85 CAD for ~80 m total flying line (2×20m front/center + 2×20m steering), plus ~$22 CAD for 3D-printed drilling jigs on a first build |
 
 ### What's New (Hardware Highlights)
 
