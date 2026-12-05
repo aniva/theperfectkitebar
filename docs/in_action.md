@@ -10,7 +10,7 @@ Real-world riding, foil boosting, snowkiting, and close-up bar control photos fr
   <tr>
     <td align="center" width="50%">
       <img src="../images/gallery/tpkb_foil-jump_insta360_bar-closeup.jpg" alt="TPKB bar close-up during hydrofoil jump" width="420"><br>
-      <sub><b>Hydrofoil Jump (Insta360)</b> — Clear view of the carbon bar, heat-shrink grip, bar end, leader lines, and below-the-bar swivel/QR mid-air.</sub>
+      <sub><b>Learning New Trick Crash (Insta360)</b> — Mid-air wipeout showing the bar, grip, bar end, leader lines, and swivel/QR in action.</sub>
     </td>
     <td align="center" width="50%">
       <img src="../images/gallery/tpkb_pov_cleat_water.jpg" alt="POV view of TPKB clamcleat, chafe sleeve, and lines on water" width="420"><br>
