@@ -100,13 +100,13 @@ Hardware components are organized under `/hardware/`, where the folder hierarchy
   <tr>
     <td align="center" width="110">
       <a href="https://chat.whatsapp.com/LBSTs0Ul6fH6nf8pjG5R2o">
-        <img src="images/whatsapp_logo.svg" alt="WhatsApp Group" width="76">
+        <img src="images/whatsapp_logo.png" alt="WhatsApp Group" width="76">
       </a>
     </td>
     <td>
       <strong>Join the TPKB Builders WhatsApp Group</strong><br>
       Questions about 3D printing, splicing, hardware sourcing, or bar assembly? Join other builders and contributors:<br>
-      👉 <a href="https://chat.whatsapp.com/LBSTs0Ul6fH6nf8pjG5R2o"><strong>https://chat.whatsapp.com/LBSTs0Ul6fH6nf8pjG5R2o</strong></a>
+      👉 <a href="https://chat.whatsapp.com/LBSTs0Ul6fH6nf8pjG5R2o"><strong>Join TPKB Builders WhatsApp Group</strong></a>
     </td>
     <td align="center" width="160">
       <a href="https://chat.whatsapp.com/LBSTs0Ul6fH6nf8pjG5R2o">
