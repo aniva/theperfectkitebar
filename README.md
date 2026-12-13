@@ -26,6 +26,12 @@ An open-hardware **DIY kite control bar system** optimized for **kite-foiling**,
       <sub><b>Part 2 — Variant 8 (Inline SLM Titanium Hub):</b> Classic center-hole titanium joiner + split tubes &amp; ceramic swivel</sub>
     </td>
   </tr>
+  <tr>
+    <td align="center" colspan="2">
+      <img src="images/tpkb_part3_explosion_kiteloop.webp" alt="TPKB Part 3: Variant 4 V-splitter with Insta360 X5 mount 3D exploded assembly and kiteloop animation" width="460"><br>
+      <sub><b>Part 3 — Variant 4 (V-Splitter + Insta360 X5 Mount):</b> Integrated no-tangle MJF camera cage, clean safety routing &amp; ceramic swivel</sub>
+    </td>
+  </tr>
 </table>
 
 Development began in **2023**, driven by the lack of suitable off-the-shelf bars—most commercial options were too expensive, overly complex, unnecessarily heavy, or built around identical generic designs across brands. The first functional version of TPKB was **tested in Spring 2024**, followed by continuous refinements driven by real-world water and snow sessions.

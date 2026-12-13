@@ -27,6 +27,7 @@ Different variants are optimized for specific sheeting rope and front flying lin
 Minimalistic, no-tangle **Insta360 X5** mount built directly into the V-splitter so lines have less chance of catching without needing a separate bulky mount. Works normally as a standard bar even when the camera is not installed ([Test Flight Video](https://youtu.be/Sfsh_cYUHtU)).
 
 <img src="sheeting_rope_4mm/front_line_1.7mm/v-splitter/variant_4/v-splitter_I360X5_in-action.png" alt="Variant 4 V-Splitter with Insta360 X5 rigged in action" width="320">
+<img src="../../images/tpkb_part3_explosion_kiteloop.webp" alt="TPKB Part 3: Variant 4 V-splitter with Insta360 X5 mount 3D exploded assembly and kiteloop animation" width="440">
 
 ---
 
