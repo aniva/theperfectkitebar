@@ -58,6 +58,7 @@ Based on the [Bill of Materials (BOM)](docs/bom.md) *(prices are indicative and 
 
 ### What's New (Hardware Highlights)
 
+- **V-Splitter Variant 4 (Insta360 X5 Mount):** Integrated, no-tangle **[Insta360 X5 Line-Mount V-Splitter](hardware/trim/README.md#variant-4--integrated-insta360-x5-mount-in-action)** (4mm / 1.7mm, bolt-clamped, MJF) — field-tested ([Test Flight Video](https://youtu.be/Sfsh_cYUHtU)).
 - **Bar Center Piece Variant 8 (22mm OD):** New inline **[SLM Titanium Center-Hole Hub](hardware/bar/carbon_tube_od22_id20mm/bar_center_piece/README.md#variant-8-inline-slm-titanium-center-hole-hub)** for split carbon tubes — now field-validated.
 - **Quick Release Variant 5 & 6:** **[Pin-release QR mechanism](hardware/quick_release/README.md)** fully validated in multi-season field testing, with `.dxf` laser-cutting exports for all titanium parts.
 - **8mm V-Splitter & Material Updates:** Updated **[8mm V-Splitter Variant 3](hardware/trim/README.md)** CAD exports and recommended **3301PA / PA11-HP** print materials ([Materials Guide](docs/materials.md)).
