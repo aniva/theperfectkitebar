@@ -15,10 +15,18 @@ An open-hardware **DIY kite control bar system** optimized for **kite-foiling**,
   </tr>
 </table>
 
-<p align="center">
-  <img src="images/tpkb_explosion_kiteloop.webp" alt="TPKB 3D exploded assembly and kiteloop swivel-unspin animation" width="880"><br>
-  <sub><b>3D Assembly &amp; Function Preview:</b> Exploded hardware view followed by a kiteloop, bar-spin steering untwist, and below-the-bar ceramic swivel front-line unspin</sub>
-</p>
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="images/tpkb_explosion_kiteloop.webp" alt="TPKB Part 1: Off-center SLS nylon clamp 3D exploded assembly and kiteloop animation" width="440"><br>
+      <sub><b>Part 1 — Variant 7 (Off-Center SLS Nylon Clamp):</b> Ultralight continuous carbon tube + ceramic swivel untwist</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="images/tpkb_part2_explosion_kiteloop.webp" alt="TPKB Part 2: Inline SLM titanium hub 3D exploded assembly and kiteloop animation" width="440"><br>
+      <sub><b>Part 2 — Variant 8 (Inline SLM Titanium Hub):</b> Classic center-hole titanium joiner + split tubes &amp; ceramic swivel</sub>
+    </td>
+  </tr>
+</table>
 
 Development began in **2023**, driven by the lack of suitable off-the-shelf bars—most commercial options were too expensive, overly complex, unnecessarily heavy, or built around identical generic designs across brands. The first functional version of TPKB was **tested in Spring 2024**, followed by continuous refinements driven by real-world water and snow sessions.
 

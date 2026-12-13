@@ -36,6 +36,11 @@ To build the bar to your target length, two **OD 22mm / ID 20mm** carbon fiber t
 
 <img src="variant_8/bar-center-piece_22-20_slm.png" width="55%">
 
+<p>
+  <img src="../../../../images/tpkb_part2_explosion_kiteloop.webp" alt="Variant 8 Inline SLM Titanium Hub 3D Exploded Assembly and Kiteloop" width="760"><br>
+  <sub><b>3D Assembly &amp; Function Preview (Variant 8):</b> Split carbon tubes, 8x M2 center bolts, inline titanium center-hole routing, and ceramic swivel untwist</sub>
+</p>
+
 ### Installed on Assembled Bar (Titanium SLM)
 
 > **Polishing Note:** Straight out of the SLM printer, the titanium part has a rough, matte finish and does **not** look this polished—the images below show the result after user polishing. Polishing the exterior is optional for visual appeal, **but polishing the inside of the center hole is mandatory** to reduce friction and wear on the sheeting line (inside its chafe sleeve).
