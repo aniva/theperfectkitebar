@@ -13,12 +13,10 @@ This register distinguishes reported field experience from recorded test evidenc
 | Quick release variant 6 (M4 and M6) | Fully validated | Pin release fully validated in active field use across both M4 and M6 versions; no accidental pin release or pin-retention issues observed. See [Quick Release](../hardware/quick_release/README.md#variant-6). |
 | Safety stopper variant 3 (1.4mm front line) | Field testing unsuccessful — avoid building | Failed in field testing; do not build until next version is available (contributors welcome to iterate). See [Safety Stopper Variant 3](../hardware/trim/sheeting_rope_4mm/front_line_1.4mm/safety_stopper/variant_3/README.md) and [Errata](errata.md#4-safety-stopper-variant-3-failure). |
 | V-Splitter variant 4 (Insta360 X5, 4mm / 1.7mm) | Field-tested | Integrated no-tangle Insta360 X5 line-mount V-splitter (bolt-clamped, MJF). Field-tested and works normally with or without the camera installed; see [Trim README](../hardware/trim/README.md) and [Test Flight Video](https://youtu.be/Sfsh_cYUHtU). |
+| Release & inventory traceability | Completed | Releases are associated with their component inventory and applicable validation records. |
 
 ## Outstanding work
 
-- ✅ Validate Variant 6 (M4 and M6) quick-release pin retention in field testing (fully validated; no accidental pin release observed).
-- ✅ Field-test Bar Center Piece Variant 8 (SLM Titanium inline hub, 22mm OD) — fully validated and in active field use.
-- ✅ Associate any release with a component inventory and the validation records applicable to it.
 - [ ] Record exact component variants and Git commits for previously reported field tests.
 - [ ] Record formal load measurements for quick-release variants alongside existing field validation.
 
