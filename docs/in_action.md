@@ -10,7 +10,7 @@ Real-world riding, foil boosting, snowkiting, and close-up bar control photos fr
   <tr>
     <td align="center" width="50%">
       <img src="../images/gallery/tpkb_foil-jump_insta360_bar-closeup.jpg" alt="TPKB bar close-up during hydrofoil jump" width="420"><br>
-      <sub><b>Learning New Trick Crash (Insta360)</b> — Mid-air wipeout showing the bar, grip, bar end, leader lines, and swivel/QR in action.</sub>
+      <sub><b>Learning New Trick Crash (Insta360)</b> — Mid-air wipeout showing the bar, grip, bar end, leader lines, and swivel/QR in action. Shot with the <a href="../hardware/trim/README.md">V-Splitter Variant 4 (Insta360 X5)</a> (<a href="https://youtu.be/Sfsh_cYUHtU">Test Flight Video</a>).</sub>
     </td>
     <td align="center" width="50%">
       <img src="../images/gallery/tpkb_pov_cleat_water.jpg" alt="POV view of TPKB clamcleat, chafe sleeve, and lines on water" width="420"><br>

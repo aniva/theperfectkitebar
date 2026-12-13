@@ -6,6 +6,9 @@ Summary of notable hardware additions, CAD updates, and field-validation milesto
 
 ## 2026
 
+### Dec 2026 — V-Splitter Variant 4 (Integrated Insta360 X5 Mount)
+- **Trim (4mm / 1.7mm V-Splitter Variant 4):** Added a bolt-clamped, no-tangle **Insta360 X5 line-mount V-splitter** (`v-splitter_I360X5_4x17_bolt_mjf.*`, MJF) under [Trim](../hardware/trim/README.md) ([Test Flight Video](https://youtu.be/Sfsh_cYUHtU)).
+
 ### Oct–Nov 2026 — Bar Center Piece Variant 8 (SLM Titanium) & QR Validation
 - **Bar Center Piece Variant 8 (22mm OD):** Added the [Variant 8 Inline SLM Titanium Center-Hole Hub](../hardware/bar/carbon_tube_od22_id20mm/bar_center_piece/README.md#variant-8-inline-slm-titanium-center-hole-hub) for split 22mm OD / 20mm ID carbon tubes (`bar-center-piece_22-20_slm.*`), using the same 2mm bolt pattern and drilling jig as the bar ends. Now **fully validated in field use**, with installed photos and inside-hole polishing guidance added.
 - **Quick Release Variant 5 & Variant 6:** Updated [Quick Release](../hardware/quick_release/README.md) status to **fully validated** from multi-season field testing (no accidental pin release observed; see [Validation Status](validation.md)).
