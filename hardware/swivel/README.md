@@ -40,14 +40,26 @@ Available from:
 
 ---
 
+## Housing Size Variants
+
+Three housing lengths and loop diameters are available in [`variant_4`](sheeting_rope_4mm/bearing_ZR51103/swivel_housing_and_shaft/variant_4):
+
+| Housing Variant | Length | Loop Diameter | Notes & Recommendation | Files |
+| :--- | :--- | :--- | :--- | :--- |
+| **Compact (Recommended)** | **36 mm** | **4.5 mm** | **Recommended for most riders** — SLM print in **Titanium (`TC4`)** for minimal weight and compact throw. | [STEP](sheeting_rope_4mm/bearing_ZR51103/swivel_housing_and_shaft/variant_4/swivel-housing_4.5x36x17x3x9_slm.step) \| [STL](sheeting_rope_4mm/bearing_ZR51103/swivel_housing_and_shaft/variant_4/swivel-housing_4.5x36x17x3x9_slm.stl) |
+| **Standard** | **42 mm** | **4.5 mm** | Extra length clearance above the bearing. | [STL](sheeting_rope_4mm/bearing_ZR51103/swivel_housing_and_shaft/variant_4/swivel-housing_4.5x42x17x3x9_slm.stl) |
+| **Heavy-Duty** | **45 mm** | **5.0 mm** | Thicker 5 mm loop for **heavier riders** or higher load setups. | [STL](sheeting_rope_4mm/bearing_ZR51103/swivel_housing_and_shaft/variant_4/swivel-housing_5x45x17x3x9_slm.stl) |
+
+---
+
 ## 3D Printing Instructions
 
-Both the **swivel housing** and **swivel shaft** are designed to be 3D printed from **316 stainless steel** using **SLM technology (Selective Laser Melting)**.
+Both the **swivel housing** and **swivel shaft** are designed to be 3D printed in **Titanium (`TC4` / `Ti-6Al-4V`, recommended for lower weight)** or **316L Stainless Steel** using **SLM technology (Selective Laser Melting)**.
 
 ---
 
 ### Material & Technology
-- Material: **316 Stainless Steel**  
+- Material: **Titanium (`TC4`)** *(recommended)* or **316L Stainless Steel**  
 - Printing Method: **SLM (Selective Laser Melting)**
 
 > SLM is a metal 3D printing technology that uses a high-power laser to fully melt metal powder, layer by layer, into solid parts. It produces highly durable and functional metal components suitable for structural applications.
