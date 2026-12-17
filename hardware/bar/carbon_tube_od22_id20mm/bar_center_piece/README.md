@@ -73,20 +73,9 @@ To build the bar to your target length, two **OD 22mm / ID 20mm** carbon fiber t
 
 ---
 
-## Assembly & Installation
+## Assembly & Installation (Summary)
 
-Thanks to the elasticity and strength of the SLS PA12 Nylon material, this central piece can be snapped over the carbon tube directly without fully disassembling the bar ends.
+Installation differs completely between the two center piece architectures:
 
-### Tools Required
-- Hex Allen key (size matching your bolt choice)
-- Awl or small hook (to undo knots in the trim line)
-- Long-nose pliers
-
-### Installation Steps
-1. Neatly wind your control lines up to the V-splitter.
-2. Remove the trim system.
-3. Remove the sheeting and safety lines.
-4. Remove the old/broken central piece.
-5. Gently expand the new central piece and snap it directly over the middle of the carbon tube.
-6. Align it, insert and tighten the securing bolt (do not overtighten).
-7. Re-thread the sheeting/safety lines and reinstall the trim system.
+- **Variant 7 (Plastic Snap-On Clamp — Single Continuous Tube):** Snaps directly over an uncut 22mm carbon tube and locks with a single M2.5 or M3 bolt—can be replaced without removing bar ends or grips. See [Assembly Guide — Variant 7 Replacement](../../../../docs/assembly.md#variant-7--replacing--installing-the-snap-on-clamp).
+- **Variant 8 (SLM Titanium Hub — Two Split Tubes):** Joins two cut 22mm tube halves (`Target Width − 9 cm` total tube length) using 2mm countersunk bolts and the 2mm drilling jig, after polishing the inside center hole. See [Assembly Guide — Variant 8 & Polishing](../../../../docs/assembly.md#variant-8--slm-titanium-central-piece).

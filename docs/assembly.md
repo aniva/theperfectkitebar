@@ -188,6 +188,19 @@ Et voila
 
 ![Assembly step 22](../images/assembly/step_22.jpg)
 
+### Variant 7 — Replacing / Installing the Snap-On Clamp
+
+Thanks to the elasticity of SLS PA12 Nylon, the **Variant 7** plastic center piece can be snapped over a single continuous carbon tube without disassembling the bar ends or removing grips:
+
+- **Tools Required:** Hex Allen key (M2.5 or M3), awl or small hook (to undo trim knots), long-nose pliers.
+- **Steps:**
+  1. Wind your control lines neatly up to the V-splitter.
+  2. Remove the trim system, then unthread the sheeting and safety lines.
+  3. Unbolt and remove the old/broken Variant 7 clamp.
+  4. Gently expand the new Variant 7 clamp and snap it directly over the middle of the carbon tube.
+  5. Align it, insert and tighten the securing bolt (do not overtighten).
+  6. Re-thread the sheeting/safety lines and reinstall the trim system.
+
 ### Variant 8 — SLM Titanium Central Piece
 
 If you are building with the [Variant 8 Inline SLM Titanium Center-Hole Hub](../hardware/bar/carbon_tube_od22_id20mm/bar_center_piece/README.md#variant-8-inline-slm-titanium-center-hole-hub) (split 22mm OD / 20mm ID carbon tubes) instead of the Variant 7 snap-on clamp:
