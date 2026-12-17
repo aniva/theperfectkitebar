@@ -54,6 +54,9 @@ To build the bar to your target length, two **OD 22mm / ID 20mm** carbon fiber t
     <td><img src="variant_8/bar-center-piece_22-20_slm_slot_03.jpeg" alt="Variant 8 Titanium Hub Center Slot" width="320"></td>
     <td><img src="variant_8/bar_22-20_v8_leaders-assembly_01.jpg" alt="Variant 8 Assembled Bar with Leader Lines" width="320"></td>
   </tr>
+  <tr>
+    <td colspan="2" align="center"><img src="variant_8/bar-center-piece_22-20_slm_slot_04.jpg" alt="Variant 8 Polished Titanium Center Slot with Sheeting and Safety Lines" width="480"></td>
+  </tr>
 </table>
 
 ---
