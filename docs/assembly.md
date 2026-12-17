@@ -195,6 +195,10 @@ If you are building with the [Variant 8 Inline SLM Titanium Center-Hole Hub](../
 - **Carbon Tube Length Calculation:** Cut the carbon tube into **two equal halves**. Remember that both bar ends combined add **~5 cm** to the total bar length, and the Variant 8 central piece adds **~40 mm (4 cm)** — so for a target bar width $W$, cut two halves totaling $W - 9\text{ cm}$ (e.g., for a 50 cm bar, cut two ~20.5 cm tube halves).
 - Drill both inner ends of the two carbon tube halves using the same 2mm bolt drilling jig used for the bar ends, and bolt them onto the titanium hub sleeves.
 - **Polishing (Important):** Straight out of the SLM printer, the titanium part has a rough, matte finish and does **not** look polished—the photos in the Variant 8 hardware page show user-polished parts. Polishing the outside is optional for visual appeal, **but polishing the inside of the center hole is mandatory** to reduce friction and wear on the sheeting line (inside its chafe sleeve).
+  1. **Use a rotary tool (~30 min)** — much easier than hand-sanding inside the slot, e.g. [Rotary Tool Polishing Kit](https://www.amazon.ca/dp/B0C1B6P63X).
+  2. **Progressive abrasive heads:** Step through **`80 → 200 → 600 → 1000` grit** rotary heads.
+  3. **Diamond lapping paste:** Finish with **`12 → 7 → 3` micron** diamond compound, e.g. [Diamond Lapping Compound Kit](https://www.amazon.ca/CHENTEC-Diamond-Lapping-Polishing-Compound/dp/B0948BCXHG) (or similar).
+  4. **Don't over-thin:** The titanium wall isn't overly thick—stop as soon as the inside bore and radii feel completely smooth to the touch without removing excess material.
 
 ## QR assembly instructions
 

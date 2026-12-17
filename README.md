@@ -94,7 +94,7 @@ See [Contributing](CONTRIBUTING.md) for the change workflow and local checks, [V
 
 Hardware components are organized under `/hardware/`, where the folder hierarchy encodes key design constraints (tube diameter, bearing type, rope diameter, and design variant). Each component directory contains its own `README.md` covering part function, bills of materials, 3D printing specifications, assembly notes, and previews:
 
-- **[Bar](hardware/bar/README.md)** (`/hardware/bar/`) — Main carbon tube tracks (OD 22mm and OD 24mm), bar ends, and center pieces (off-center SLS nylon clamp and inline SLM titanium hub)
+- **[Bar](hardware/bar/README.md)** (`/hardware/bar/`) — Main carbon tube tracks (OD 22mm and OD 24mm), bar ends, and center pieces (off-center SLS nylon clamp and [inline SLM titanium hub](hardware/bar/carbon_tube_od22_id20mm/bar_center_piece/README.md))
 - **[Swivel](hardware/swivel/README.md)** (`/hardware/swivel/`) — Ceramic-bearing below-the-bar swivel for untwisting front lines
 - **[Quick Release](hardware/quick_release/README.md)** (`/hardware/quick_release/`) — Compact, glove-friendly safety release mechanism
 - **[Trim](hardware/trim/README.md)** (`/hardware/trim/`) — Depower trim cleat base, line stoppers, and V-splitters
