@@ -23,6 +23,7 @@
             --rope-orange: #f59e0b;
             --rope-red: #f43f5e;
             --rope-purple: #a855f7;
+            --rope-bungee: #22c55e;
         }
 
         * {
@@ -348,6 +349,7 @@
         .cut-item.color-orange { border-left-color: var(--rope-orange); }
         .cut-item.color-red { border-left-color: var(--rope-red); }
         .cut-item.color-purple { border-left-color: var(--rope-purple); }
+        .cut-item.color-bungee { border-left-color: var(--rope-bungee); }
 
         .cut-item:hover,
         .cut-item.highlighted {
@@ -777,7 +779,36 @@
                     </div>
                     <div class="cut-measure">
                         <div class="cut-cm"><span id="powerPigVal">99.5</span> <span>cm</span></div>
-                        <div class="cut-ft" id="powerPigValFt">3.26 ft</div>
+                        <div class="cut-ft" id="powerPigValFt">3.26 ft (~3 ft)</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-card">
+                <div class="section-title">
+                    <h2>Bungee Cords</h2>
+                    <span class="badge">2.5mm Elastic</span>
+                </div>
+
+                <div class="cut-item color-bungee" data-target="svg-end-bungee" data-tab="bar">
+                    <div class="cut-info">
+                        <span class="cut-name">Bar-End Bungee (×2)</span>
+                        <span class="cut-sub">Fixed 28–30 cm/end incl. knots (total 60 cm ≈ 2 ft; 100mm end: ~37 cm)</span>
+                    </div>
+                    <div class="cut-measure">
+                        <div class="cut-cm"><span id="endBungeeVal">30.0</span> <span>cm</span></div>
+                        <div class="cut-ft" id="endBungeeValFt">0.98 ft (~1 ft)</div>
+                    </div>
+                </div>
+
+                <div class="cut-item color-bungee" data-target="svg-qr-bungee" data-tab="bar">
+                    <div class="cut-info">
+                        <span class="cut-name">QR Internal Bungee (×1)</span>
+                        <span class="cut-sub">4× up-and-down pass inside PA12 QR case (~27 cm used after trim)</span>
+                    </div>
+                    <div class="cut-measure">
+                        <div class="cut-cm"><span id="qrBungeeVal">35.0</span> <span>cm</span></div>
+                        <div class="cut-ft" id="qrBungeeValFt">1.15 ft (~1 ft)</div>
                     </div>
                 </div>
             </div>
@@ -792,6 +823,8 @@
                     <div><strong>Bury:</strong> RopeDia × BuryRatio</div>
                     <div><strong>Steering Pigtail:</strong> C4 + 2 × Bury × (1 + Shrink) + Knot(4) + Loop(3.5)</div>
                     <div><strong>Power Pigtail:</strong> C4 + 2 × Bury × (1 + Shrink) + PowerAdj + Loop(3.5)</div>
+                    <div><strong>Bar-End Bungee:</strong> Fixed 30.0 cm/end incl. knots (2× = 60.0 cm ≈ 2 ft)</div>
+                    <div><strong>QR Bungee:</strong> Fixed 35.0 cm incl. knots (27 cm trimmed; 4× pass in QR)</div>
                 </div>
             </details>
         </section>
@@ -809,6 +842,7 @@
                     <span class="legend-dot"><span class="swatch" style="background:var(--rope-orange)"></span>Safety Line</span>
                     <span class="legend-dot"><span class="swatch" style="background:var(--rope-red)"></span>Leaders / Steer Pigtail</span>
                     <span class="legend-dot"><span class="swatch" style="background:var(--rope-purple)"></span>Power Pigtail</span>
+                    <span class="legend-dot"><span class="swatch" style="background:var(--rope-bungee)"></span>2.5mm Bungee (dotted = inside PA12)</span>
                 </div>
             </div>
 
@@ -864,9 +898,9 @@
                         <line x1="432" y1="588" x2="432" y2="318" stroke="var(--rope-chafe)" stroke-width="1.5" stroke-dasharray="5 3" stroke-opacity="0.85"/>
                         <!-- Callout right side (pointing directly to right-side chafe sleeve without crossing safety line) -->
                         <line x1="437" y1="407" x2="535" y2="407" class="dim-line"/>
-                        <rect x="535" y="386" width="160" height="42" class="callout-pill"/>
-                        <text x="615" y="402" class="callout-title" text-anchor="middle">Chafe Sleeve (ID 4–6mm)</text>
-                        <text x="615" y="419" class="callout-val" text-anchor="middle" id="svgChafeVal">97.0 cm</text>
+                        <rect x="535" y="386" width="180" height="42" class="callout-pill"/>
+                        <text x="625" y="402" class="callout-title" text-anchor="middle">Chafe Sleeve (ID 4–6mm)</text>
+                        <text x="625" y="419" class="callout-val" text-anchor="middle" id="svgChafeVal">97.0 cm (~3 ft)</text>
                     </g>
 
                     <!-- ROPES: 4mm SHEETING / POWER LINE (Blue) -->
@@ -877,9 +911,9 @@
 
                         <!-- Sheeting Total Length Callout (right side, matching right-side sheeting line) -->
                         <line x1="436" y1="549" x2="520" y2="549" class="dim-line"/>
-                        <rect x="520" y="528" width="175" height="42" class="callout-pill"/>
-                        <text x="607" y="544" class="callout-title" text-anchor="middle">Sheeting Line (4.0mm)</text>
-                        <text x="607" y="561" class="callout-val" text-anchor="middle" id="svgSheetingVal">185.5 cm</text>
+                        <rect x="520" y="528" width="190" height="42" class="callout-pill"/>
+                        <text x="615" y="544" class="callout-title" text-anchor="middle">Sheeting Line (4.0mm)</text>
+                        <text x="615" y="561" class="callout-val" text-anchor="middle" id="svgSheetingVal">185.5 cm (~6 ft)</text>
                     </g>
 
                     <!-- Complete Cleat Assembly (Cleat Base + Cleat + Clipped Trim Knob from STL) -->
@@ -898,10 +932,10 @@
                         <circle cx="415" cy="108" r="4" fill="var(--rope-orange)"/>
 
                         <!-- Safety Line Callout (left side, matching left-side safety line) -->
-                        <line x1="412" y1="530" x2="295" y2="530" class="dim-line"/>
-                        <rect x="120" y="508" width="175" height="42" class="callout-pill"/>
-                        <text x="207" y="524" class="callout-title" text-anchor="middle">Safety Line (Straight)</text>
-                        <text x="207" y="541" class="callout-val" text-anchor="middle" id="svgSafetyVal">160.5 cm</text>
+                        <line x1="412" y1="530" x2="395" y2="530" class="dim-line"/>
+                        <rect x="220" y="508" width="175" height="42" class="callout-pill"/>
+                        <text x="307" y="524" class="callout-title" text-anchor="middle">Safety Line (Straight)</text>
+                        <text x="307" y="541" class="callout-val" text-anchor="middle" id="svgSafetyVal">160.5 cm (~5 ft)</text>
                     </g>
 
                     <!-- Swivel Assembly (STL render: 158x266) & QR Case (STL render: 198x130) -->
@@ -920,6 +954,52 @@
                     <image href="../images/calculator/qr_case.png" x="394" y="694" width="72" height="47" preserveAspectRatio="xMidYMid meet"/>
                     <text x="386" y="721" class="hw-label" text-anchor="end">Quick Release</text>
 
+                    <!-- BUNGEE: QR INTERNAL (Green, 4x up-and-down pass; dotted inside PA12 case, solid loops outside) -->
+                    <g id="svg-qr-bungee" class="svg-group" data-target="svg-qr-bungee">
+                        <!-- 4 vertical passes inside PA12 QR case -->
+                        <line x1="416" y1="696" x2="416" y2="739" stroke="var(--rope-bungee)" stroke-width="2.2" stroke-dasharray="3 2.5" stroke-linecap="round" class="rope-stroke"/>
+                        <line x1="425" y1="696" x2="425" y2="739" stroke="var(--rope-bungee)" stroke-width="2.2" stroke-dasharray="3 2.5" stroke-linecap="round" class="rope-stroke"/>
+                        <line x1="435" y1="696" x2="435" y2="739" stroke="var(--rope-bungee)" stroke-width="2.2" stroke-dasharray="3 2.5" stroke-linecap="round" class="rope-stroke"/>
+                        <line x1="444" y1="696" x2="444" y2="739" stroke="var(--rope-bungee)" stroke-width="2.2" stroke-dasharray="3 2.5" stroke-linecap="round" class="rope-stroke"/>
+                        <!-- Top & bottom U-turn loops where bungee wraps outside the PA12 edge -->
+                        <path d="M 416 696 C 416 689, 425 689, 425 696" fill="none" stroke="var(--rope-bungee)" stroke-width="2.2" stroke-linecap="round" class="rope-stroke"/>
+                        <path d="M 425 739 C 425 746, 435 746, 435 739" fill="none" stroke="var(--rope-bungee)" stroke-width="2.2" stroke-linecap="round" class="rope-stroke"/>
+                        <path d="M 435 696 C 435 689, 444 689, 444 696" fill="none" stroke="var(--rope-bungee)" stroke-width="2.2" stroke-linecap="round" class="rope-stroke"/>
+                        <!-- Knot ends -->
+                        <circle cx="416" cy="740" r="3" fill="var(--rope-bungee)"/>
+                        <circle cx="444" cy="740" r="3" fill="var(--rope-bungee)"/>
+                        <!-- QR Bungee Callout -->
+                        <line x1="466" y1="718" x2="520" y2="718" class="dim-line"/>
+                        <rect x="520" y="697" width="185" height="42" class="callout-pill"/>
+                        <text x="612" y="713" class="callout-title" text-anchor="middle">QR Bungee (4× up/down)</text>
+                        <text x="612" y="730" class="callout-val" text-anchor="middle" id="svgQrBungeeVal">35.0 cm (~1 ft)</text>
+                    </g>
+
+                    <!-- BUNGEE: BAR-END (Green, dotted through PA12 knob & end sleeve, solid loop outside) -->
+                    <g id="svg-end-bungee" class="svg-group" data-target="svg-end-bungee">
+                        <!-- Left bar end: dotted inside knob + end part, solid external retainer loop -->
+                        <path d="M 192 468 L 128 468 L 128 422 L 138 422"
+                              fill="none" stroke="var(--rope-bungee)" stroke-width="2.4" stroke-dasharray="4 3" stroke-linecap="round" stroke-linejoin="round" class="rope-stroke"/>
+                        <path d="M 128 422 C 110 426, 110 464, 128 468"
+                              fill="none" stroke="var(--rope-bungee)" stroke-width="2.5" stroke-linecap="round" class="rope-stroke"/>
+                        <circle cx="192" cy="468" r="3" fill="var(--rope-bungee)"/>
+                        <circle cx="138" cy="422" r="3" fill="var(--rope-bungee)"/>
+
+                        <!-- Right bar end: mirrored -->
+                        <path d="M 668 468 L 732 468 L 732 422 L 722 422"
+                              fill="none" stroke="var(--rope-bungee)" stroke-width="2.4" stroke-dasharray="4 3" stroke-linecap="round" stroke-linejoin="round" class="rope-stroke"/>
+                        <path d="M 732 422 C 750 426, 750 464, 732 468"
+                              fill="none" stroke="var(--rope-bungee)" stroke-width="2.5" stroke-linecap="round" class="rope-stroke"/>
+                        <circle cx="668" cy="468" r="3" fill="var(--rope-bungee)"/>
+                        <circle cx="722" cy="422" r="3" fill="var(--rope-bungee)"/>
+
+                        <!-- Bar-End Bungee Callout -->
+                        <line x1="116" y1="445" x2="116" y2="518" class="dim-line"/>
+                        <rect x="28" y="518" width="180" height="42" class="callout-pill"/>
+                        <text x="118" y="534" class="callout-title" text-anchor="middle">Bar-End Bungee (×2)</text>
+                        <text x="118" y="551" class="callout-val" text-anchor="middle" id="svgEndBungeeVal">30.0 cm (~1 ft)</text>
+                    </g>
+
                     <!-- ROPES: STEERING LEADERS (Red, passing through J-horn channel to bottom loop, reaching V-Splitter level) -->
                     <g id="svg-leaders" class="svg-group" data-target="svg-leaders">
                         <!-- Left Leader: external line + internal J-channel + bottom anchor loop -->
@@ -936,9 +1016,9 @@
 
                         <!-- Leader Callout -->
                         <line x1="726" y1="305" x2="685" y2="305" class="dim-line"/>
-                        <rect x="540" y="283" width="145" height="42" class="callout-pill"/>
-                        <text x="612" y="299" class="callout-title" text-anchor="middle">Steering Leader (×2)</text>
-                        <text x="612" y="316" class="callout-val" text-anchor="middle" id="svgLeaderVal">174.0 cm</text>
+                        <rect x="540" y="283" width="175" height="42" class="callout-pill"/>
+                        <text x="627" y="299" class="callout-title" text-anchor="middle">Steering Leader (×2)</text>
+                        <text x="627" y="316" class="callout-val" text-anchor="middle" id="svgLeaderVal">174.0 cm (~6 ft)</text>
                     </g>
 
                     <!-- DIMENSION LINES: THROW & DEPOWER MOVE -->
@@ -975,9 +1055,9 @@
                         <text x="40" y="60" class="hw-label" id="svgSteerSub">3.0mm rope · Bury = 15.0 cm · Total Cut = 83.5 cm</text>
 
                         <!-- Total Cut Badge -->
-                        <rect x="665" y="28" width="155" height="42" class="callout-pill"/>
-                        <text x="742" y="44" class="callout-title" text-anchor="middle">Required Cut Length</text>
-                        <text x="742" y="61" class="callout-val" text-anchor="middle" id="svgSteerTotal">83.5 cm</text>
+                        <rect x="650" y="28" width="170" height="42" class="callout-pill"/>
+                        <text x="735" y="44" class="callout-title" text-anchor="middle">Required Cut Length</text>
+                        <text x="735" y="61" class="callout-val" text-anchor="middle" id="svgSteerTotal">83.5 cm (~3 ft)</text>
 
                         <!-- Rope Schematic -->
                         <!-- Left Loop (3.5cm) -->
@@ -1017,9 +1097,9 @@
                         <text x="40" y="270" class="hw-label" id="svgPowerSub">3.0mm rope · Bury = 15.0 cm · Adjustment = 20 cm · Total Cut = 99.5 cm</text>
 
                         <!-- Total Cut Badge -->
-                        <rect x="665" y="238" width="155" height="42" class="callout-pill"/>
-                        <text x="742" y="254" class="callout-title" text-anchor="middle">Required Cut Length</text>
-                        <text x="742" y="271" class="callout-val" text-anchor="middle" id="svgPowerTotal">99.5 cm</text>
+                        <rect x="650" y="238" width="170" height="42" class="callout-pill"/>
+                        <text x="735" y="254" class="callout-title" text-anchor="middle">Required Cut Length</text>
+                        <text x="735" y="271" class="callout-val" text-anchor="middle" id="svgPowerTotal">99.5 cm (~3 ft)</text>
 
                         <!-- Rope Schematic (Same ends as Steering Pigtail + sliding double-pass metal ring in middle) -->
                         <!-- Left Loop (3.5cm) -->
@@ -1088,10 +1168,14 @@
         sheetingOffset: -7.5, // combines tail/cleat/v-splitter geometry (yields 185.5 cm at defaults)
         chafeOffset: 3.0,     // yields 97.0 cm at defaults
         pigtailLoopLength: 3.5,
-        loopKnotLength: 4.0
+        loopKnotLength: 4.0,
+        endBungeeLen: 30.0,   // fixed 28-30 cm per bar end incl. knots (CSV: 65mm end = 30 cm)
+        qrBungeeLen: 35.0     // fixed per QR incl. knots (CSV: 35 cm, ~27 cm used after trim)
     };
 
     const CM_TO_FT = 0.0328084;
+    const roundFt = (cm) => Math.max(1, Math.round(cm * CM_TO_FT));
+    const ftPair = (cm) => `${(cm * CM_TO_FT).toFixed(2)} ft (~${roundFt(cm)} ft)`;
 
     function syncControl(numId, sliderId, displayId, unit, onChange) {
         const num = document.getElementById(numId);
@@ -1201,7 +1285,7 @@
         // Update Cut List
         const setVal = (id, val) => {
             document.getElementById(id).textContent = val.toFixed(1);
-            document.getElementById(id + "Ft").textContent = `${(val * CM_TO_FT).toFixed(2)} ft`;
+            document.getElementById(id + "Ft").textContent = ftPair(val);
         };
         setVal("sheetingRawVal", sheetingRaw);
         setVal("chafeCutVal", chafeCut);
@@ -1209,29 +1293,33 @@
         setVal("leaderRawVal", leaderRaw);
         setVal("steerPigVal", steerPig);
         setVal("powerPigVal", powerPig);
-        document.getElementById("buryCalcDisplay").textContent = `${bury.toFixed(1)} cm`;
+        setVal("endBungeeVal", CONSTANTS.endBungeeLen);
+        setVal("qrBungeeVal", CONSTANTS.qrBungeeLen);
+        document.getElementById("buryCalcDisplay").textContent = `${bury.toFixed(1)} cm (~${roundFt(bury)} ft)`;
 
-        // Update Bar SVG callouts
-        document.getElementById("svgSheetingVal").textContent = `${sheetingRaw.toFixed(1)} cm`;
-        document.getElementById("svgChafeVal").textContent = `${chafeCut.toFixed(1)} cm`;
-        document.getElementById("svgSafetyVal").textContent = `${safetyRaw.toFixed(1)} cm`;
-        document.getElementById("svgLeaderVal").textContent = `${leaderRaw.toFixed(1)} cm`;
-        document.getElementById("svgThrowVal").textContent = `${throwLen} cm`;
-        document.getElementById("svgMoveVal").textContent = `${depowerMove} cm`;
+        // Update Bar SVG callouts (with closest ft)
+        document.getElementById("svgSheetingVal").textContent = `${sheetingRaw.toFixed(1)} cm (~${roundFt(sheetingRaw)} ft)`;
+        document.getElementById("svgChafeVal").textContent = `${chafeCut.toFixed(1)} cm (~${roundFt(chafeCut)} ft)`;
+        document.getElementById("svgSafetyVal").textContent = `${safetyRaw.toFixed(1)} cm (~${roundFt(safetyRaw)} ft)`;
+        document.getElementById("svgLeaderVal").textContent = `${leaderRaw.toFixed(1)} cm (~${roundFt(leaderRaw)} ft)`;
+        document.getElementById("svgEndBungeeVal").textContent = `${CONSTANTS.endBungeeLen.toFixed(1)} cm (~${roundFt(CONSTANTS.endBungeeLen)} ft)`;
+        document.getElementById("svgQrBungeeVal").textContent = `${CONSTANTS.qrBungeeLen.toFixed(1)} cm (~${roundFt(CONSTANTS.qrBungeeLen)} ft)`;
+        document.getElementById("svgThrowVal").textContent = `${throwLen} cm (~${roundFt(throwLen)} ft)`;
+        document.getElementById("svgMoveVal").textContent = `${depowerMove} cm (~${roundFt(depowerMove)} ft)`;
 
-        // Update Pigtail SVG callouts
-        document.getElementById("svgSteerSub").textContent = `${ropeLabel} rope · Bury = ${bury.toFixed(1)} cm · Total Cut = ${steerPig.toFixed(1)} cm`;
-        document.getElementById("svgSteerTotal").textContent = `${steerPig.toFixed(1)} cm`;
+        // Update Pigtail SVG callouts (with closest ft)
+        document.getElementById("svgSteerSub").textContent = `${ropeLabel} rope · Bury = ${bury.toFixed(1)} cm · Total Cut = ${steerPig.toFixed(1)} cm (~${roundFt(steerPig)} ft)`;
+        document.getElementById("svgSteerTotal").textContent = `${steerPig.toFixed(1)} cm (~${roundFt(steerPig)} ft)`;
         document.getElementById("svgSteerBury1").textContent = `Bury+Shrink: ${buryWithShrink.toFixed(1)}cm`;
         document.getElementById("svgSteerBury2").textContent = `Bury+Shrink: ${buryWithShrink.toFixed(1)}cm`;
-        document.getElementById("svgSteerC4").textContent = `Finished (C4): ${c4} cm`;
+        document.getElementById("svgSteerC4").textContent = `Finished (C4): ${c4} cm (~${roundFt(c4)} ft)`;
 
-        document.getElementById("svgPowerSub").textContent = `${ropeLabel} rope · Bury = ${bury.toFixed(1)} cm · Adjustment = ${powerAdj} cm · Total Cut = ${powerPig.toFixed(1)} cm`;
-        document.getElementById("svgPowerTotal").textContent = `${powerPig.toFixed(1)} cm`;
+        document.getElementById("svgPowerSub").textContent = `${ropeLabel} rope · Bury = ${bury.toFixed(1)} cm · Adjustment = ${powerAdj} cm · Total Cut = ${powerPig.toFixed(1)} cm (~${roundFt(powerPig)} ft)`;
+        document.getElementById("svgPowerTotal").textContent = `${powerPig.toFixed(1)} cm (~${roundFt(powerPig)} ft)`;
         document.getElementById("svgPowerBury1").textContent = `Bury+Shrink: ${buryWithShrink.toFixed(1)}cm`;
         document.getElementById("svgPowerBury2").textContent = `Bury+Shrink: ${buryWithShrink.toFixed(1)}cm`;
-        document.getElementById("svgPowerC4").textContent = `Finished (C4): ${c4} cm + Sliding Ring`;
-        document.getElementById("svgPowerAdj").textContent = `Sliding Ring Adj: ${powerAdj} cm`;
+        document.getElementById("svgPowerC4").textContent = `Finished (C4): ${c4} cm (~${roundFt(c4)} ft) + Ring`;
+        document.getElementById("svgPowerAdj").textContent = `Sliding Ring Adj: ${powerAdj} cm (~${roundFt(powerAdj)} ft)`;
     }
 
     // Bidirectional hover highlighting
@@ -1280,14 +1368,20 @@
     document.getElementById("copyListBtn").addEventListener("click", async () => {
         const od = document.getElementById("outerDiameter").value;
         const ropeLabel = od === "22" ? "2.5mm" : "3.0mm";
+        const fmtCopy = (id) => {
+            const cm = parseFloat(document.getElementById(id).textContent);
+            return `${cm.toFixed(1)} cm (~${roundFt(cm)} ft)`;
+        };
         const lines = [
             `TPKB Cut List (Bar OD ${od}mm / ${ropeLabel} lines, Throw ${document.getElementById("desiredThrow").value}cm, Depower ${document.getElementById("depowerMove").value}cm):`,
-            `- Sheeting Line (4.0mm): ${document.getElementById("sheetingRawVal").textContent} cm`,
-            `- Chafe Sleeve (ID 4-6mm): ${document.getElementById("chafeCutVal").textContent} cm`,
-            `- Safety Line (${ropeLabel} straight): ${document.getElementById("safetyRawVal").textContent} cm`,
-            `- Steering Leaders (${ropeLabel} x2): ${document.getElementById("leaderRawVal").textContent} cm each`,
-            `- Steering Pigtails (${ropeLabel} x2): ${document.getElementById("steerPigVal").textContent} cm each`,
-            `- Power Pigtails (${ropeLabel} x2): ${document.getElementById("powerPigVal").textContent} cm each`
+            `- Sheeting Line (4.0mm): ${fmtCopy("sheetingRawVal")}`,
+            `- Chafe Sleeve (ID 4-6mm): ${fmtCopy("chafeCutVal")}`,
+            `- Safety Line (${ropeLabel} straight): ${fmtCopy("safetyRawVal")}`,
+            `- Steering Leaders (${ropeLabel} x2): ${fmtCopy("leaderRawVal")} each`,
+            `- Steering Pigtails (${ropeLabel} x2): ${fmtCopy("steerPigVal")} each`,
+            `- Power Pigtails (${ropeLabel} x2): ${fmtCopy("powerPigVal")} each`,
+            `- Bar-End Bungee (2.5mm x2): ${fmtCopy("endBungeeVal")} each (total 60 cm / ~2 ft)`,
+            `- QR Internal Bungee (2.5mm x1): ${fmtCopy("qrBungeeVal")} (4x pass, ~27 cm used after trim)`
         ].join("\n");
         try {
             await navigator.clipboard.writeText(lines);
