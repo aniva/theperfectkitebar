@@ -1022,15 +1022,16 @@
                         <text x="118" y="551" class="callout-val" text-anchor="middle" id="svgEndBungeeVal">30.0 cm (~1 ft)</text>
                     </g>
 
-                    <!-- ROPES: STEERING LEADERS (Red, adjustable loop-to-loop + sliding metal ring + tail loop below ring) -->
+                    <!-- ROPES: STEERING LEADERS (Red, narrow continuous adjustment loop + lighter steering line spliced loop + metal ring + tail loop below ring) -->
                     <g id="svg-leaders" class="svg-group" data-target="svg-leaders">
-                        <!-- Left Leader: standing line + top fold loop + return adjustment span + metal ring + tail loop below ring -->
-                        <path d="M 134 114 L 134 418" stroke="var(--rope-red)" stroke-width="2.8" stroke-linecap="round" class="rope-stroke"/>
-                        <!-- Adjustment span: loops up to top fold and returns down inner side to tail loop below ring -->
-                        <path d="M 134 114 C 142 118, 145 126, 145 138 L 145 212 C 145 220, 141 226, 134 226"
-                              fill="none" stroke="var(--rope-red)" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" class="rope-stroke"/>
-                        <!-- Top loop-to-loop fold (connects to steering / back line) -->
-                        <ellipse cx="134" cy="107" rx="4.5" ry="7" fill="none" stroke="var(--rope-red)" stroke-width="2.3" class="rope-stroke"/>
+                        <!-- Left Steering / Back Line (lighter rose) with short spliced loop connected to long red loop -->
+                        <line x1="137" y1="62" x2="137" y2="92" stroke="#fda4af" stroke-width="2.2" stroke-linecap="round" class="rope-stroke"/>
+                        <ellipse cx="137" cy="101" rx="3.5" ry="9" fill="none" stroke="#fda4af" stroke-width="2.1" class="rope-stroke"/>
+                        <text x="152" y="76" class="hw-label">Steering Line (L)</text>
+
+                        <!-- Left Leader: continuous narrow loop going up to y=106 and straight down to tail loop below ring -->
+                        <path d="M 134 418 L 134 112 C 134 103, 140 103, 140 112 L 140 218 C 140 223, 138 226, 134 226"
+                              fill="none" stroke="var(--rope-red)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="rope-stroke"/>
                         <!-- Tail-end loop sitting just below the metal ring (locks length under load) -->
                         <ellipse cx="134" cy="226" rx="5" ry="3.2" fill="none" stroke="var(--rope-red)" stroke-width="2.2" class="rope-stroke"/>
                         <!-- Sliding metal ring (slide UP = longer, DOWN = shorter) -->
@@ -1039,14 +1040,17 @@
                         <path d="M 134 418 L 140 470" stroke="var(--rope-red)" stroke-width="2.5" stroke-dasharray="4 3" stroke-opacity="0.8" stroke-linecap="round" class="rope-stroke"/>
                         <ellipse cx="140" cy="477" rx="5" ry="7" fill="none" stroke="var(--rope-red)" stroke-width="2.4" class="rope-stroke"/>
                         <!-- Micro labels on left leader (clear of callout pills) -->
-                        <text x="155" y="168" class="hw-label">Adj. Loop (C2)</text>
+                        <text x="152" y="168" class="hw-label">Adj. Loop (C2)</text>
                         <text x="152" y="216" class="hw-label">Metal Ring (↑↓)</text>
 
-                        <!-- Right Leader (mirrored): standing line + top fold loop + return adjustment span + metal ring + tail loop below ring -->
-                        <path d="M 726 114 L 726 418" stroke="var(--rope-red)" stroke-width="2.8" stroke-linecap="round" class="rope-stroke"/>
-                        <path d="M 726 114 C 718 118, 715 126, 715 138 L 715 212 C 715 220, 719 226, 726 226"
-                              fill="none" stroke="var(--rope-red)" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" class="rope-stroke"/>
-                        <ellipse cx="726" cy="107" rx="4.5" ry="7" fill="none" stroke="var(--rope-red)" stroke-width="2.3" class="rope-stroke"/>
+                        <!-- Right Steering / Back Line (lighter rose) with short spliced loop connected to long red loop -->
+                        <line x1="723" y1="62" x2="723" y2="92" stroke="#fda4af" stroke-width="2.2" stroke-linecap="round" class="rope-stroke"/>
+                        <ellipse cx="723" cy="101" rx="3.5" ry="9" fill="none" stroke="#fda4af" stroke-width="2.1" class="rope-stroke"/>
+                        <text x="708" y="76" class="hw-label" text-anchor="end">Steering Line (R)</text>
+
+                        <!-- Right Leader (mirrored): continuous narrow loop going up to y=106 and straight down to tail loop below ring -->
+                        <path d="M 726 418 L 726 112 C 726 103, 720 103, 720 112 L 720 218 C 720 223, 722 226, 726 226"
+                              fill="none" stroke="var(--rope-red)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="rope-stroke"/>
                         <ellipse cx="726" cy="226" rx="5" ry="3.2" fill="none" stroke="var(--rope-red)" stroke-width="2.2" class="rope-stroke"/>
                         <circle cx="726" cy="212" r="6" fill="#090d16" stroke="#cbd5e1" stroke-width="2.4"/>
                         <path d="M 726 418 L 720 470" stroke="var(--rope-red)" stroke-width="2.5" stroke-dasharray="4 3" stroke-opacity="0.8" stroke-linecap="round" class="rope-stroke"/>
