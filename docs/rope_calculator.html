@@ -491,6 +491,12 @@
         .svg-group {
             cursor: pointer;
             transition: opacity 0.2s, filter 0.2s;
+            -webkit-tap-highlight-color: transparent;
+            touch-action: manipulation;
+        }
+
+        .svg-stage {
+            -webkit-tap-highlight-color: transparent;
         }
 
         .svg-stage.dimmed .svg-group:not(.highlighted) {
@@ -1016,19 +1022,35 @@
                         <text x="118" y="551" class="callout-val" text-anchor="middle" id="svgEndBungeeVal">30.0 cm (~1 ft)</text>
                     </g>
 
-                    <!-- ROPES: STEERING LEADERS (Red, passing through J-horn channel to bottom loop, reaching V-Splitter level) -->
+                    <!-- ROPES: STEERING LEADERS (Red, adjustable loop-to-loop + sliding metal ring + tail loop below ring) -->
                     <g id="svg-leaders" class="svg-group" data-target="svg-leaders">
-                        <!-- Left Leader: external line + internal J-channel + bottom anchor loop -->
-                        <path d="M 134 113 L 134 418" stroke="var(--rope-red)" stroke-width="3" stroke-linecap="round" class="rope-stroke"/>
+                        <!-- Left Leader: standing line + top fold loop + return adjustment span + metal ring + tail loop below ring -->
+                        <path d="M 134 114 L 134 418" stroke="var(--rope-red)" stroke-width="2.8" stroke-linecap="round" class="rope-stroke"/>
+                        <!-- Adjustment span: loops up to top fold and returns down inner side to tail loop below ring -->
+                        <path d="M 134 114 C 142 118, 145 126, 145 138 L 145 212 C 145 220, 141 226, 134 226"
+                              fill="none" stroke="var(--rope-red)" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" class="rope-stroke"/>
+                        <!-- Top loop-to-loop fold (connects to steering / back line) -->
+                        <ellipse cx="134" cy="107" rx="4.5" ry="7" fill="none" stroke="var(--rope-red)" stroke-width="2.3" class="rope-stroke"/>
+                        <!-- Tail-end loop sitting just below the metal ring (locks length under load) -->
+                        <ellipse cx="134" cy="226" rx="5" ry="3.2" fill="none" stroke="var(--rope-red)" stroke-width="2.2" class="rope-stroke"/>
+                        <!-- Sliding metal ring (slide UP = longer, DOWN = shorter) -->
+                        <circle cx="134" cy="212" r="6" fill="#090d16" stroke="#cbd5e1" stroke-width="2.4"/>
+                        <!-- Internal J-channel (dotted) + bottom anchor loop -->
                         <path d="M 134 418 L 140 470" stroke="var(--rope-red)" stroke-width="2.5" stroke-dasharray="4 3" stroke-opacity="0.8" stroke-linecap="round" class="rope-stroke"/>
                         <ellipse cx="140" cy="477" rx="5" ry="7" fill="none" stroke="var(--rope-red)" stroke-width="2.4" class="rope-stroke"/>
-                        <circle cx="134" cy="108" r="5" fill="none" stroke="var(--rope-red)" stroke-width="2.2"/>
+                        <!-- Micro labels on left leader (clear of callout pills) -->
+                        <text x="155" y="168" class="hw-label">Adj. Loop (C2)</text>
+                        <text x="152" y="216" class="hw-label">Metal Ring (↑↓)</text>
 
-                        <!-- Right Leader: external line + internal J-channel + bottom anchor loop -->
-                        <path d="M 726 113 L 726 418" stroke="var(--rope-red)" stroke-width="3" stroke-linecap="round" class="rope-stroke"/>
+                        <!-- Right Leader (mirrored): standing line + top fold loop + return adjustment span + metal ring + tail loop below ring -->
+                        <path d="M 726 114 L 726 418" stroke="var(--rope-red)" stroke-width="2.8" stroke-linecap="round" class="rope-stroke"/>
+                        <path d="M 726 114 C 718 118, 715 126, 715 138 L 715 212 C 715 220, 719 226, 726 226"
+                              fill="none" stroke="var(--rope-red)" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" class="rope-stroke"/>
+                        <ellipse cx="726" cy="107" rx="4.5" ry="7" fill="none" stroke="var(--rope-red)" stroke-width="2.3" class="rope-stroke"/>
+                        <ellipse cx="726" cy="226" rx="5" ry="3.2" fill="none" stroke="var(--rope-red)" stroke-width="2.2" class="rope-stroke"/>
+                        <circle cx="726" cy="212" r="6" fill="#090d16" stroke="#cbd5e1" stroke-width="2.4"/>
                         <path d="M 726 418 L 720 470" stroke="var(--rope-red)" stroke-width="2.5" stroke-dasharray="4 3" stroke-opacity="0.8" stroke-linecap="round" class="rope-stroke"/>
                         <ellipse cx="720" cy="477" rx="5" ry="7" fill="none" stroke="var(--rope-red)" stroke-width="2.4" class="rope-stroke"/>
-                        <circle cx="726" cy="108" r="5" fill="none" stroke="var(--rope-red)" stroke-width="2.2"/>
 
                         <!-- Leader Callout -->
                         <line x1="726" y1="305" x2="685" y2="305" class="dim-line"/>
@@ -1338,31 +1360,71 @@
         document.getElementById("svgPowerAdj").textContent = `Sliding Ring Adj: ${powerAdj} cm (~${roundFt(powerAdj)} ft)`;
     }
 
-    // Bidirectional hover highlighting
-    function setHighlight(targetId, active) {
+    // Bidirectional hover & click/tap highlighting (iOS Safari compatible)
+    const canHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    let selectedTarget = null;
+
+    function clearAllHighlights() {
+        stageBar.classList.remove("dimmed");
+        stagePigtails.classList.remove("dimmed");
+        document.querySelectorAll(".highlighted").forEach(el => {
+            el.classList.remove("highlighted");
+        });
+    }
+
+    function applyHighlight(targetId) {
+        clearAllHighlights();
         if (!targetId) return;
         const stage = targetId.includes("pigtail") ? stagePigtails : stageBar;
-        stage.classList.toggle("dimmed", active);
+        stage.classList.add("dimmed");
         document.querySelectorAll(`[data-target="${targetId}"]`).forEach(el => {
-            el.classList.toggle("highlighted", active);
+            el.classList.add("highlighted");
         });
     }
 
     document.querySelectorAll(".cut-item").forEach(item => {
         const target = item.dataset.target;
         const tab = item.dataset.tab;
-        item.addEventListener("mouseenter", () => setHighlight(target, true));
-        item.addEventListener("mouseleave", () => setHighlight(target, false));
+        item.addEventListener("mouseenter", () => {
+            if (canHover) applyHighlight(target);
+        });
+        item.addEventListener("mouseleave", () => {
+            if (canHover) applyHighlight(selectedTarget);
+        });
         item.addEventListener("click", () => {
-            if (tab) switchTab(tab);
-            setHighlight(target, true);
+            const next = selectedTarget === target ? null : target;
+            if (tab && next) switchTab(tab);
+            selectedTarget = next;
+            applyHighlight(selectedTarget);
         });
     });
 
     document.querySelectorAll(".svg-group[data-target]").forEach(g => {
         const target = g.dataset.target;
-        g.addEventListener("mouseenter", () => setHighlight(target, true));
-        g.addEventListener("mouseleave", () => setHighlight(target, false));
+        g.addEventListener("mouseenter", () => {
+            if (canHover) applyHighlight(target);
+        });
+        g.addEventListener("mouseleave", () => {
+            if (canHover) applyHighlight(selectedTarget);
+        });
+        g.addEventListener("click", (e) => {
+            e.stopPropagation();
+            const next = selectedTarget === target ? null : target;
+            if (next && target.includes("pigtail") && stagePigtails.classList.contains("hidden")) {
+                switchTab("pigtails");
+            }
+            selectedTarget = next;
+            applyHighlight(selectedTarget);
+        });
+    });
+
+    [stageBar, stagePigtails].forEach(stage => {
+        stage.addEventListener("click", () => {
+            if (selectedTarget) {
+                selectedTarget = null;
+                applyHighlight(null);
+            }
+        });
     });
 
     // Reset button
