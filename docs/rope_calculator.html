@@ -975,26 +975,46 @@
                         <text x="612" y="730" class="callout-val" text-anchor="middle" id="svgQrBungeeVal">35.0 cm (~1 ft)</text>
                     </g>
 
-                    <!-- BUNGEE: BAR-END (Green, dotted through PA12 knob & end sleeve, solid loop outside) -->
-                    <g id="svg-end-bungee" class="svg-group" data-target="svg-end-bungee">
-                        <!-- Left bar end: dotted inside knob + end part, solid external retainer loop -->
-                        <path d="M 192 468 L 128 468 L 128 422 L 138 422"
-                              fill="none" stroke="var(--rope-bungee)" stroke-width="2.4" stroke-dasharray="4 3" stroke-linecap="round" stroke-linejoin="round" class="rope-stroke"/>
-                        <path d="M 128 422 C 110 426, 110 464, 128 468"
-                              fill="none" stroke="var(--rope-bungee)" stroke-width="2.5" stroke-linecap="round" class="rope-stroke"/>
-                        <circle cx="192" cy="468" r="3" fill="var(--rope-bungee)"/>
-                        <circle cx="138" cy="422" r="3" fill="var(--rope-bungee)"/>
+                    <!-- Bar-End Knobs (STL renders, slightly exploded to show horizontal bungee pass-through) -->
+                    <image href="../images/calculator/bar_end_knob_left.png" x="88" y="458" width="21" height="23" preserveAspectRatio="xMidYMid meet"/>
+                    <image href="../images/calculator/bar_end_knob_right.png" x="751" y="458" width="21" height="23" preserveAspectRatio="xMidYMid meet"/>
 
-                        <!-- Right bar end: mirrored -->
-                        <path d="M 668 468 L 732 468 L 732 422 L 722 422"
-                              fill="none" stroke="var(--rope-bungee)" stroke-width="2.4" stroke-dasharray="4 3" stroke-linecap="round" stroke-linejoin="round" class="rope-stroke"/>
-                        <path d="M 732 422 C 750 426, 750 464, 732 468"
-                              fill="none" stroke="var(--rope-bungee)" stroke-width="2.5" stroke-linecap="round" class="rope-stroke"/>
-                        <circle cx="668" cy="468" r="3" fill="var(--rope-bungee)"/>
-                        <circle cx="722" cy="422" r="3" fill="var(--rope-bungee)"/>
+                    <!-- BUNGEE: BAR-END (Green, horizontal in-and-out along groove & through end knob; dotted inside PA12) -->
+                    <g id="svg-end-bungee" class="svg-group" data-target="svg-end-bungee">
+                        <!-- Left bar end: horizontal in-and-out (y=466 & y=472) -->
+                        <!-- Dotted inside PA12 bar end sleeve/groove -->
+                        <line x1="186" y1="466" x2="122" y2="466" stroke="var(--rope-bungee)" stroke-width="2.1" stroke-dasharray="3.5 2.5" stroke-linecap="round" class="rope-stroke"/>
+                        <line x1="186" y1="472" x2="122" y2="472" stroke="var(--rope-bungee)" stroke-width="2.1" stroke-dasharray="3.5 2.5" stroke-linecap="round" class="rope-stroke"/>
+                        <!-- Solid across gap between bar end mouth and knob -->
+                        <line x1="122" y1="466" x2="108" y2="466" stroke="var(--rope-bungee)" stroke-width="2.3" stroke-linecap="round" class="rope-stroke"/>
+                        <line x1="122" y1="472" x2="108" y2="472" stroke="var(--rope-bungee)" stroke-width="2.3" stroke-linecap="round" class="rope-stroke"/>
+                        <!-- Dotted inside PA12 bar-end knob -->
+                        <line x1="108" y1="466" x2="92" y2="466" stroke="var(--rope-bungee)" stroke-width="2.0" stroke-dasharray="3 2" stroke-linecap="round" class="rope-stroke"/>
+                        <line x1="108" y1="472" x2="92" y2="472" stroke="var(--rope-bungee)" stroke-width="2.0" stroke-dasharray="3 2" stroke-linecap="round" class="rope-stroke"/>
+                        <!-- Solid outer knot/U-loop at knob face & anchor knot inside groove -->
+                        <path d="M 92 466 C 84 466, 84 472, 92 472" fill="none" stroke="var(--rope-bungee)" stroke-width="2.2" stroke-linecap="round" class="rope-stroke"/>
+                        <path d="M 186 466 C 192 466, 192 472, 186 472" fill="none" stroke="var(--rope-bungee)" stroke-width="2.0" stroke-dasharray="2.5 2" stroke-linecap="round" class="rope-stroke"/>
+                        <circle cx="92" cy="469" r="2.4" fill="var(--rope-bungee)"/>
+                        <circle cx="186" cy="469" r="2.4" fill="var(--rope-bungee)"/>
+
+                        <!-- Right bar end: mirrored horizontal in-and-out (y=466 & y=472) -->
+                        <!-- Dotted inside PA12 bar end sleeve/groove -->
+                        <line x1="674" y1="466" x2="738" y2="466" stroke="var(--rope-bungee)" stroke-width="2.1" stroke-dasharray="3.5 2.5" stroke-linecap="round" class="rope-stroke"/>
+                        <line x1="674" y1="472" x2="738" y2="472" stroke="var(--rope-bungee)" stroke-width="2.1" stroke-dasharray="3.5 2.5" stroke-linecap="round" class="rope-stroke"/>
+                        <!-- Solid across gap between bar end mouth and knob -->
+                        <line x1="738" y1="466" x2="752" y2="466" stroke="var(--rope-bungee)" stroke-width="2.3" stroke-linecap="round" class="rope-stroke"/>
+                        <line x1="738" y1="472" x2="752" y2="472" stroke="var(--rope-bungee)" stroke-width="2.3" stroke-linecap="round" class="rope-stroke"/>
+                        <!-- Dotted inside PA12 bar-end knob -->
+                        <line x1="752" y1="466" x2="768" y2="466" stroke="var(--rope-bungee)" stroke-width="2.0" stroke-dasharray="3 2" stroke-linecap="round" class="rope-stroke"/>
+                        <line x1="752" y1="472" x2="768" y2="472" stroke="var(--rope-bungee)" stroke-width="2.0" stroke-dasharray="3 2" stroke-linecap="round" class="rope-stroke"/>
+                        <!-- Solid outer knot/U-loop at knob face & anchor knot inside groove -->
+                        <path d="M 768 466 C 776 466, 776 472, 768 472" fill="none" stroke="var(--rope-bungee)" stroke-width="2.2" stroke-linecap="round" class="rope-stroke"/>
+                        <path d="M 674 466 C 668 466, 668 472, 674 472" fill="none" stroke="var(--rope-bungee)" stroke-width="2.0" stroke-dasharray="2.5 2" stroke-linecap="round" class="rope-stroke"/>
+                        <circle cx="768" cy="469" r="2.4" fill="var(--rope-bungee)"/>
+                        <circle cx="674" cy="469" r="2.4" fill="var(--rope-bungee)"/>
 
                         <!-- Bar-End Bungee Callout -->
-                        <line x1="116" y1="445" x2="116" y2="518" class="dim-line"/>
+                        <line x1="115" y1="473" x2="115" y2="518" class="dim-line"/>
                         <rect x="28" y="518" width="180" height="42" class="callout-pill"/>
                         <text x="118" y="534" class="callout-title" text-anchor="middle">Bar-End Bungee (×2)</text>
                         <text x="118" y="551" class="callout-val" text-anchor="middle" id="svgEndBungeeVal">30.0 cm (~1 ft)</text>

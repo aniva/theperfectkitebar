@@ -174,6 +174,8 @@ def main() -> None:
         ("bar_end_left.png", [(HW / "bar/carbon_tube_od22_id20mm/bar_end/leader_line_2.5mm/variant_7/bar-end_22-20_sls.stl", nylon_light)], (0, 2, 1), True, True, 3.0),
         # Right bar end: dark colour, flip_x=False so 100mm sleeve points LEFT into the bar and J-horn is on the far RIGHT
         ("bar_end_right.png", [(HW / "bar/carbon_tube_od22_id20mm/bar_end/leader_line_2.5mm/variant_7/bar-end_22-20_sls.stl", nylon_dark)], (0, 2, 1), True, False, 3.0),
+        ("bar_end_knob_left.png", [(HW / "bar/carbon_tube_od22_id20mm/bar_end/leader_line_2.5mm/variant_7/bar-end-knob_22-20_sls.stl", nylon_light)], (0, 2, 1), True, True, 3.0),
+        ("bar_end_knob_right.png", [(HW / "bar/carbon_tube_od22_id20mm/bar_end/leader_line_2.5mm/variant_7/bar-end-knob_22-20_sls.stl", nylon_dark)], (0, 2, 1), True, False, 3.0),
         # Center Piece Variant 7 (SLS clamp): X horizontal, Y vertical, Z depth
         ("center_v7.png", [(HW / "bar/carbon_tube_od22_id20mm/bar_center_piece/variant_7/bar-center-piece_22_m2.5x12_sls.stl", nylon_dark)], (0, 1, 2), True, False, 3.5),
         # Center Piece Variant 8 (SLM titanium hub): X horizontal, Z vertical, Y depth
