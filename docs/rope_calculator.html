@@ -784,8 +784,8 @@
                         <span class="cut-sub">Loop + metal ring knot (kite end), sliding ring &amp; long adj. loop (front line)</span>
                     </div>
                     <div class="cut-measure">
-                        <div class="cut-cm"><span id="powerPigVal">99.5</span> <span>cm</span></div>
-                        <div class="cut-ft" id="powerPigValFt">3.26 ft (~3 ft)</div>
+                        <div class="cut-cm"><span id="powerPigVal">119.5</span> <span>cm</span></div>
+                        <div class="cut-ft" id="powerPigValFt">3.92 ft (~4 ft)</div>
                     </div>
                 </div>
             </div>
@@ -828,7 +828,7 @@
                     <div><strong>Leader Line:</strong> (Throw + DepowerMove + LeaderAdj) × (1 + Shrink) + LeaderAdj</div>
                     <div><strong>Bury:</strong> RopeDia × BuryRatio</div>
                     <div><strong>Steering Pigtail:</strong> C4 + 2 × Bury × (1 + Shrink) + Knot(4) + Loop(3.5)</div>
-                    <div><strong>Power Pigtail:</strong> C4 + 2 × Bury × (1 + Shrink) + PowerAdj + Loop(3.5)</div>
+                    <div><strong>Power Pigtail:</strong> C4 + 2 × Bury × (1 + Shrink) + 2 × PowerAdj + Loop(3.5)</div>
                     <div><strong>Bar-End Bungee:</strong> Fixed 30.0 cm/end incl. knots (2× = 60.0 cm ≈ 2 ft)</div>
                     <div><strong>QR Bungee:</strong> Fixed 35.0 cm incl. knots (27 cm trimmed; 4× pass in QR)</div>
                 </div>
@@ -1136,12 +1136,12 @@
                     <!-- 2. POWER PIGTAIL (Loop + Metal Ring Knot + Adjustable Long Loop, same principle as Steering Leaders) -->
                     <g id="svg-power-pigtail" class="svg-group" data-target="svg-power-pigtail">
                         <text x="40" y="252" class="callout-val">2. Power Pigtail (Metal Ring Knot + Adjustable Long Loop)</text>
-                        <text x="40" y="270" class="hw-label" id="svgPowerSub">3.0mm rope · Bury = 15.0 cm · Adjustment = 20 cm · Total Cut = 99.5 cm (~3 ft)</text>
+                        <text x="40" y="270" class="hw-label" id="svgPowerSub">3.0mm rope · Bury = 15.0 cm · Adjustment = 20 cm · Total Cut = 119.5 cm (~4 ft)</text>
 
                         <!-- Total Cut Badge -->
                         <rect x="650" y="238" width="170" height="42" class="callout-pill"/>
                         <text x="735" y="254" class="callout-title" text-anchor="middle">Required Cut Length</text>
-                        <text x="735" y="271" class="callout-val" text-anchor="middle" id="svgPowerTotal">99.5 cm (~3 ft)</text>
+                        <text x="735" y="271" class="callout-val" text-anchor="middle" id="svgPowerTotal">119.5 cm (~4 ft)</text>
 
                         <!-- Endpoint labels -->
                         <text x="78" y="302" class="hw-label" text-anchor="middle">From Kite</text>
@@ -1162,7 +1162,7 @@
                               fill="none" stroke="var(--rope-purple)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" class="rope-stroke"/>
 
                         <!-- Right Bury (50×D + shrink, buried along return strand / tail splice) -->
-                        <rect x="520" y="315" width="118" height="10" rx="4" fill="rgba(168,85,247,0.22)" stroke="var(--rope-purple)" stroke-width="1.8" stroke-dasharray="4 2"/>
+                        <rect x="442" y="315" width="118" height="10" rx="4" fill="rgba(168,85,247,0.22)" stroke="var(--rope-purple)" stroke-width="1.8" stroke-dasharray="4 2"/>
 
                         <!-- Tail-end loop sitting just BEHIND the sliding metal ring (prevents loop from slipping under load) -->
                         <ellipse cx="435" cy="330" rx="4.5" ry="7.5" fill="none" stroke="var(--rope-purple)" stroke-width="2.4" class="rope-stroke"/>
@@ -1332,7 +1332,7 @@
         const bury = ropeDiaCm * buryRatio;
         const buryWithShrink = bury * (1 + shrink);
         const steerPig = c4 + 2 * buryWithShrink + CONSTANTS.loopKnotLength + CONSTANTS.pigtailLoopLength;
-        const powerPig = c4 + 2 * buryWithShrink + powerAdj + CONSTANTS.pigtailLoopLength;
+        const powerPig = c4 + 2 * buryWithShrink + (2 * powerAdj) + CONSTANTS.pigtailLoopLength;
 
         // Update Cut List
         const setVal = (id, val) => {
