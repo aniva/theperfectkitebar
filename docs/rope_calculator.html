@@ -1231,6 +1231,7 @@
     };
 
     const CM_TO_FT = 0.0328084;
+    const ceilCm = (cm) => Math.ceil(cm - 1e-9);
     const roundFt = (cm) => Math.max(1, Math.round(cm * CM_TO_FT));
     const ftPair = (cm) => `${(cm * CM_TO_FT).toFixed(2)} ft (~${roundFt(cm)} ft)`;
 
@@ -1339,42 +1340,54 @@
         const steerPig = c4 + 2 * buryWithShrink + CONSTANTS.loopKnotLength + CONSTANTS.pigtailLoopLength;
         const powerPig = c4 + 2 * buryWithShrink + (2 * powerAdj) + CONSTANTS.pigtailLoopLength;
 
+        // Round final calculated cut lengths UP to whole cm (safe cutting margin)
+        const sheetingCut = ceilCm(sheetingRaw);
+        const chafeCutCeil = ceilCm(chafeCut);
+        const safetyCut = ceilCm(safetyRaw);
+        const leaderCut = ceilCm(leaderRaw);
+        const buryCeil = ceilCm(bury);
+        const buryShrinkCeil = ceilCm(buryWithShrink);
+        const steerPigCut = ceilCm(steerPig);
+        const powerPigCut = ceilCm(powerPig);
+        const endBungeeCut = ceilCm(CONSTANTS.endBungeeLen);
+        const qrBungeeCut = ceilCm(CONSTANTS.qrBungeeLen);
+
         // Update Cut List
         const setVal = (id, val) => {
-            document.getElementById(id).textContent = val.toFixed(1);
+            document.getElementById(id).textContent = `${val}`;
             document.getElementById(id + "Ft").textContent = ftPair(val);
         };
-        setVal("sheetingRawVal", sheetingRaw);
-        setVal("chafeCutVal", chafeCut);
-        setVal("safetyRawVal", safetyRaw);
-        setVal("leaderRawVal", leaderRaw);
-        setVal("steerPigVal", steerPig);
-        setVal("powerPigVal", powerPig);
-        setVal("endBungeeVal", CONSTANTS.endBungeeLen);
-        setVal("qrBungeeVal", CONSTANTS.qrBungeeLen);
-        document.getElementById("buryCalcDisplay").textContent = `${bury.toFixed(1)} cm (~${roundFt(bury)} ft)`;
+        setVal("sheetingRawVal", sheetingCut);
+        setVal("chafeCutVal", chafeCutCeil);
+        setVal("safetyRawVal", safetyCut);
+        setVal("leaderRawVal", leaderCut);
+        setVal("steerPigVal", steerPigCut);
+        setVal("powerPigVal", powerPigCut);
+        setVal("endBungeeVal", endBungeeCut);
+        setVal("qrBungeeVal", qrBungeeCut);
+        document.getElementById("buryCalcDisplay").textContent = `${buryCeil} cm (~${roundFt(buryCeil)} ft)`;
 
-        // Update Bar SVG callouts (with closest ft)
-        document.getElementById("svgSheetingVal").textContent = `${sheetingRaw.toFixed(1)} cm (~${roundFt(sheetingRaw)} ft)`;
-        document.getElementById("svgChafeVal").textContent = `${chafeCut.toFixed(1)} cm (~${roundFt(chafeCut)} ft)`;
-        document.getElementById("svgSafetyVal").textContent = `${safetyRaw.toFixed(1)} cm (~${roundFt(safetyRaw)} ft)`;
-        document.getElementById("svgLeaderVal").textContent = `${leaderRaw.toFixed(1)} cm (~${roundFt(leaderRaw)} ft)`;
-        document.getElementById("svgEndBungeeVal").textContent = `${CONSTANTS.endBungeeLen.toFixed(1)} cm (~${roundFt(CONSTANTS.endBungeeLen)} ft)`;
-        document.getElementById("svgQrBungeeVal").textContent = `${CONSTANTS.qrBungeeLen.toFixed(1)} cm (~${roundFt(CONSTANTS.qrBungeeLen)} ft)`;
+        // Update Bar SVG callouts (rounded up cm + closest ft)
+        document.getElementById("svgSheetingVal").textContent = `${sheetingCut} cm (~${roundFt(sheetingCut)} ft)`;
+        document.getElementById("svgChafeVal").textContent = `${chafeCutCeil} cm (~${roundFt(chafeCutCeil)} ft)`;
+        document.getElementById("svgSafetyVal").textContent = `${safetyCut} cm (~${roundFt(safetyCut)} ft)`;
+        document.getElementById("svgLeaderVal").textContent = `${leaderCut} cm (~${roundFt(leaderCut)} ft)`;
+        document.getElementById("svgEndBungeeVal").textContent = `${endBungeeCut} cm (~${roundFt(endBungeeCut)} ft)`;
+        document.getElementById("svgQrBungeeVal").textContent = `${qrBungeeCut} cm (~${roundFt(qrBungeeCut)} ft)`;
         document.getElementById("svgThrowVal").textContent = `${throwLen} cm (~${roundFt(throwLen)} ft)`;
         document.getElementById("svgMoveVal").textContent = `${depowerMove} cm (~${roundFt(depowerMove)} ft)`;
 
-        // Update Pigtail SVG callouts (with closest ft)
-        document.getElementById("svgSteerSub").textContent = `${ropeLabel} rope · Bury = ${bury.toFixed(1)} cm · Total Cut = ${steerPig.toFixed(1)} cm (~${roundFt(steerPig)} ft)`;
-        document.getElementById("svgSteerTotal").textContent = `${steerPig.toFixed(1)} cm (~${roundFt(steerPig)} ft)`;
-        document.getElementById("svgSteerBury1").textContent = `Bury+Shrink: ${buryWithShrink.toFixed(1)}cm`;
-        document.getElementById("svgSteerBury2").textContent = `Bury+Shrink: ${buryWithShrink.toFixed(1)}cm`;
+        // Update Pigtail SVG callouts (rounded up cm + closest ft)
+        document.getElementById("svgSteerSub").textContent = `${ropeLabel} rope · Bury = ${buryCeil} cm · Total Cut = ${steerPigCut} cm (~${roundFt(steerPigCut)} ft)`;
+        document.getElementById("svgSteerTotal").textContent = `${steerPigCut} cm (~${roundFt(steerPigCut)} ft)`;
+        document.getElementById("svgSteerBury1").textContent = `Bury+Shrink: ${buryShrinkCeil} cm`;
+        document.getElementById("svgSteerBury2").textContent = `Bury+Shrink: ${buryShrinkCeil} cm`;
         document.getElementById("svgSteerC4").textContent = `Finished (C4): ${c4} cm (~${roundFt(c4)} ft)`;
 
-        document.getElementById("svgPowerSub").textContent = `${ropeLabel} rope · Bury = ${bury.toFixed(1)} cm · Adjustment = ${powerAdj} cm · Total Cut = ${powerPig.toFixed(1)} cm (~${roundFt(powerPig)} ft)`;
-        document.getElementById("svgPowerTotal").textContent = `${powerPig.toFixed(1)} cm (~${roundFt(powerPig)} ft)`;
-        document.getElementById("svgPowerBury1").textContent = `Bury+Shrink: ${buryWithShrink.toFixed(1)}cm`;
-        document.getElementById("svgPowerBury2").textContent = `Bury+Shrink: ${buryWithShrink.toFixed(1)}cm`;
+        document.getElementById("svgPowerSub").textContent = `${ropeLabel} rope · Bury = ${buryCeil} cm · Adjustment = ${powerAdj} cm · Total Cut = ${powerPigCut} cm (~${roundFt(powerPigCut)} ft)`;
+        document.getElementById("svgPowerTotal").textContent = `${powerPigCut} cm (~${roundFt(powerPigCut)} ft)`;
+        document.getElementById("svgPowerBury1").textContent = `Bury+Shrink: ${buryShrinkCeil} cm`;
+        document.getElementById("svgPowerBury2").textContent = `Bury+Shrink: ${buryShrinkCeil} cm`;
         document.getElementById("svgPowerC4").textContent = `Finished (C4): ${c4} cm (~${roundFt(c4)} ft)`;
         document.getElementById("svgPowerAdj").textContent = `Sliding Ring Adj: ${powerAdj} cm (~${roundFt(powerAdj)} ft)`;
     }
@@ -1466,8 +1479,8 @@
         const od = document.getElementById("outerDiameter").value;
         const ropeLabel = od === "22" ? "2.5mm" : "3.0mm";
         const fmtCopy = (id) => {
-            const cm = parseFloat(document.getElementById(id).textContent);
-            return `${cm.toFixed(1)} cm (~${roundFt(cm)} ft)`;
+            const cm = ceilCm(parseFloat(document.getElementById(id).textContent));
+            return `${cm} cm (~${roundFt(cm)} ft)`;
         };
         const lines = [
             `TPKB Cut List (Bar OD ${od}mm / ${ropeLabel} lines, Throw ${document.getElementById("desiredThrow").value}cm, Depower ${document.getElementById("depowerMove").value}cm):`,
