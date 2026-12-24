@@ -69,6 +69,13 @@
   input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; }
   .btn-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
   .btn-grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
+  .swatch-row { display: flex; align-items: center; gap: 6px; }
+  .swatch {
+    width: 18px; height: 18px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.2);
+    cursor: pointer; padding: 0; transition: transform 0.12s, border-color 0.12s;
+  }
+  .swatch:hover { transform: scale(1.12); }
+  .swatch.active { border-color: var(--accent); transform: scale(1.12); }
   button {
     background: rgba(255,255,255,0.06); color: var(--text); border: 1px solid var(--border);
     border-radius: 7px; padding: 6px 8px; font-size: 12px; cursor: pointer; transition: 0.15s;
@@ -131,6 +138,18 @@
     <div class="row"><span>Each Carbon Tube</span><span class="val" id="tube-len-val">20.0 cm</span></div>
     <input type="range" id="tube-len" min="160" max="270" step="5" value="200" />
     <div class="row"><span>Total Bar (tip-to-tip)</span><span class="val" id="total-len-val">53.1 cm</span></div>
+    <div class="row"><span>Heat-Shrink Opacity</span><span class="val" id="grip-alpha-val">100%</span></div>
+    <input type="range" id="grip-alpha" min="0" max="100" value="100" />
+    <div class="row">
+      <span>Grip Color</span>
+      <div class="swatch-row">
+        <button class="swatch active" data-grip="black"  style="background:#262930;" title="Black"></button>
+        <button class="swatch"        data-grip="red"    style="background:#e04f4f;" title="Red"></button>
+        <button class="swatch"        data-grip="blue"   style="background:#4b7ec2;" title="Blue"></button>
+        <button class="swatch"        data-grip="yellow" style="background:#eab839;" title="Yellow"></button>
+        <button class="swatch"        data-grip="green"  style="background:#3a9d78;" title="Green"></button>
+      </div>
+    </div>
     <div class="row"><span>Carbon Tube Opacity</span><span class="val" id="tube-alpha-val">100%</span></div>
     <input type="range" id="tube-alpha" min="15" max="100" value="100" />
   </div>
@@ -144,6 +163,7 @@
       <button id="btn-shade-cad">CAD Inspect</button>
     </div>
     <label class="toggle"><span>Center Piece (Ti SLM)</span><input type="checkbox" id="vis-center" checked /></label>
+    <label class="toggle"><span>Heat-Shrink Grip (1.5 mm)</span><input type="checkbox" id="vis-grip" checked /></label>
     <label class="toggle"><span>Carbon Tubes (22/20 mm)</span><input type="checkbox" id="vis-tubes" checked /></label>
     <label class="toggle"><span>Bar Ends & Knobs (SLS)</span><input type="checkbox" id="vis-ends" checked /></label>
     <label class="toggle"><span>M2 Bolts & Hex Nuts (12×)</span><input type="checkbox" id="vis-bolts" checked /></label>
@@ -339,6 +359,60 @@ function makeCarbonTextures() {
 }
 const carbonTex = makeCarbonTextures();
 
+// --- X-Pattern Textured Heat-Shrink Grip (Color + Bump + Roughness) ---
+const GRIP_PALETTES = {
+  black:  { base: '#2c3037', rib: '#14171c' },
+  red:    { base: '#e85d5d', rib: '#b82a2a' },
+  blue:   { base: '#5584c4', rib: '#234478' },
+  yellow: { base: '#f5d24e', rib: '#c99b18' },
+  green:  { base: '#48a885', rib: '#1d6b50' },
+};
+
+function makeGripTextures(colorKey = 'black') {
+  const pal = GRIP_PALETTES[colorKey] || GRIP_PALETTES.black;
+  const size = 256;
+  const col = document.createElement('canvas');
+  const bmp = document.createElement('canvas');
+  const rgh = document.createElement('canvas');
+  col.width = bmp.width = rgh.width = size;
+  col.height = bmp.height = rgh.height = size;
+  const cCtx = col.getContext('2d');
+  const bCtx = bmp.getContext('2d');
+  const rCtx = rgh.getContext('2d');
+
+  // Matte velvety base
+  cCtx.fillStyle = pal.base; cCtx.fillRect(0, 0, size, size);
+  bCtx.fillStyle = '#505050'; bCtx.fillRect(0, 0, size, size);
+  rCtx.fillStyle = '#e8e8e8'; rCtx.fillRect(0, 0, size, size); // high roughness (~0.91)
+
+  // Raised satin X-lattice ribs (tile seamlessly across 256x256)
+  const drawRibs = (ctx, stroke, width) => {
+    ctx.strokeStyle = stroke;
+    ctx.lineWidth = width;
+    ctx.lineCap = 'square';
+    const step = 64;
+    for (let i = -size; i <= size * 2; i += step) {
+      ctx.beginPath(); ctx.moveTo(i, 0); ctx.lineTo(i + size, size); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(i, size); ctx.lineTo(i + size, 0); ctx.stroke();
+    }
+  };
+  drawRibs(cCtx, pal.rib, 13);
+  drawRibs(bCtx, '#f0f0f0', 13);
+  drawRibs(rCtx, '#6c6c6c', 13); // smoother satin rib (~0.42 roughness)
+
+  const map = new THREE.CanvasTexture(col);
+  const bump = new THREE.CanvasTexture(bmp);
+  const rough = new THREE.CanvasTexture(rgh);
+  map.colorSpace = THREE.SRGBColorSpace;
+  for (const t of [map, bump, rough]) {
+    t.wrapS = t.wrapT = THREE.RepeatWrapping;
+    t.repeat.set(4, 10);
+    t.anisotropy = renderer.capabilities.getMaxAnisotropy();
+  }
+  return { map, bump, rough };
+}
+let gripTex = makeGripTextures('black');
+
 // --- Physical PBR Materials ---
 const matTitanium = new THREE.MeshPhysicalMaterial({
   color: 0xc2cbd6, metalness: 0.88, roughness: 0.26, clearcoat: 0.12, clearcoatRoughness: 0.3,
@@ -366,6 +440,15 @@ const matCarbon = new THREE.MeshPhysicalMaterial({
   clearcoat: 0.78, clearcoatRoughness: 0.16,
   transparent: true, opacity: 1.0, side: THREE.DoubleSide
 });
+const matGrip = new THREE.MeshPhysicalMaterial({
+  map: gripTex.map, bumpMap: gripTex.bump, bumpScale: 0.28, roughnessMap: gripTex.rough,
+  color: 0xffffff, metalness: 0.02, roughness: 1.0,
+  transparent: true, opacity: 1.0, side: THREE.DoubleSide
+});
+const matCadGrip = new THREE.MeshPhysicalMaterial({
+  color: 0x475569, metalness: 0.05, roughness: 0.72,
+  transparent: true, opacity: 1.0, side: THREE.DoubleSide
+});
 const matStainless = new THREE.MeshPhysicalMaterial({
   color: 0xe2e8f0, metalness: 0.94, roughness: 0.18, side: THREE.DoubleSide
 });
@@ -383,9 +466,9 @@ const matCadEndL   = new THREE.MeshPhysicalMaterial({ color: 0x94a3b8, metalness
 const matCadKnob   = new THREE.MeshPhysicalMaterial({ color: 0x38bdf8, metalness: 0.15, roughness: 0.40, side: THREE.DoubleSide });
 
 const allMaterials = [
-  matTitanium, matBarEndBlack, matBarEndWhite, matKnobRight, matKnobLeft, matCarbon,
+  matTitanium, matBarEndBlack, matBarEndWhite, matKnobRight, matKnobLeft, matCarbon, matGrip,
   matStainless, matBrassNut, matEdge,
-  matCadCenter, matCadTube, matCadEndR, matCadEndL, matCadKnob
+  matCadCenter, matCadTube, matCadGrip, matCadEndR, matCadEndL, matCadKnob
 ];
 
 // --- Shapr3D-Style Hatched Solid Section Cap (Stencil Buffer) ---
@@ -549,6 +632,31 @@ function createDrilledCarbonTube(length, side, holes) {
   }
 }
 
+// --- Procedural 1.5 mm X-Pattern Heat-Shrink Grip Sleeve (OD 25.0 / ID 22.0 mm, tapered ends) ---
+function createHeatShrinkGrip(length, side) {
+  const rIn = 11.04;
+  const rEnd = 11.85; // smoothly contracts down to OD 23.7 mm hub & bar-end shoulders
+  const rOut = 12.50; // 1.5 mm wall over OD 22.0 mm carbon tube
+  const pts = [
+    new THREE.Vector2(rIn,  0),
+    new THREE.Vector2(rEnd, 0),
+    new THREE.Vector2(rOut, 1.5),
+    new THREE.Vector2(rOut, length - 1.5),
+    new THREE.Vector2(rEnd, length),
+    new THREE.Vector2(rIn,  length),
+    new THREE.Vector2(rIn,  0),
+  ];
+  const geom = new THREE.LatheGeometry(pts, 96);
+  geom.rotateZ(-Math.PI / 2); // align lathe Y axis -> +X (0 .. +length)
+  if (side === -1) geom.translate(-length, 0, 0); // -length .. 0
+  const mesh = new THREE.Mesh(geom, matGrip);
+  mesh.castShadow = true;
+  mesh.receiveShadow = true;
+  attachStencilCap(mesh);
+  registerShade(mesh, matGrip, matCadGrip);
+  return mesh;
+}
+
 // --- Detailed Procedural M2 Countersunk Bolt (with hex socket) + M2 Hex Nut ---
 function createM2Bolt() {
   const g = new THREE.Group();
@@ -590,15 +698,19 @@ scene.add(assembly);
 const centerGroup = new THREE.Group();
 const rightTubeGroup = new THREE.Group();
 const leftTubeGroup = new THREE.Group();
+const rightGripGroup = new THREE.Group();
+const leftGripGroup = new THREE.Group();
 const rightEndGroup = new THREE.Group();
 const leftEndGroup = new THREE.Group();
 const rightKnobMeshes = [];
 const leftKnobMeshes = [];
 const fastenersGroup = new THREE.Group();
-assembly.add(centerGroup, rightTubeGroup, leftTubeGroup, rightEndGroup, leftEndGroup, fastenersGroup);
+assembly.add(centerGroup, rightTubeGroup, leftTubeGroup, rightGripGroup, leftGripGroup, rightEndGroup, leftEndGroup, fastenersGroup);
 
 let rightTubeMesh = null;
 let leftTubeMesh = null;
+let rightGripMesh = null;
+let leftGripMesh = null;
 const fastenerItems = [];
 
 const CENTER_HOLES = [
@@ -655,7 +767,7 @@ let tubeLenMm = 200;
 let camAnim = null;
 
 function rebuildTubes() {
-  for (const old of [rightTubeMesh, leftTubeMesh]) {
+  for (const old of [rightTubeMesh, leftTubeMesh, rightGripMesh, leftGripMesh]) {
     if (!old) continue;
     for (let i = stencilPairs.length - 1; i >= 0; i--) {
       if (stencilPairs[i].parent === old) stencilPairs.splice(i, 1);
@@ -680,6 +792,12 @@ function rebuildTubes() {
   leftTubeMesh  = createDrilledCarbonTube(tubeLenMm, -1, leftHoles);
   rightTubeGroup.add(rightTubeMesh);
   leftTubeGroup.add(leftTubeMesh);
+
+  rightGripMesh = createHeatShrinkGrip(tubeLenMm, +1);
+  leftGripMesh  = createHeatShrinkGrip(tubeLenMm, -1);
+  rightGripGroup.add(rightGripMesh);
+  leftGripGroup.add(leftGripMesh);
+
   const edgesOn = document.getElementById('vis-edges').checked;
   edgeLines.forEach(l => l.visible = edgesOn);
   updateStencilVisibility();
@@ -688,12 +806,16 @@ function rebuildTubes() {
 function updateLayout() {
   const t = explodePct / 100;
   const tubeExplode = t * 90;
-  const endExplode  = t * 215;
+  const gripExplode = t * 155;
+  const endExplode  = t * 235;
   const boltRadial  = t * 34;
   const nutRadial   = t * 30;
 
   rightTubeGroup.position.x =  20 + tubeExplode;
   leftTubeGroup.position.x  = -20 - tubeExplode;
+
+  rightGripGroup.position.x =  20 + gripExplode;
+  leftGripGroup.position.x  = -20 - gripExplode;
 
   const endX = 20 + tubeLenMm;
   rightEndGroup.position.x =  endX + endExplode;
@@ -810,6 +932,32 @@ tubeLenSlider.addEventListener('input', (e) => {
   updateLayout();
 });
 
+const gripAlphaSlider = document.getElementById('grip-alpha');
+const gripAlphaVal = document.getElementById('grip-alpha-val');
+gripAlphaSlider.addEventListener('input', (e) => {
+  const v = +e.target.value;
+  gripAlphaVal.textContent = v + '%';
+  matGrip.opacity = matCadGrip.opacity = v / 100;
+  matGrip.depthWrite = matCadGrip.depthWrite = v >= 99;
+  const show = v > 0 && document.getElementById('vis-grip').checked;
+  rightGripGroup.visible = leftGripGroup.visible = show;
+  updateStencilVisibility();
+});
+
+document.querySelectorAll('.swatch').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.swatch').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const next = makeGripTextures(btn.dataset.grip);
+    gripTex.map.dispose(); gripTex.bump.dispose(); gripTex.rough.dispose();
+    gripTex = next;
+    matGrip.map = gripTex.map;
+    matGrip.bumpMap = gripTex.bump;
+    matGrip.roughnessMap = gripTex.rough;
+    matGrip.needsUpdate = true;
+  });
+});
+
 const alphaSlider = document.getElementById('tube-alpha');
 const alphaVal = document.getElementById('tube-alpha-val');
 alphaSlider.addEventListener('input', (e) => {
@@ -834,6 +982,11 @@ btnShadeReal.addEventListener('click', () => setShading('real'));
 btnShadeCad.addEventListener('click', () => setShading('cad'));
 
 document.getElementById('vis-center').addEventListener('change', (e) => { centerGroup.visible = e.target.checked; updateStencilVisibility(); });
+document.getElementById('vis-grip').addEventListener('change', (e) => {
+  const show = e.target.checked && (+gripAlphaSlider.value > 0);
+  rightGripGroup.visible = leftGripGroup.visible = show;
+  updateStencilVisibility();
+});
 document.getElementById('vis-tubes').addEventListener('change', (e) => {
   rightTubeGroup.visible = leftTubeGroup.visible = e.target.checked;
   updateStencilVisibility();
