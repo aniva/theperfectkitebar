@@ -139,6 +139,10 @@
 
   <div class="section">
     <div class="section-title">Parts & Shading</div>
+    <div class="btn-grid">
+      <button id="btn-shade-real" class="active">Realistic</button>
+      <button id="btn-shade-cad">CAD Inspect</button>
+    </div>
     <label class="toggle"><span>Center Piece (Ti SLM)</span><input type="checkbox" id="vis-center" checked /></label>
     <label class="toggle"><span>Carbon Tubes (22/20 mm)</span><input type="checkbox" id="vis-tubes" checked /></label>
     <label class="toggle"><span>Bar Ends & Knobs (SLS)</span><input type="checkbox" id="vis-ends" checked /></label>
@@ -200,9 +204,9 @@ function setProgress(pct, msg) {
   if (msg) statusEl.textContent = msg;
 }
 
-// --- Three.js Renderer (High-DPI, Soft Shadows, Transparent for CSS Studio Gradient) ---
+// --- Three.js Renderer (High-DPI, Soft Shadows, Stencil for Solid Section Caps) ---
 const wrap = document.getElementById('canvas-wrap');
-const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, stencil: true, powerPreference: 'high-performance' });
 renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 renderer.setSize(window.innerWidth, window.innerHeight);
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -371,7 +375,85 @@ const matBrassNut = new THREE.MeshPhysicalMaterial({
 const matEdge = new THREE.LineBasicMaterial({
   color: 0x05070a, transparent: true, opacity: 0.30
 });
-const allMaterials = [matTitanium, matBarEndBlack, matBarEndWhite, matKnobRight, matKnobLeft, matCarbon, matStainless, matBrassNut, matEdge];
+// Shapr3D-style high-contrast CAD Inspect materials
+const matCadCenter = new THREE.MeshPhysicalMaterial({ color: 0xb8c4d4, metalness: 0.25, roughness: 0.42, side: THREE.DoubleSide });
+const matCadTube   = new THREE.MeshPhysicalMaterial({ color: 0x64748b, metalness: 0.15, roughness: 0.45, transparent: true, opacity: 1.0, side: THREE.DoubleSide });
+const matCadEndR   = new THREE.MeshPhysicalMaterial({ color: 0xd8dee9, metalness: 0.10, roughness: 0.48, side: THREE.DoubleSide });
+const matCadEndL   = new THREE.MeshPhysicalMaterial({ color: 0x94a3b8, metalness: 0.10, roughness: 0.48, side: THREE.DoubleSide });
+const matCadKnob   = new THREE.MeshPhysicalMaterial({ color: 0x38bdf8, metalness: 0.15, roughness: 0.40, side: THREE.DoubleSide });
+
+const allMaterials = [
+  matTitanium, matBarEndBlack, matBarEndWhite, matKnobRight, matKnobLeft, matCarbon,
+  matStainless, matBrassNut, matEdge,
+  matCadCenter, matCadTube, matCadEndR, matCadEndL, matCadKnob
+];
+
+// --- Shapr3D-Style Hatched Solid Section Cap (Stencil Buffer) ---
+function makeHatchTexture() {
+  const c = document.createElement('canvas');
+  c.width = 64; c.height = 64;
+  const ctx = c.getContext('2d');
+  ctx.fillStyle = '#4f7ea8';
+  ctx.fillRect(0, 0, 64, 64);
+  ctx.strokeStyle = '#1b3147';
+  ctx.lineWidth = 4;
+  for (let i = -64; i < 128; i += 16) {
+    ctx.beginPath();
+    ctx.moveTo(i, 0);
+    ctx.lineTo(i + 64, 64);
+    ctx.stroke();
+  }
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+  tex.repeat.set(90, 90);
+  return tex;
+}
+
+const stencilBackMat = new THREE.MeshBasicMaterial({
+  colorWrite: false, depthWrite: false, depthTest: false, side: THREE.BackSide,
+  clippingPlanes: [clipPlane],
+  stencilWrite: true, stencilFunc: THREE.AlwaysStencilFunc,
+  stencilFail: THREE.IncrementWrapStencilOp, stencilZFail: THREE.IncrementWrapStencilOp, stencilZPass: THREE.IncrementWrapStencilOp
+});
+const stencilFrontMat = new THREE.MeshBasicMaterial({
+  colorWrite: false, depthWrite: false, depthTest: false, side: THREE.FrontSide,
+  clippingPlanes: [clipPlane],
+  stencilWrite: true, stencilFunc: THREE.AlwaysStencilFunc,
+  stencilFail: THREE.DecrementWrapStencilOp, stencilZFail: THREE.DecrementWrapStencilOp, stencilZPass: THREE.DecrementWrapStencilOp
+});
+const capMat = new THREE.MeshBasicMaterial({
+  map: makeHatchTexture(),
+  side: THREE.DoubleSide,
+  stencilWrite: true, stencilRef: 0, stencilFunc: THREE.NotEqualStencilFunc,
+  stencilFail: THREE.ReplaceStencilOp, stencilZFail: THREE.ReplaceStencilOp, stencilZPass: THREE.ReplaceStencilOp
+});
+const capPlaneMesh = new THREE.Mesh(new THREE.PlaneGeometry(1400, 1400), capMat);
+capPlaneMesh.visible = false;
+capPlaneMesh.renderOrder = 10;
+capPlaneMesh.onAfterRender = (r) => r.clearStencil();
+scene.add(capPlaneMesh);
+
+const stencilPairs = [];
+function attachStencilCap(mesh) {
+  const back = new THREE.Mesh(mesh.geometry, stencilBackMat);
+  back.renderOrder = 2;
+  back.visible = false;
+  back.raycast = () => {};
+  const front = new THREE.Mesh(mesh.geometry, stencilFrontMat);
+  front.renderOrder = 2;
+  front.visible = false;
+  front.raycast = () => {};
+  mesh.add(back, front);
+  stencilPairs.push({ parent: mesh, back, front });
+}
+
+const shadeRegistry = []; // { mesh, realMat, cadMat }
+let shadingMode = 'real';
+function registerShade(mesh, realMat, cadMat) {
+  shadeRegistry.push({ mesh, realMat, cadMat });
+  mesh.material = shadingMode === 'cad' ? cadMat : realMat;
+}
 
 // --- Fetch helper (relative first, then GitHub raw fallback) ---
 async function fetchStepBytes(relPath) {
@@ -399,7 +481,7 @@ function addCreaseEdges(mesh, thresholdDeg = 26) {
   return line;
 }
 
-function buildGroupFromOcct(result, materialFn) {
+function buildGroupFromOcct(result, materialFn, cadMaterialFn) {
   const group = new THREE.Group();
   for (const m of result.meshes) {
     const geom = new THREE.BufferGeometry();
@@ -409,11 +491,15 @@ function buildGroupFromOcct(result, materialFn) {
     }
     geom.setIndex(new THREE.Uint32BufferAttribute(m.index.array, 1));
     if (!m.attributes.normal) geom.computeVertexNormals();
-    const mesh = new THREE.Mesh(geom, materialFn(m.name || ''));
+    const realMat = materialFn(m.name || '');
+    const cadMat = cadMaterialFn ? cadMaterialFn(m.name || '') : realMat;
+    const mesh = new THREE.Mesh(geom, realMat);
     mesh.name = m.name || '';
     mesh.castShadow = true;
     mesh.receiveShadow = true;
     addCreaseEdges(mesh, 26);
+    attachStencilCap(mesh);
+    registerShade(mesh, realMat, cadMat);
     group.add(mesh);
   }
   return group;
@@ -451,6 +537,8 @@ function createDrilledCarbonTube(length, side, holes) {
     mesh.castShadow = true;
     mesh.receiveShadow = true;
     addCreaseEdges(mesh, 32);
+    attachStencilCap(mesh);
+    registerShade(mesh, matCarbon, matCadTube);
     return mesh;
   } catch (e) {
     console.warn('CSG hole drill fallback:', e);
@@ -565,8 +653,17 @@ let tubeLenMm = 200;
 let camAnim = null;
 
 function rebuildTubes() {
-  if (rightTubeMesh) { rightTubeGroup.remove(rightTubeMesh); rightTubeMesh.geometry.dispose(); }
-  if (leftTubeMesh) { leftTubeGroup.remove(leftTubeMesh); leftTubeMesh.geometry.dispose(); }
+  for (const old of [rightTubeMesh, leftTubeMesh]) {
+    if (!old) continue;
+    for (let i = stencilPairs.length - 1; i >= 0; i--) {
+      if (stencilPairs[i].parent === old) stencilPairs.splice(i, 1);
+    }
+    for (let i = shadeRegistry.length - 1; i >= 0; i--) {
+      if (shadeRegistry[i].mesh === old) shadeRegistry.splice(i, 1);
+    }
+    old.parent?.remove(old);
+    old.geometry.dispose();
+  }
 
   const rightHoles = [
     ...CENTER_HOLES.filter(h => h.side === +1).map(h => ({ localX: h.x - 20, dir: h.dir })),
@@ -583,6 +680,7 @@ function rebuildTubes() {
   leftTubeGroup.add(leftTubeMesh);
   const edgesOn = document.getElementById('vis-edges').checked;
   edgeLines.forEach(l => l.visible = edgesOn);
+  updateStencilVisibility();
 }
 
 function updateLayout() {
@@ -628,19 +726,21 @@ async function init() {
     const centerBytes = await fetchStepBytes(CENTER_REL);
     setProgress(45, 'Tessellating center piece (high detail)…');
     const centerRes = occt.ReadStepFile(centerBytes, { linearUnit: 'millimeter', linearDeflection: 0.04, angularDeflection: 0.12 });
-    centerGroup.add(buildGroupFromOcct(centerRes, () => matTitanium));
+    centerGroup.add(buildGroupFromOcct(centerRes, () => matTitanium, () => matCadCenter));
 
     setProgress(62, 'Downloading bar end STEP (17 MB)…');
     const endBytes = await fetchStepBytes(END_REL);
     setProgress(82, 'Tessellating bar end & knob (high detail)…');
     const endRes = occt.ReadStepFile(endBytes, { linearUnit: 'millimeter', linearDeflection: 0.06, angularDeflection: 0.16 });
 
-    rightEndGroup.add(buildGroupFromOcct(endRes, (name) =>
-      name.toLowerCase().includes('knob') ? matKnobRight : matBarEndWhite
+    rightEndGroup.add(buildGroupFromOcct(endRes,
+      (name) => name.toLowerCase().includes('knob') ? matKnobRight : matBarEndWhite,
+      (name) => name.toLowerCase().includes('knob') ? matCadKnob : matCadEndR
     ));
 
-    const leftEndModel = buildGroupFromOcct(endRes, (name) =>
-      name.toLowerCase().includes('knob') ? matKnobLeft : matBarEndBlack
+    const leftEndModel = buildGroupFromOcct(endRes,
+      (name) => name.toLowerCase().includes('knob') ? matKnobLeft : matBarEndBlack,
+      (name) => name.toLowerCase().includes('knob') ? matCadKnob : matCadEndL
     );
     leftEndModel.rotation.z = Math.PI;
     leftEndGroup.add(leftEndModel);
@@ -705,26 +805,53 @@ const alphaVal = document.getElementById('tube-alpha-val');
 alphaSlider.addEventListener('input', (e) => {
   const v = +e.target.value;
   alphaVal.textContent = v + '%';
-  matCarbon.opacity = v / 100;
-  matCarbon.depthWrite = v >= 99;
+  matCarbon.opacity = matCadTube.opacity = v / 100;
+  matCarbon.depthWrite = matCadTube.depthWrite = v >= 99;
 });
 
-document.getElementById('vis-center').addEventListener('change', (e) => centerGroup.visible = e.target.checked);
+const btnShadeReal = document.getElementById('btn-shade-real');
+const btnShadeCad = document.getElementById('btn-shade-cad');
+function setShading(mode) {
+  shadingMode = mode;
+  btnShadeReal.classList.toggle('active', mode === 'real');
+  btnShadeCad.classList.toggle('active', mode === 'cad');
+  matEdge.opacity = mode === 'cad' ? 0.52 : 0.30;
+  for (const item of shadeRegistry) {
+    item.mesh.material = mode === 'cad' ? item.cadMat : item.realMat;
+  }
+}
+btnShadeReal.addEventListener('click', () => setShading('real'));
+btnShadeCad.addEventListener('click', () => setShading('cad'));
+
+document.getElementById('vis-center').addEventListener('change', (e) => { centerGroup.visible = e.target.checked; updateStencilVisibility(); });
 document.getElementById('vis-tubes').addEventListener('change', (e) => {
   rightTubeGroup.visible = leftTubeGroup.visible = e.target.checked;
+  updateStencilVisibility();
 });
 document.getElementById('vis-ends').addEventListener('change', (e) => {
   rightEndGroup.visible = leftEndGroup.visible = e.target.checked;
+  updateStencilVisibility();
 });
 document.getElementById('vis-bolts').addEventListener('change', (e) => fastenersGroup.visible = e.target.checked);
 document.getElementById('vis-edges').addEventListener('change', (e) => {
   edgeLines.forEach(l => l.visible = e.target.checked);
 });
 
-// Clipping planes
+// Clipping planes + solid Shapr3D-style stencil cap
 const clipRow = document.getElementById('clip-row');
 const clipSlider = document.getElementById('clip-pos');
 const clipVal = document.getElementById('clip-val');
+
+function updateStencilVisibility() {
+  const active = activeClipAxis !== 'none';
+  capPlaneMesh.visible = active;
+  for (const s of stencilPairs) {
+    const show = active && s.parent.visible;
+    s.back.visible = show;
+    s.front.visible = show;
+  }
+}
+
 function applyClip() {
   const offset = +clipSlider.value;
   clipVal.textContent = offset + ' mm';
@@ -732,14 +859,23 @@ function applyClip() {
     for (const m of allMaterials) m.clippingPlanes = [];
     clipRow.style.display = 'none';
     clipSlider.style.display = 'none';
+    updateStencilVisibility();
     return;
   }
-  if (activeClipAxis === 'x') clipPlane.set(new THREE.Vector3(-1, 0, 0), offset);
-  if (activeClipAxis === 'y') clipPlane.set(new THREE.Vector3(0, -1, 0), offset);
-  if (activeClipAxis === 'z') clipPlane.set(new THREE.Vector3(0, 0, -1), offset);
+  const n = activeClipAxis === 'x' ? new THREE.Vector3(-1, 0, 0)
+          : activeClipAxis === 'y' ? new THREE.Vector3(0, -1, 0)
+          : new THREE.Vector3(0, 0, -1);
+  clipPlane.set(n, offset);
   for (const m of allMaterials) m.clippingPlanes = [clipPlane];
+
+  // Position & orient solid hatched cap plane right on the clipping plane
+  capPlaneMesh.position.set(0, 0, 0);
+  clipPlane.coplanarPoint(capPlaneMesh.position);
+  capPlaneMesh.lookAt(capPlaneMesh.position.clone().sub(clipPlane.normal));
+
   clipRow.style.display = 'flex';
   clipSlider.style.display = 'block';
+  updateStencilVisibility();
 }
 document.querySelectorAll('.clip-btn').forEach((btn) => {
   btn.addEventListener('click', () => {
