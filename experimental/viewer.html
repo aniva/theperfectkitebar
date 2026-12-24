@@ -406,7 +406,7 @@ function makeGripTextures(colorKey = 'black') {
   map.colorSpace = THREE.SRGBColorSpace;
   for (const t of [map, bump, rough]) {
     t.wrapS = t.wrapT = THREE.RepeatWrapping;
-    t.repeat.set(4, 10);
+    t.repeat.set(1, 1);
     t.anisotropy = renderer.capabilities.getMaxAnisotropy();
   }
   return { map, bump, rough };
@@ -647,6 +647,21 @@ function createHeatShrinkGrip(length, side) {
     new THREE.Vector2(rIn,  0),
   ];
   const geom = new THREE.LatheGeometry(pts, 96);
+  // Assign true millimeter-scale cylindrical UVs so X-diamonds stay 1:1 (45°) at any tube length
+  // Circumference = 2 * PI * 12.5 = 78.54 mm -> tileSize = 78.54 / 4 = 19.635 mm (4 seamless tiles around)
+  const tileMm = (2 * Math.PI * rOut) / 4;
+  const posAttr = geom.attributes.position;
+  const uvAttr = geom.attributes.uv;
+  for (let i = 0; i < posAttr.count; i++) {
+    const x = posAttr.getX(i);
+    const y = posAttr.getY(i); // axial coordinate 0..length before rotation
+    const z = posAttr.getZ(i);
+    // Keep lathe's seam-clean u (0..1 around circumference) * 4 tiles, and exact axial mm / tileMm for v
+    const uOrig = uvAttr.getX(i);
+    uvAttr.setXY(i, uOrig * 4, y / tileMm);
+  }
+  uvAttr.needsUpdate = true;
+
   geom.rotateZ(-Math.PI / 2); // align lathe Y axis -> +X (0 .. +length)
   if (side === -1) geom.translate(-length, 0, 0); // -length .. 0
   const mesh = new THREE.Mesh(geom, matGrip);
