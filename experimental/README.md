@@ -2,7 +2,7 @@
 
 Self-contained experimental redesign of the `OD 22.00 mm / ID 20.00 mm` carbon-tube hardware for `theperfectkitebar`, unifying the **bar center piece**, **bar ends**, and **triangular drill jigs** onto a single 3-hole `120°` fastener pattern.
 
-- **Interactive 3D Assembly Viewer:** [`viewer.html`](viewer.html) — loads the live `.step` files directly in-browser (`Three.js` + `occt-import-js`), assembles the center piece + two `OD 22 / ID 20 mm` carbon tubes + left & right bar ends + 12× M2 bolts & hex nuts, with **Exploded View**, **Bar Width**, **Carbon Tube X-ray**, and **Cross-Section Clipping**.
+- **The Perfect Kite Bar (TPKB) Builder:** [`builder.html`](builder.html) — loads the live `.step` files directly in-browser (`Three.js` + `occt-import-js`), assembles the center piece + two `OD 22 / ID 20 mm` drilled carbon tubes + `1.5 mm` X-pattern heat-shrink grip + left & right bar ends/knobs + 12× M2 bolts & hex nuts, with **Inspect** (`Click-to-Select`, `Exploded View`, `CAD Inspect`, `Cross-Section Clip`) and **Build** (tube length & per-side colors) tabs.
 
 ---
 

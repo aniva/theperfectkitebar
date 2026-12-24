@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>The Perfect Kite Bar — 3-Hole 120° Assembly Viewer</title>
+<title>The Perfect Kite Bar (TPKB) Builder</title>
 <style>
   :root {
     --bg: #11151d;
@@ -144,14 +144,14 @@
 <div id="canvas-wrap"></div>
 
 <div id="loader">
-  <div class="loader-title">Loading 3-Hole 120° Kite Bar Assembly</div>
+  <div class="loader-title">The Perfect Kite Bar (TPKB) Builder</div>
   <div class="progress-track"><div class="progress-bar" id="progress-bar"></div></div>
-  <div class="loader-sub" id="loader-status">Initializing OpenCASCADE WASM STEP engine…</div>
+  <div class="loader-sub" id="loader-status">Initializing 3D engine…</div>
 </div>
 
 <div id="header">
-  <h1>The Perfect Kite Bar — 3-Hole 120° (v3)</h1>
-  <p>Live High-Detail STEP Assembly • OD 22 / ID 20 mm Drilled Carbon Tubes • 14 / 28 / 42 mm</p>
+  <h1>The Perfect Kite Bar (TPKB) Builder</h1>
+  <p>Interactive 3D Kite Bar Configurator &amp; Inspector</p>
 </div>
 
 <button id="panel-toggle" aria-expanded="true">✕ Controls</button>
@@ -1125,12 +1125,12 @@ renderer.domElement.addEventListener('pointerup', (e) => {
 // --- Load High-Detail STEP Models ---
 async function init() {
   try {
-    setProgress(10, 'Initializing OpenCASCADE WASM STEP engine…');
+    setProgress(10, 'Initializing 3D engine…');
     const occt = await occtimportjs();
 
-    setProgress(25, 'Downloading bar center piece STEP (2.1 MB)…');
+    setProgress(25, 'Loading center piece…');
     const centerBytes = await fetchStepBytes(CENTER_REL);
-    setProgress(45, 'Tessellating center piece (high detail)…');
+    setProgress(45, 'Building center piece…');
     const centerRes = occt.ReadStepFile(centerBytes, { linearUnit: 'millimeter', linearDeflection: 0.04, angularDeflection: 0.12 });
     centerGroup.add(buildGroupFromOcct(
       centerRes,
@@ -1139,9 +1139,9 @@ async function init() {
       () => ({ key: 'center', label: 'Bar Center Piece (v3)', meta: 'Ti-6Al-4V SLM • 150 mm • R 1.80 mm rim • ~75.4 g' })
     ));
 
-    setProgress(62, 'Downloading bar end STEP (17 MB)…');
+    setProgress(62, 'Loading bar ends…');
     const endBytes = await fetchStepBytes(END_REL);
-    setProgress(82, 'Tessellating bar end & knob (high detail)…');
+    setProgress(82, 'Building bar ends & knobs…');
     const endRes = occt.ReadStepFile(endBytes, { linearUnit: 'millimeter', linearDeflection: 0.06, angularDeflection: 0.16 });
 
     const rightEndModel = buildGroupFromOcct(
@@ -1171,7 +1171,7 @@ async function init() {
     leftEndModel.rotation.z = Math.PI;
     leftEndGroup.add(leftEndModel);
 
-    setProgress(94, 'Drilling carbon tubes, wrapping grip & placing 12× M2 bolts…');
+    setProgress(94, 'Assembling carbon tubes, grip & hardware…');
     rebuildTubes();
     buildFasteners();
     updateLayout();
