@@ -2,7 +2,7 @@
 
 Self-contained experimental redesign of the `OD 22.00 mm / ID 20.00 mm` carbon-tube hardware for `theperfectkitebar`, unifying the **bar center piece**, **bar ends**, and **triangular drill jigs** onto a single 3-hole `120°` fastener pattern.
 
-- **The Perfect Kite Bar (TPKB) Builder:** [`builder.html`](builder.html) — loads the live `.step` files directly in-browser (`Three.js` + `occt-import-js`), assembles the center piece + two `OD 22 / ID 20 mm` drilled carbon tubes + `1.5 mm` X-pattern heat-shrink grip + left & right bar ends/knobs + 12× M2 bolts & hex nuts, with **Inspect** (`Click-to-Select`, `Exploded View`, `CAD Inspect`, `Cross-Section Clip`) and **Build** (tube length & per-side colors) tabs.
+- **The Perfect Kite Bar (TPKB) Builder:** [`builder/builder.html`](builder/builder.html) (driven by [`builder/manifest.json`](builder/manifest.json)) — interactive 3D kite bar configurator & inspector with single-body JLC3DP **Print Pack (`.zip`)** + auto-generated **`PRINT_ORDER_GUIDE.md`** downloads.
 
 ---
 
@@ -12,7 +12,9 @@ Self-contained experimental redesign of the `OD 22.00 mm / ID 20.00 mm` carbon-t
 | :--- | :--- | :--- | :--- |
 | **Bar Center Piece (v3, Ti SLM)** | [`bar_center_piece/bar-center-piece_22-20_3_holes_v3.step`](bar_center_piece/bar-center-piece_22-20_3_holes_v3.step) | [`bar-center-piece_22-20_3_holes_v3.sc`](bar_center_piece/bar-center-piece_22-20_3_holes_v3.sc) | [`bar-center-piece_22-20_3_holes_v3.md`](bar_center_piece/bar-center-piece_22-20_3_holes_v3.md) |
 | **Carbon Tube (`200 mm`, 22/20)** | [`carbon_tube/carbon-tube_22-20_200mm_3_holes_v3.step`](carbon_tube/carbon-tube_22-20_200mm_3_holes_v3.step) | [`carbon-tube_22-20_200mm_3_holes_v3.sc`](carbon_tube/carbon-tube_22-20_200mm_3_holes_v3.sc) | [`carbon-tube_22-20_200mm_3_holes_v3.md`](carbon_tube/carbon-tube_22-20_200mm_3_holes_v3.md) |
-| **Bar End (v7 base, PA12 SLS)** | [`bar_end/bar-end_22-20_3_holes_v3.step`](bar_end/bar-end_22-20_3_holes_v3.step) | [`bar-end_22-20_3_holes_v3.sc`](bar_end/bar-end_22-20_3_holes_v3.sc) | [`bar-end_22-20_3_holes_v3.md`](bar_end/bar-end_22-20_3_holes_v3.md) |
+| **Bar End (combined, PA12 SLS)** | [`bar_end/bar-end_22-20_3_holes_v3.step`](bar_end/bar-end_22-20_3_holes_v3.step) | [`bar-end_22-20_3_holes_v3.sc`](bar_end/bar-end_22-20_3_holes_v3.sc) | [`bar-end_22-20_3_holes_v3.md`](bar_end/bar-end_22-20_3_holes_v3.md) |
+| **Bar End Body (single-body JLC3DP)** | [`bar_end/bar-end-body_22-20_3_holes_v3.step`](bar_end/bar-end-body_22-20_3_holes_v3.step) | *(from `bar-end_22-20_3_holes_v3.sc`)* | [`bar-end_22-20_3_holes_v3.md`](bar_end/bar-end_22-20_3_holes_v3.md) |
+| **Bar End Knob (single-body JLC3DP)** | [`bar_end/bar-end-knob_22-20_3_holes_v3.step`](bar_end/bar-end-knob_22-20_3_holes_v3.step) | *(from `bar-end_22-20_3_holes_v3.sc`)* | [`bar-end_22-20_3_holes_v3.md`](bar_end/bar-end_22-20_3_holes_v3.md) |
 | **Drill Jig — Home FDM (X1C)** | [`jig/drill-guide_3_holes_v3_od22_triangle_fdm.step`](jig/drill-guide_3_holes_v3_od22_triangle_fdm.step) | [`drill-guide_3_holes_v3_od22_triangle_fdm.sc`](jig/drill-guide_3_holes_v3_od22_triangle_fdm.sc) | [`drill-guide_3_holes_v3_od22_triangle_fdm.md`](jig/drill-guide_3_holes_v3_od22_triangle_fdm.md) |
 | **Drill Jig — Metal SLM (316L)** | [`jig/drill-guide_3_holes_v3_od22_triangle_slm.step`](jig/drill-guide_3_holes_v3_od22_triangle_slm.step) | [`drill-guide_3_holes_v3_od22_triangle_slm.sc`](jig/drill-guide_3_holes_v3_od22_triangle_slm.sc) | [`drill-guide_3_holes_v3_od22_triangle_slm.md`](jig/drill-guide_3_holes_v3_od22_triangle_slm.md) |
 

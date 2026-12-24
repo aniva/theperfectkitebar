@@ -1,0 +1,1438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>The Perfect Kite Bar (TPKB) Builder</title>
+<style>
+  :root {
+    --bg: #0f131a;
+    --surface: #151a24;
+    --surface-2: #1c2331;
+    --glass: rgba(21, 26, 36, 0.92);
+    --border: rgba(255, 255, 255, 0.09);
+    --border-strong: rgba(255, 255, 255, 0.16);
+    --text: #eef2f8;
+    --muted: #8b96a8;
+    --accent: #38bdf8;
+    --accent-dim: rgba(56, 189, 248, 0.16);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100%; height: 100%; overflow: hidden;
+    background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    font-size: 13px; -webkit-font-smoothing: antialiased;
+  }
+
+  /* App Shell: Docked Top Bar + Hero 3D Viewport + Docked Bottom Build Panel */
+  #app { display: flex; flex-direction: column; width: 100%; height: 100%; }
+
+  /* ================= TOP BAR ================= */
+  #topbar {
+    flex: 0 0 50px; z-index: 30;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 0 16px; background: var(--surface); border-bottom: 1px solid var(--border);
+  }
+  .brand { display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 14px; letter-spacing: -0.01em; white-space: nowrap; }
+  .brand-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 10px rgba(56,189,248,0.65); }
+
+  .top-center { display: flex; align-items: center; gap: 8px; position: relative; }
+  .segmented {
+    display: inline-flex; background: rgba(255,255,255,0.04); border: 1px solid var(--border);
+    border-radius: 8px; padding: 2px;
+  }
+  .segmented button {
+    border: none; background: transparent; color: var(--muted); font-size: 12px; font-weight: 500;
+    padding: 5px 11px; border-radius: 6px; cursor: pointer; transition: 0.15s;
+  }
+  .segmented button:hover { color: var(--text); }
+  .segmented button.active { background: var(--accent-dim); color: #bae6fd; font-weight: 600; }
+
+  .top-right { display: flex; align-items: center; gap: 10px; }
+  .spec-pill {
+    font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums;
+    color: #cbd5e1; background: rgba(255,255,255,0.05); border: 1px solid var(--border);
+    padding: 5px 10px; border-radius: 99px; white-space: nowrap;
+  }
+
+  button {
+    background: rgba(255,255,255,0.05); color: var(--text); border: 1px solid var(--border);
+    border-radius: 8px; padding: 6px 11px; font-size: 12px; font-weight: 500;
+    cursor: pointer; transition: 0.15s; white-space: nowrap;
+  }
+  button:hover { background: rgba(255,255,255,0.11); border-color: var(--border-strong); }
+  button.active { background: var(--accent-dim); border-color: rgba(56,189,248,0.55); color: #bae6fd; }
+  button:disabled { opacity: 0.4; cursor: default; }
+  .btn-primary {
+    background: linear-gradient(135deg, #0284c7, #2563eb); border-color: rgba(56,189,248,0.45);
+    color: #fff; font-weight: 600;
+  }
+  .btn-primary:hover { filter: brightness(1.1); background: linear-gradient(135deg, #0284c7, #2563eb); }
+
+  /* ================= INSPECT POPOVER (anchored under Top Bar) ================= */
+  #inspect-popover {
+    position: fixed; top: 58px; left: 50%; transform: translateX(-50%); z-index: 40;
+    width: 310px; max-height: calc(100vh - 120px); overflow-y: auto;
+    background: var(--glass); border: 1px solid var(--border-strong); border-radius: 12px;
+    padding: 14px; backdrop-filter: blur(16px); box-shadow: 0 20px 48px rgba(0,0,0,0.55);
+    display: flex; flex-direction: column; gap: 12px;
+    transition: opacity 0.18s ease, transform 0.18s ease;
+  }
+  #inspect-popover.hidden { opacity: 0; pointer-events: none; transform: translate(-50%, -8px); }
+  .sec-title { font-size: 10.5px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+  .sec { display: flex; flex-direction: column; gap: 7px; }
+  .row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .val { font-variant-numeric: tabular-nums; color: var(--accent); font-weight: 600; font-size: 12px; }
+  .divider { height: 1px; background: var(--border); }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
+  label.toggle { display: flex; align-items: center; justify-content: space-between; cursor: pointer; padding: 2px 0; font-size: 12.5px; }
+  label.toggle input { accent-color: var(--accent); width: 14px; height: 14px; cursor: pointer; }
+
+  /* Custom sleek thin range slider */
+  input[type="range"] {
+    -webkit-appearance: none; appearance: none; width: 100%; height: 4px;
+    background: rgba(255,255,255,0.14); border-radius: 99px; outline: none; cursor: pointer;
+  }
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none; appearance: none; width: 14px; height: 14px; border-radius: 50%;
+    background: var(--accent); border: 2px solid #0f131a; box-shadow: 0 0 0 1px rgba(56,189,248,0.5);
+  }
+  input[type="range"]::-moz-range-thumb {
+    width: 14px; height: 14px; border-radius: 50%;
+    background: var(--accent); border: 2px solid #0f131a;
+  }
+
+  /* ================= HERO 3D VIEWPORT ================= */
+  #viewport {
+    position: relative; flex: 1 1 auto; min-height: 0; overflow: hidden;
+    background: radial-gradient(ellipse at 50% 45%, #1d2534 0%, #111620 65%, #0b0e14 100%);
+  }
+  #canvas-wrap { position: absolute; inset: 0; }
+  canvas { display: block; width: 100%; height: 100%; }
+
+  /* Selection Pill (appears only when a part is clicked) */
+  #sel-pill {
+    position: absolute; top: 14px; left: 50%; transform: translateX(-50%); z-index: 15;
+    display: flex; align-items: center; gap: 10px;
+    background: var(--glass); border: 1px solid rgba(56,189,248,0.35); border-radius: 99px;
+    padding: 6px 8px 6px 14px; backdrop-filter: blur(12px);
+    box-shadow: 0 10px 28px rgba(0,0,0,0.4); transition: opacity 0.18s ease, transform 0.18s ease;
+  }
+  #sel-pill.hidden { opacity: 0; pointer-events: none; transform: translate(-50%, -8px); }
+  #sel-pill-name { font-weight: 600; font-size: 12.5px; }
+  #sel-pill-meta { font-size: 11px; color: var(--muted); }
+  #sel-pill button { padding: 4px 9px; font-size: 11.5px; border-radius: 99px; }
+
+  .hint {
+    position: absolute; bottom: 10px; left: 14px; z-index: 10;
+    font-size: 11px; color: rgba(139, 150, 168, 0.72); pointer-events: none;
+  }
+
+  /* ================= DOCKED BOTTOM BUILD PANEL ================= */
+  #bottom-dock {
+    flex: 0 0 auto; z-index: 25;
+    background: var(--surface); border-top: 1px solid var(--border);
+    display: flex; flex-direction: column;
+  }
+  .dock-header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 16px; height: 38px; border-bottom: 1px solid var(--border);
+  }
+  .dock-tabs { display: flex; align-items: center; gap: 4px; height: 100%; }
+  .dock-tab {
+    height: 100%; border: none; border-radius: 0; background: transparent;
+    color: var(--muted); font-size: 12.5px; font-weight: 600; padding: 0 14px;
+    border-bottom: 2px solid transparent;
+  }
+  .dock-tab:hover { color: var(--text); background: transparent; }
+  .dock-tab.active { color: var(--text); border-bottom-color: var(--accent); background: transparent; }
+  #dock-toggle { padding: 4px 10px; font-size: 11.5px; }
+
+  .dock-body { padding: 14px 18px 16px; }
+  #bottom-dock.collapsed .dock-body { display: none; }
+  #bottom-dock.collapsed .dock-header { border-bottom: none; }
+
+  .dock-pane { display: none; }
+  .dock-pane.active { display: block; }
+
+  /* Bar Tab: 3 calm horizontal columns */
+  .bar-grid {
+    display: grid; grid-template-columns: 1.15fr 1fr 1fr; gap: 24px; align-items: start;
+    max-width: 1120px; margin: 0 auto;
+  }
+  .bar-col { display: flex; flex-direction: column; gap: 9px; }
+  .dim-strip { display: flex; gap: 14px; font-size: 11.5px; color: var(--muted); margin-top: 2px; flex-wrap: wrap; }
+  .dim-strip strong { color: var(--text); font-weight: 600; font-variant-numeric: tabular-nums; }
+
+  /* Swatches */
+  .swatch-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .swatch {
+    width: 19px; height: 19px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.22);
+    cursor: pointer; padding: 0; transition: transform 0.12s, border-color 0.12s;
+  }
+  .swatch:hover { transform: scale(1.12); }
+  .swatch.active { border-color: var(--accent); transform: scale(1.14); box-shadow: 0 0 0 2px rgba(56,189,248,0.28); }
+
+  /* Files & Order Tab */
+  .files-wrap { max-width: 1120px; margin: 0 auto; display: flex; flex-direction: column; gap: 10px; }
+  .files-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  .files-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 8px;
+    max-height: 150px; overflow-y: auto;
+  }
+  .file-card {
+    background: var(--surface-2); border: 1px solid var(--border); border-radius: 9px;
+    padding: 8px 10px; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  }
+  .file-card-info { min-width: 0; }
+  .file-card-title { font-size: 12px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .file-card-sub { font-size: 10.5px; color: var(--muted); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .file-card-links { display: flex; gap: 4px; flex-shrink: 0; }
+  .file-card-links a {
+    color: var(--accent); text-decoration: none; font-size: 10.5px; font-weight: 600;
+    background: var(--accent-dim); padding: 3px 7px; border-radius: 6px;
+  }
+  .file-card-links a:hover { background: rgba(56,189,248,0.3); }
+
+  /* Loading overlay */
+  #loader {
+    position: fixed; inset: 0; z-index: 60;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
+    background: rgba(11, 14, 20, 0.96); backdrop-filter: blur(10px);
+    transition: opacity 0.35s ease;
+  }
+  #loader.hidden { opacity: 0; pointer-events: none; }
+  .loader-title { font-size: 16px; font-weight: 600; letter-spacing: 0.01em; }
+  .loader-sub { color: var(--muted); font-size: 12px; max-width: 380px; text-align: center; }
+  .progress-track { width: 280px; height: 5px; background: rgba(255,255,255,0.08); border-radius: 99px; overflow: hidden; }
+  .progress-bar { width: 0%; height: 100%; background: linear-gradient(90deg, #38bdf8, #818cf8); border-radius: 99px; transition: width 0.25s ease; }
+
+  /* Mobile Responsive */
+  @media (max-width: 760px) {
+    #topbar { padding: 0 10px; gap: 6px; }
+    .brand span { display: none; }
+    .spec-pill { display: none; }
+    .segmented button { padding: 5px 8px; font-size: 11.5px; }
+    #btn-dl-zip-top { padding: 6px 9px; font-size: 11.5px; }
+    #inspect-popover { width: calc(100vw - 20px); max-width: 340px; }
+    .bar-grid { grid-template-columns: 1fr; gap: 14px; }
+    .dock-body { max-height: 44vh; overflow-y: auto; padding: 12px 14px 16px; }
+    #sel-pill-meta { display: none; }
+    .hint { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div id="loader">
+  <div class="loader-title">The Perfect Kite Bar (TPKB) Builder</div>
+  <div class="progress-track"><div class="progress-bar" id="progress-bar"></div></div>
+  <div class="loader-sub" id="loader-status">Initializing 3D engine…</div>
+</div>
+
+<div id="app">
+  <!-- ================= DOCKED TOP BAR ================= -->
+  <header id="topbar">
+    <div class="brand">
+      <div class="brand-dot"></div>
+      <span>The Perfect Kite Bar (TPKB) Builder</span>
+    </div>
+
+    <div class="top-center">
+      <div class="segmented">
+        <button id="btn-assembled" class="active">Assembled</button>
+        <button id="btn-exploded">Exploded</button>
+      </div>
+      <button id="btn-inspect">Inspect ▾</button>
+    </div>
+
+    <div class="top-right">
+      <div class="spec-pill" id="top-spec">53.1 cm</div>
+      <button id="btn-dl-zip-top" class="btn-primary">⬇ Print Pack</button>
+    </div>
+  </header>
+
+  <!-- ================= INSPECT DROPDOWN POPOVER ================= -->
+  <div id="inspect-popover" class="hidden">
+    <div class="sec">
+      <div class="row"><span class="sec-title">Explode</span><span class="val" id="explode-val">0%</span></div>
+      <input type="range" id="explode" min="0" max="100" value="0" />
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="sec">
+      <div class="sec-title">Shading &amp; X-Ray</div>
+      <div class="grid-2">
+        <button id="btn-shade-real" class="active">Realistic</button>
+        <button id="btn-shade-cad">CAD Inspect</button>
+      </div>
+      <div class="row"><span>Heat-Shrink Opacity</span><span class="val" id="grip-alpha-val">100%</span></div>
+      <input type="range" id="grip-alpha" min="0" max="100" value="100" />
+      <div class="row"><span>Carbon Tube Opacity</span><span class="val" id="tube-alpha-val">100%</span></div>
+      <input type="range" id="tube-alpha" min="15" max="100" value="100" />
+      <label class="toggle"><span>CAD Crease Edges</span><input type="checkbox" id="vis-edges" checked /></label>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="sec">
+      <div class="row">
+        <span class="sec-title">Visible Parts</span>
+        <div style="display:flex; gap:4px;">
+          <button id="btn-show-all" style="padding:3px 7px; font-size:11px;">Show All</button>
+          <button id="btn-hide-all" style="padding:3px 7px; font-size:11px;">Hide All</button>
+        </div>
+      </div>
+      <label class="toggle"><span>Center Piece</span><input type="checkbox" id="vis-center" checked /></label>
+      <label class="toggle"><span>Heat-Shrink Grip</span><input type="checkbox" id="vis-grip" checked /></label>
+      <label class="toggle"><span>Carbon Tubes</span><input type="checkbox" id="vis-tubes" checked /></label>
+      <label class="toggle"><span>Bar Ends</span><input type="checkbox" id="vis-ends" checked /></label>
+      <label class="toggle"><span>End Knobs</span><input type="checkbox" id="vis-knobs" checked /></label>
+      <label class="toggle"><span>M2 Bolts &amp; Hex Nuts</span><input type="checkbox" id="vis-bolts" checked /></label>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="sec">
+      <div class="sec-title">Cross-Section Clip</div>
+      <div class="grid-4">
+        <button class="clip-btn active" data-axis="none">Off</button>
+        <button class="clip-btn" data-axis="x">YZ</button>
+        <button class="clip-btn" data-axis="y">XZ</button>
+        <button class="clip-btn" data-axis="z">XY</button>
+      </div>
+      <div class="row" id="clip-row" style="display:none;">
+        <span>Slice Offset</span><span class="val" id="clip-val">0 mm</span>
+      </div>
+      <input type="range" id="clip-pos" min="-280" max="280" value="0" style="display:none;" />
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="sec">
+      <div class="sec-title">Camera</div>
+      <div class="grid-4">
+        <button class="cam-btn" data-view="iso">Iso</button>
+        <button class="cam-btn" data-view="front">Front</button>
+        <button class="cam-btn" data-view="top">Top</button>
+        <button class="cam-btn" data-view="side">Side</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= HERO 3D VIEWPORT ================= -->
+  <main id="viewport">
+    <div id="canvas-wrap"></div>
+
+    <div id="sel-pill" class="hidden">
+      <div>
+        <div id="sel-pill-name">Part</div>
+        <div id="sel-pill-meta"></div>
+      </div>
+      <button id="btn-sel-focus">Focus (F)</button>
+      <button id="btn-sel-isolate">Isolate</button>
+      <button id="btn-sel-hide">Hide</button>
+      <button id="btn-sel-clear" title="Clear selection">✕</button>
+    </div>
+
+    <div class="hint">Click part: Select • F: Focus • Drag: Rotate • Scroll: Zoom</div>
+  </main>
+
+  <!-- ================= DOCKED BOTTOM BUILD PANEL ================= -->
+  <section id="bottom-dock">
+    <div class="dock-header">
+      <div class="dock-tabs">
+        <button class="dock-tab active" data-pane="bar">Bar</button>
+        <button class="dock-tab" data-pane="files">Files &amp; Order</button>
+      </div>
+      <button id="dock-toggle">▾ Hide Builder</button>
+    </div>
+
+    <div class="dock-body">
+      <!-- TAB 1: BAR -->
+      <div class="dock-pane active" id="pane-bar">
+        <div class="bar-grid">
+          <div class="bar-col">
+            <div class="row">
+              <span class="sec-title">Each Carbon Tube</span>
+              <span class="val" id="tube-len-val">20.0 cm</span>
+            </div>
+            <input type="range" id="tube-len" min="160" max="270" step="5" value="200" />
+            <div class="dim-strip">
+              <span>Shoulders: <strong id="sum-shoulder">44.0 cm</strong></span>
+              <span>Tip-to-Tip: <strong id="sum-total">53.1 cm</strong></span>
+              <span>Inner Gap: <strong id="sum-gap">45 mm</strong></span>
+            </div>
+          </div>
+
+          <div class="bar-col">
+            <div class="sec-title">Left Side (−X)</div>
+            <div class="row">
+              <span>Bar End</span>
+              <div class="swatch-row" data-target="end-left">
+                <button class="swatch active" data-color="black"  style="background:#181c22;" title="Black"></button>
+                <button class="swatch"        data-color="white"  style="background:#eef1f5;" title="White"></button>
+                <button class="swatch"        data-color="red"    style="background:#dc2626;" title="Red"></button>
+                <button class="swatch"        data-color="blue"   style="background:#0284c7;" title="Blue"></button>
+                <button class="swatch"        data-color="yellow" style="background:#eab308;" title="Yellow"></button>
+                <button class="swatch"        data-color="green"  style="background:#16a34a;" title="Green"></button>
+              </div>
+            </div>
+            <div class="row">
+              <span>End Knob</span>
+              <div class="swatch-row" data-target="knob-left">
+                <button class="swatch active" data-color="black"  style="background:#111419;" title="Black"></button>
+                <button class="swatch"        data-color="white"  style="background:#eef1f5;" title="White"></button>
+                <button class="swatch"        data-color="red"    style="background:#e11d48;" title="Red"></button>
+                <button class="swatch"        data-color="blue"   style="background:#0ea5e9;" title="Blue"></button>
+                <button class="swatch"        data-color="yellow" style="background:#facc15;" title="Yellow"></button>
+                <button class="swatch"        data-color="green"  style="background:#22c55e;" title="Green"></button>
+              </div>
+            </div>
+            <div class="row">
+              <span>Heat-Shrink Grip</span>
+              <div class="swatch-row" data-target="grip-left">
+                <button class="swatch active" data-color="black"  style="background:#262930;" title="Black"></button>
+                <button class="swatch"        data-color="red"    style="background:#e04f4f;" title="Red"></button>
+                <button class="swatch"        data-color="blue"   style="background:#4b7ec2;" title="Blue"></button>
+                <button class="swatch"        data-color="yellow" style="background:#eab839;" title="Yellow"></button>
+                <button class="swatch"        data-color="green"  style="background:#3a9d78;" title="Green"></button>
+              </div>
+            </div>
+          </div>
+
+          <div class="bar-col">
+            <div class="sec-title">Right Side (+X)</div>
+            <div class="row">
+              <span>Bar End</span>
+              <div class="swatch-row" data-target="end-right">
+                <button class="swatch"        data-color="black"  style="background:#181c22;" title="Black"></button>
+                <button class="swatch active" data-color="white"  style="background:#eef1f5;" title="White"></button>
+                <button class="swatch"        data-color="red"    style="background:#dc2626;" title="Red"></button>
+                <button class="swatch"        data-color="blue"   style="background:#0284c7;" title="Blue"></button>
+                <button class="swatch"        data-color="yellow" style="background:#eab308;" title="Yellow"></button>
+                <button class="swatch"        data-color="green"  style="background:#16a34a;" title="Green"></button>
+              </div>
+            </div>
+            <div class="row">
+              <span>End Knob</span>
+              <div class="swatch-row" data-target="knob-right">
+                <button class="swatch"        data-color="black"  style="background:#111419;" title="Black"></button>
+                <button class="swatch active" data-color="white"  style="background:#eef1f5;" title="White"></button>
+                <button class="swatch"        data-color="red"    style="background:#e11d48;" title="Red"></button>
+                <button class="swatch"        data-color="blue"   style="background:#0ea5e9;" title="Blue"></button>
+                <button class="swatch"        data-color="yellow" style="background:#facc15;" title="Yellow"></button>
+                <button class="swatch"        data-color="green"  style="background:#22c55e;" title="Green"></button>
+              </div>
+            </div>
+            <div class="row">
+              <span>Heat-Shrink Grip</span>
+              <div class="swatch-row" data-target="grip-right">
+                <button class="swatch active" data-color="black"  style="background:#262930;" title="Black"></button>
+                <button class="swatch"        data-color="red"    style="background:#e04f4f;" title="Red"></button>
+                <button class="swatch"        data-color="blue"   style="background:#4b7ec2;" title="Blue"></button>
+                <button class="swatch"        data-color="yellow" style="background:#eab839;" title="Yellow"></button>
+                <button class="swatch"        data-color="green"  style="background:#3a9d78;" title="Green"></button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: FILES & ORDER -->
+      <div class="dock-pane" id="pane-files">
+        <div class="files-wrap">
+          <div class="files-bar">
+            <span class="sec-title">Print-Ready Single-Body STEP Files &amp; Order Guide</span>
+            <div style="display:flex; gap:8px;">
+              <button id="btn-dl-guide">⬇ Order Guide (.md)</button>
+              <button id="btn-dl-zip" class="btn-primary">⬇ Download Print Pack (.zip)</button>
+            </div>
+          </div>
+          <div class="files-grid" id="dl-list"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/occt-import-js@0.0.23/dist/occt-import-js.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+<script type="module">
+import * as THREE from 'https://esm.sh/three@0.168.0';
+import { OrbitControls } from 'https://esm.sh/three@0.168.0/examples/jsm/controls/OrbitControls.js';
+import { RoomEnvironment } from 'https://esm.sh/three@0.168.0/examples/jsm/environments/RoomEnvironment.js';
+import { Brush, Evaluator, SUBTRACTION } from 'https://esm.sh/three-bvh-csg@0.0.16?deps=three@0.168.0';
+
+let manifest = null;
+let REPO_RAW_BASE = 'https://raw.githubusercontent.com/aniva/theperfectkitebar/main/';
+const buildColors = {
+  'end-left': 'black', 'end-right': 'white',
+  'knob-left': 'black', 'knob-right': 'white',
+  'grip-left': 'black', 'grip-right': 'black'
+};
+
+const loaderEl = document.getElementById('loader');
+const statusEl = document.getElementById('loader-status');
+const progressEl = document.getElementById('progress-bar');
+function setProgress(pct, msg) {
+  progressEl.style.width = pct + '%';
+  if (msg) statusEl.textContent = msg;
+}
+
+// --- Three.js Renderer sized cleanly to #viewport ---
+const viewportEl = document.getElementById('viewport');
+const wrap = document.getElementById('canvas-wrap');
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, stencil: true, powerPreference: 'high-performance' });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.18;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.localClippingEnabled = true;
+wrap.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+scene.environmentIntensity = 0.85;
+
+const camera = new THREE.PerspectiveCamera(35, 1, 0.5, 5000);
+camera.up.set(0, 0, 1);
+camera.position.set(190, -430, 185);
+
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true;
+controls.dampingFactor = 0.065;
+controls.target.set(0, 0, 8);
+
+function resizeViewport() {
+  const w = viewportEl.clientWidth || window.innerWidth;
+  const h = viewportEl.clientHeight || window.innerHeight;
+  camera.aspect = w / h;
+  camera.updateProjectionMatrix();
+  renderer.setSize(w, h);
+}
+new ResizeObserver(resizeViewport).observe(viewportEl);
+resizeViewport();
+
+// 3-Point Studio Lighting Rig
+const keyLight = new THREE.DirectionalLight(0xfff8f0, 1.85);
+keyLight.position.set(240, -340, 420);
+keyLight.castShadow = true;
+keyLight.shadow.mapSize.set(2048, 2048);
+keyLight.shadow.camera.near = 100; keyLight.shadow.camera.far = 1200;
+keyLight.shadow.camera.left = -380; keyLight.shadow.camera.right = 380;
+keyLight.shadow.camera.top = 240; keyLight.shadow.camera.bottom = -240;
+keyLight.shadow.bias = -0.0005; keyLight.shadow.radius = 3;
+scene.add(keyLight);
+
+const fillLight = new THREE.DirectionalLight(0xcbe5ff, 0.75);
+fillLight.position.set(-320, 220, 260);
+scene.add(fillLight);
+
+const rimLight = new THREE.DirectionalLight(0x93c5fd, 0.95);
+rimLight.position.set(0, 380, 140);
+scene.add(rimLight);
+scene.add(new THREE.HemisphereLight(0xdbeafe, 0x1e2430, 0.35));
+
+// Subtle studio floor shadow + CAD grid
+const shadowPlane = new THREE.Mesh(
+  new THREE.PlaneGeometry(1600, 1600),
+  new THREE.ShadowMaterial({ opacity: 0.28 })
+);
+shadowPlane.position.z = -38;
+shadowPlane.receiveShadow = true;
+scene.add(shadowPlane);
+
+const grid = new THREE.GridHelper(900, 36, 0x334155, 0x1e2636);
+grid.rotation.x = Math.PI / 2;
+grid.position.z = -38.2;
+grid.material.opacity = 0.4;
+grid.material.transparent = true;
+scene.add(grid);
+
+const clipPlane = new THREE.Plane(new THREE.Vector3(0, -1, 0), 0);
+let activeClipAxis = 'none';
+
+// --- Textures (Carbon Twill + X-Pattern Heat-Shrink Grip) ---
+function makeCarbonTextures() {
+  const size = 256;
+  const col = document.createElement('canvas');
+  const bmp = document.createElement('canvas');
+  col.width = bmp.width = size; col.height = bmp.height = size;
+  const cCtx = col.getContext('2d'), bCtx = bmp.getContext('2d');
+  cCtx.fillStyle = '#06070a'; cCtx.fillRect(0, 0, size, size);
+  bCtx.fillStyle = '#404040'; bCtx.fillRect(0, 0, size, size);
+  const cell = 32;
+  for (let row = 0; row < 8; row++) {
+    for (let k = 0; k < 8; k++) {
+      const x = k * cell, y = row * cell;
+      if (((k + row) % 4) < 2) {
+        const g = cCtx.createLinearGradient(x, y, x + cell, y);
+        g.addColorStop(0, '#07090c'); g.addColorStop(0.5, '#171b22'); g.addColorStop(1, '#07090c');
+        cCtx.fillStyle = g; cCtx.fillRect(x + 1, y + 1, cell - 2, cell - 2);
+        const bg = bCtx.createLinearGradient(x, y, x + cell, y);
+        bg.addColorStop(0, '#505050'); bg.addColorStop(0.5, '#e0e0e0'); bg.addColorStop(1, '#505050');
+        bCtx.fillStyle = bg; bCtx.fillRect(x + 1, y + 1, cell - 2, cell - 2);
+      } else {
+        const g = cCtx.createLinearGradient(x, y, x, y + cell);
+        g.addColorStop(0, '#050608'); g.addColorStop(0.5, '#12151b'); g.addColorStop(1, '#050608');
+        cCtx.fillStyle = g; cCtx.fillRect(x + 1, y + 1, cell - 2, cell - 2);
+        const bg = bCtx.createLinearGradient(x, y, x, y + cell);
+        bg.addColorStop(0, '#404040'); bg.addColorStop(0.5, '#b8b8b8'); bg.addColorStop(1, '#404040');
+        bCtx.fillStyle = bg; bCtx.fillRect(x + 1, y + 1, cell - 2, cell - 2);
+      }
+    }
+  }
+  const map = new THREE.CanvasTexture(col), bump = new THREE.CanvasTexture(bmp);
+  map.colorSpace = THREE.SRGBColorSpace;
+  for (const t of [map, bump]) {
+    t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(8, 2);
+    t.anisotropy = renderer.capabilities.getMaxAnisotropy();
+  }
+  return { map, bump };
+}
+const carbonTex = makeCarbonTextures();
+
+const GRIP_PALETTES = {
+  black:  { base: '#2c3037', rib: '#14171c' },
+  red:    { base: '#e85d5d', rib: '#b82a2a' },
+  blue:   { base: '#5584c4', rib: '#234478' },
+  yellow: { base: '#f5d24e', rib: '#c99b18' },
+  green:  { base: '#48a885', rib: '#1d6b50' },
+};
+const PART_COLORS = {
+  black: 0x181c22, white: 0xeef1f5, red: 0xdc2626, blue: 0x0284c7, yellow: 0xeab308, green: 0x16a34a,
+};
+
+function makeGripTextures(colorKey = 'black') {
+  const pal = GRIP_PALETTES[colorKey] || GRIP_PALETTES.black;
+  const size = 256;
+  const col = document.createElement('canvas'), bmp = document.createElement('canvas'), rgh = document.createElement('canvas');
+  col.width = bmp.width = rgh.width = size; col.height = bmp.height = rgh.height = size;
+  const cCtx = col.getContext('2d'), bCtx = bmp.getContext('2d'), rCtx = rgh.getContext('2d');
+  cCtx.fillStyle = pal.base; cCtx.fillRect(0, 0, size, size);
+  bCtx.fillStyle = '#505050'; bCtx.fillRect(0, 0, size, size);
+  rCtx.fillStyle = '#e8e8e8'; rCtx.fillRect(0, 0, size, size);
+  const drawRibs = (ctx, stroke, width) => {
+    ctx.strokeStyle = stroke; ctx.lineWidth = width; ctx.lineCap = 'square';
+    for (let i = -size; i <= size * 2; i += 64) {
+      ctx.beginPath(); ctx.moveTo(i, 0); ctx.lineTo(i + size, size); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(i, size); ctx.lineTo(i + size, 0); ctx.stroke();
+    }
+  };
+  drawRibs(cCtx, pal.rib, 13); drawRibs(bCtx, '#f0f0f0', 13); drawRibs(rCtx, '#6c6c6c', 13);
+  const map = new THREE.CanvasTexture(col), bump = new THREE.CanvasTexture(bmp), rough = new THREE.CanvasTexture(rgh);
+  map.colorSpace = THREE.SRGBColorSpace;
+  for (const t of [map, bump, rough]) {
+    t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(1, 1);
+    t.anisotropy = renderer.capabilities.getMaxAnisotropy();
+  }
+  return { map, bump, rough };
+}
+let gripTexLeft  = makeGripTextures('black');
+let gripTexRight = makeGripTextures('black');
+
+// --- Materials ---
+const matTitanium    = new THREE.MeshPhysicalMaterial({ color: 0xc2cbd6, metalness: 0.88, roughness: 0.26, clearcoat: 0.12, clearcoatRoughness: 0.3, side: THREE.DoubleSide });
+const matBarEndLeft  = new THREE.MeshPhysicalMaterial({ color: PART_COLORS.black, metalness: 0.06, roughness: 0.56, sheen: 0.2, sheenColor: new THREE.Color(0x334155), side: THREE.DoubleSide });
+const matBarEndRight = new THREE.MeshPhysicalMaterial({ color: PART_COLORS.white, metalness: 0.04, roughness: 0.48, clearcoat: 0.15, clearcoatRoughness: 0.35, side: THREE.DoubleSide });
+const matKnobLeft    = new THREE.MeshPhysicalMaterial({ color: 0x111419, metalness: 0.08, roughness: 0.40, clearcoat: 0.28, clearcoatRoughness: 0.26, side: THREE.DoubleSide });
+const matKnobRight   = new THREE.MeshPhysicalMaterial({ color: 0xeef1f5, metalness: 0.05, roughness: 0.38, clearcoat: 0.28, clearcoatRoughness: 0.26, side: THREE.DoubleSide });
+const matCarbon      = new THREE.MeshPhysicalMaterial({ map: carbonTex.map, bumpMap: carbonTex.bump, bumpScale: 0.10, color: 0xffffff, metalness: 0.15, roughness: 0.30, clearcoat: 0.78, clearcoatRoughness: 0.16, transparent: true, opacity: 1.0, side: THREE.DoubleSide });
+const matGripLeft    = new THREE.MeshPhysicalMaterial({ map: gripTexLeft.map, bumpMap: gripTexLeft.bump, bumpScale: 0.28, roughnessMap: gripTexLeft.rough, color: 0xffffff, metalness: 0.02, roughness: 1.0, transparent: true, opacity: 1.0, side: THREE.DoubleSide });
+const matGripRight   = new THREE.MeshPhysicalMaterial({ map: gripTexRight.map, bumpMap: gripTexRight.bump, bumpScale: 0.28, roughnessMap: gripTexRight.rough, color: 0xffffff, metalness: 0.02, roughness: 1.0, transparent: true, opacity: 1.0, side: THREE.DoubleSide });
+const matStainless   = new THREE.MeshPhysicalMaterial({ color: 0xe2e8f0, metalness: 0.94, roughness: 0.18, side: THREE.DoubleSide });
+const matBrassNut    = new THREE.MeshPhysicalMaterial({ color: 0xd9ae52, metalness: 0.88, roughness: 0.24, side: THREE.DoubleSide });
+const matEdge        = new THREE.LineBasicMaterial({ color: 0x05070a, transparent: true, opacity: 0.30 });
+
+const matCadCenter = new THREE.MeshPhysicalMaterial({ color: 0xb8c4d4, metalness: 0.25, roughness: 0.42, side: THREE.DoubleSide });
+const matCadTube   = new THREE.MeshPhysicalMaterial({ color: 0x64748b, metalness: 0.15, roughness: 0.45, transparent: true, opacity: 1.0, side: THREE.DoubleSide });
+const matCadGrip   = new THREE.MeshPhysicalMaterial({ color: 0x475569, metalness: 0.05, roughness: 0.72, transparent: true, opacity: 1.0, side: THREE.DoubleSide });
+const matCadEndR   = new THREE.MeshPhysicalMaterial({ color: 0xd8dee9, metalness: 0.10, roughness: 0.48, side: THREE.DoubleSide });
+const matCadEndL   = new THREE.MeshPhysicalMaterial({ color: 0x94a3b8, metalness: 0.10, roughness: 0.48, side: THREE.DoubleSide });
+const matCadKnob   = new THREE.MeshPhysicalMaterial({ color: 0x38bdf8, metalness: 0.15, roughness: 0.40, side: THREE.DoubleSide });
+
+const allMaterials = [
+  matTitanium, matBarEndLeft, matBarEndRight, matKnobLeft, matKnobRight,
+  matCarbon, matGripLeft, matGripRight, matStainless, matBrassNut, matEdge,
+  matCadCenter, matCadTube, matCadGrip, matCadEndR, matCadEndL, matCadKnob
+];
+
+// --- Shapr3D-Style Hatched Solid Section Cap (Stencil Buffer) ---
+function makeHatchTexture() {
+  const c = document.createElement('canvas'); c.width = 64; c.height = 64;
+  const ctx = c.getContext('2d');
+  ctx.fillStyle = '#4f7ea8'; ctx.fillRect(0, 0, 64, 64);
+  ctx.strokeStyle = '#1b3147'; ctx.lineWidth = 4;
+  for (let i = -64; i < 128; i += 16) { ctx.beginPath(); ctx.moveTo(i, 0); ctx.lineTo(i + 64, 64); ctx.stroke(); }
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace; tex.wrapS = tex.wrapT = THREE.RepeatWrapping; tex.repeat.set(90, 90);
+  return tex;
+}
+const stencilBackMat = new THREE.MeshBasicMaterial({
+  colorWrite: false, depthWrite: false, depthTest: false, side: THREE.BackSide, clippingPlanes: [clipPlane],
+  stencilWrite: true, stencilFunc: THREE.AlwaysStencilFunc,
+  stencilFail: THREE.IncrementWrapStencilOp, stencilZFail: THREE.IncrementWrapStencilOp, stencilZPass: THREE.IncrementWrapStencilOp
+});
+const stencilFrontMat = new THREE.MeshBasicMaterial({
+  colorWrite: false, depthWrite: false, depthTest: false, side: THREE.FrontSide, clippingPlanes: [clipPlane],
+  stencilWrite: true, stencilFunc: THREE.AlwaysStencilFunc,
+  stencilFail: THREE.DecrementWrapStencilOp, stencilZFail: THREE.DecrementWrapStencilOp, stencilZPass: THREE.DecrementWrapStencilOp
+});
+const capMat = new THREE.MeshBasicMaterial({
+  map: makeHatchTexture(), side: THREE.DoubleSide,
+  stencilWrite: true, stencilRef: 0, stencilFunc: THREE.NotEqualStencilFunc,
+  stencilFail: THREE.ReplaceStencilOp, stencilZFail: THREE.ReplaceStencilOp, stencilZPass: THREE.ReplaceStencilOp
+});
+const capPlaneMesh = new THREE.Mesh(new THREE.PlaneGeometry(1400, 1400), capMat);
+capPlaneMesh.visible = false; capPlaneMesh.renderOrder = 10;
+capPlaneMesh.onAfterRender = (r) => r.clearStencil();
+scene.add(capPlaneMesh);
+
+const stencilPairs = [];
+function attachStencilCap(mesh) {
+  const back = new THREE.Mesh(mesh.geometry, stencilBackMat);
+  back.renderOrder = 2; back.visible = false; back.raycast = () => {};
+  const front = new THREE.Mesh(mesh.geometry, stencilFrontMat);
+  front.renderOrder = 2; front.visible = false; front.raycast = () => {};
+  mesh.add(back, front);
+  stencilPairs.push({ parent: mesh, back, front });
+}
+
+const shadeRegistry = [];
+let shadingMode = 'real';
+function registerShade(mesh, realMat, cadMat) {
+  shadeRegistry.push({ mesh, realMat, cadMat });
+  mesh.material = shadingMode === 'cad' ? cadMat : realMat;
+}
+
+const selectableMeshes = [];
+function registerSelectable(mesh, info) {
+  mesh.userData.partInfo = info;
+  selectableMeshes.push(mesh);
+}
+
+// --- Fetch & Print Pack Helpers ---
+function repoUrlCandidates(repoPath) {
+  return ['../../' + repoPath, REPO_RAW_BASE + repoPath];
+}
+async function fetchRepoBytes(repoPath) {
+  let lastErr;
+  for (const url of repoUrlCandidates(repoPath)) {
+    try { const res = await fetch(url); if (res.ok) return new Uint8Array(await res.arrayBuffer()); lastErr = new Error(`${url} -> HTTP ${res.status}`); }
+    catch (e) { lastErr = e; }
+  }
+  throw lastErr;
+}
+async function fetchRepoText(repoPath) {
+  let lastErr;
+  for (const url of repoUrlCandidates(repoPath)) {
+    try { const res = await fetch(url); if (res.ok) return await res.text(); lastErr = new Error(`${url} -> HTTP ${res.status}`); }
+    catch (e) { lastErr = e; }
+  }
+  throw lastErr;
+}
+function capColor(c) { return c ? c.charAt(0).toUpperCase() + c.slice(1) : '—'; }
+
+function generateOrderGuideMd() {
+  const shoulderCm = ((40 + 2 * tubeLenMm) / 10).toFixed(1);
+  const totalCm = ((40 + 2 * tubeLenMm + 2 * 45.5) / 10).toFixed(1);
+  const gapMm = Math.max(0, tubeLenMm - 155);
+  const lines = [
+    `# ${manifest?.name || 'The Perfect Kite Bar (TPKB)'} — Print & Order Guide`,
+    '',
+    'Generated by **The Perfect Kite Bar (TPKB) Builder**.',
+    '',
+    '## 1. Your Configured Bar Specs',
+    `- **Carbon Tubes (2×):** \`OD 22.0 mm / ID 20.0 mm\`, cut to **\`${tubeLenMm} mm\` (\`${(tubeLenMm/10).toFixed(1)} cm\`)** each`,
+    `- **Tube-End to Tube-End Width:** **\`${shoulderCm} cm\`** (\`40 mm\` hub + \`2 × ${tubeLenMm} mm\`)`,
+    `- **Total Bar Width (tip-to-tip):** **\`${totalCm} cm\`** (internal sleeve clear gap: \`${gapMm} mm\`)`,
+    `- **Left Side (−X) Colors:** Bar End **${capColor(buildColors['end-left'])}** • Knob **${capColor(buildColors['knob-left'])}** • Heat-Shrink Grip **${capColor(buildColors['grip-left'])}**`,
+    `- **Right Side (+X) Colors:** Bar End **${capColor(buildColors['end-right'])}** • Knob **${capColor(buildColors['knob-right'])}** • Heat-Shrink Grip **${capColor(buildColors['grip-right'])}**`,
+    '',
+    '## 2. 3D Printing Order Checklist (Single-Body `.step` Files)',
+    'Upload each `.step` file individually to JLC3DP (or your home slicer) using the settings below:',
+    '',
+    '| File in ZIP | Part | Qty | Vendor / Process | Material | Color / Finish | Notes |',
+    '| :--- | :--- | :---: | :--- | :--- | :--- | :--- |',
+  ];
+  for (const p of (manifest?.parts || [])) {
+    if (!p.include_in_zip) continue;
+    let colorStr = p.finish || 'Standard';
+    if (p.color_slots && p.color_slots.length === 2) {
+      const cL = capColor(buildColors[p.color_slots[0]]);
+      const cR = capColor(buildColors[p.color_slots[1]]);
+      colorStr = cL === cR ? `${cL} (2×)` : `1× ${cL} (Left), 1× ${cR} (Right)`;
+    }
+    lines.push(`| \`${p.zip_name}\` | **${p.label}** | ${p.qty} | ${p.vendor} — ${p.process} | ${p.material} | ${colorStr} | ${p.notes || ''} |`);
+  }
+  lines.push(
+    '',
+    '## 3. Off-the-Shelf Hardware & Cut List',
+    `- **Carbon Fiber Tubes:** 2× \`OD 22.0 mm / ID 20.0 mm\` (1.0 mm wall), cut to **\`${tubeLenMm} mm\`** each; drill 6× \`Ø 2.20 mm\` single-wall holes per tube using the included triangular jig (\`d = 14 / 28 / 42 mm\` at \`0° / 120° / 240°\`).`,
+    `- **X-Pattern Heat-Shrink Grip (\`1.5 mm\` wall, OD 22 → OD 25 mm):** 1× **${capColor(buildColors['grip-left'])}** (\`${tubeLenMm} mm\`, Left) + 1× **${capColor(buildColors['grip-right'])}** (\`${tubeLenMm} mm\`, Right). Shrink *after* installing all M2 bolts.`,
+    '- **Fasteners:** 12× **M2 countersunk bolts** (`10–12 mm`) + 12× **M2 hex nuts** (DIN 934).',
+    '- **O-Rings:** 4× sleeve end O-rings (2× on center piece, 2× on bar ends).',
+    ''
+  );
+  return lines.join('\n');
+}
+
+function triggerDownload(blob, filename) {
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a'); a.href = url; a.download = filename;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 2000);
+}
+
+function renderDownloadList() {
+  const listEl = document.getElementById('dl-list');
+  listEl.innerHTML = '';
+  for (const p of (manifest?.parts || [])) {
+    const card = document.createElement('div');
+    card.className = 'file-card';
+    const stepUrl = REPO_RAW_BASE + p.step;
+    const docUrl = p.doc ? (REPO_RAW_BASE + p.doc) : null;
+    card.innerHTML = `
+      <div class="file-card-info">
+        <div class="file-card-title" title="${p.label}">${p.label}</div>
+        <div class="file-card-sub">${p.qty}× • ${p.vendor}</div>
+      </div>
+      <div class="file-card-links">
+        <a href="${stepUrl}" download>STEP</a>
+        ${docUrl ? `<a href="${docUrl}" target="_blank" rel="noopener">MD</a>` : ''}
+      </div>
+    `;
+    listEl.appendChild(card);
+  }
+}
+
+const edgeLines = [];
+function addCreaseEdges(mesh, thresholdDeg = 26) {
+  const line = new THREE.LineSegments(new THREE.EdgesGeometry(mesh.geometry, thresholdDeg), matEdge);
+  line.raycast = () => {};
+  mesh.add(line);
+  edgeLines.push(line);
+  return line;
+}
+
+function buildGroupFromOcct(result, materialFn, cadMaterialFn, infoFn) {
+  const group = new THREE.Group();
+  for (const m of result.meshes) {
+    const geom = new THREE.BufferGeometry();
+    geom.setAttribute('position', new THREE.Float32BufferAttribute(m.attributes.position.array, 3));
+    if (m.attributes.normal) geom.setAttribute('normal', new THREE.Float32BufferAttribute(m.attributes.normal.array, 3));
+    geom.setIndex(new THREE.Uint32BufferAttribute(m.index.array, 1));
+    if (!m.attributes.normal) geom.computeVertexNormals();
+    const realMat = materialFn(m.name || '');
+    const cadMat = cadMaterialFn ? cadMaterialFn(m.name || '') : realMat;
+    const mesh = new THREE.Mesh(geom, realMat);
+    mesh.name = m.name || '';
+    mesh.castShadow = true; mesh.receiveShadow = true;
+    addCreaseEdges(mesh, 26);
+    attachStencilCap(mesh);
+    registerShade(mesh, realMat, cadMat);
+    if (infoFn) registerSelectable(mesh, infoFn());
+    group.add(mesh);
+  }
+  return group;
+}
+
+// --- Procedural Carbon Tube (CSG drilled) + Heat-Shrink Grip + Fasteners ---
+const csgEvaluator = new Evaluator();
+csgEvaluator.useGroups = false;
+
+function createDrilledCarbonTube(length, side, holes) {
+  const shape = new THREE.Shape(); shape.absarc(0, 0, 11.0, 0, Math.PI * 2, false);
+  const hole = new THREE.Path(); hole.absarc(0, 0, 10.0, 0, Math.PI * 2, true);
+  shape.holes.push(hole);
+  const geom = new THREE.ExtrudeGeometry(shape, { depth: length, bevelEnabled: false, curveSegments: 128 });
+  geom.rotateY(Math.PI / 2);
+  if (side === -1) geom.translate(-length, 0, 0);
+
+  let mesh;
+  try {
+    let tubeBrush = new Brush(geom, matCarbon); tubeBrush.updateMatrixWorld();
+    const drillGeom = new THREE.CylinderGeometry(1.10, 1.10, 3.0, 36); drillGeom.rotateX(Math.PI / 2);
+    for (const h of holes) {
+      const drillBrush = new Brush(drillGeom);
+      drillBrush.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), h.dir.clone().normalize());
+      drillBrush.position.set(h.localX, h.dir.y * 10.5, h.dir.z * 10.5);
+      drillBrush.updateMatrixWorld();
+      tubeBrush = csgEvaluator.evaluate(tubeBrush, drillBrush, SUBTRACTION);
+    }
+    drillGeom.dispose();
+    mesh = new THREE.Mesh(tubeBrush.geometry, matCarbon);
+    addCreaseEdges(mesh, 32);
+  } catch (e) {
+    mesh = new THREE.Mesh(geom, matCarbon);
+  }
+  mesh.castShadow = true; mesh.receiveShadow = true;
+  attachStencilCap(mesh);
+  registerShade(mesh, matCarbon, matCadTube);
+  registerSelectable(mesh, {
+    key: side === +1 ? 'right-tube' : 'left-tube',
+    label: side === +1 ? 'Right Carbon Tube' : 'Left Carbon Tube',
+    meta: `OD 22 / ID 20 mm • ${length} mm`
+  });
+  return mesh;
+}
+
+function createHeatShrinkGrip(length, side) {
+  const rIn = 11.04, rEnd = 11.85, rOut = 12.50;
+  const pts = [
+    new THREE.Vector2(rIn, 0), new THREE.Vector2(rEnd, 0), new THREE.Vector2(rOut, 1.5),
+    new THREE.Vector2(rOut, length - 1.5), new THREE.Vector2(rEnd, length), new THREE.Vector2(rIn, length),
+    new THREE.Vector2(rIn, 0),
+  ];
+  const geom = new THREE.LatheGeometry(pts, 96);
+  const tileMm = (2 * Math.PI * rOut) / 4;
+  const posAttr = geom.attributes.position, uvAttr = geom.attributes.uv;
+  for (let i = 0; i < posAttr.count; i++) uvAttr.setXY(i, uvAttr.getX(i) * 4, posAttr.getY(i) / tileMm);
+  uvAttr.needsUpdate = true;
+  geom.rotateZ(-Math.PI / 2);
+  if (side === -1) geom.translate(-length, 0, 0);
+
+  const realMat = side === +1 ? matGripRight : matGripLeft;
+  const mesh = new THREE.Mesh(geom, realMat);
+  mesh.castShadow = true; mesh.receiveShadow = true;
+  attachStencilCap(mesh);
+  registerShade(mesh, realMat, matCadGrip);
+  registerSelectable(mesh, {
+    key: side === +1 ? 'right-grip' : 'left-grip',
+    label: side === +1 ? 'Right Heat-Shrink Grip' : 'Left Heat-Shrink Grip',
+    meta: `OD 25 / ID 22 mm • ${length} mm`
+  });
+  return mesh;
+}
+
+function createM2Bolt() {
+  const g = new THREE.Group();
+  const head = new THREE.Mesh(new THREE.CylinderGeometry(1.9, 1.0, 0.9, 32), matStainless);
+  head.rotation.x = Math.PI / 2; head.position.z = -0.45; head.castShadow = true; g.add(head);
+  const socket = new THREE.Mesh(new THREE.CylinderGeometry(0.72, 0.72, 0.12, 6), new THREE.MeshStandardMaterial({ color: 0x1e2430, roughness: 0.7, metalness: 0.4 }));
+  socket.rotation.x = Math.PI / 2; socket.position.z = 0.01; g.add(socket);
+  const shaft = new THREE.Mesh(new THREE.CylinderGeometry(1.0, 1.0, 10.5, 24), matStainless);
+  shaft.rotation.x = Math.PI / 2; shaft.position.z = -6.15; shaft.castShadow = true; g.add(shaft);
+  return g;
+}
+function createM2HexNut() {
+  const nut = new THREE.Mesh(new THREE.CylinderGeometry(2.25, 2.25, 1.6, 6), matBrassNut);
+  nut.rotation.x = Math.PI / 2; nut.rotation.z = Math.PI / 6; nut.castShadow = true;
+  return nut;
+}
+
+// --- Assembly ---
+const assembly = new THREE.Group(); scene.add(assembly);
+const centerGroup = new THREE.Group(), rightTubeGroup = new THREE.Group(), leftTubeGroup = new THREE.Group();
+const rightGripGroup = new THREE.Group(), leftGripGroup = new THREE.Group();
+const rightEndGroup = new THREE.Group(), leftEndGroup = new THREE.Group(), fastenersGroup = new THREE.Group();
+assembly.add(centerGroup, rightTubeGroup, leftTubeGroup, rightGripGroup, leftGripGroup, rightEndGroup, leftEndGroup, fastenersGroup);
+
+const rightKnobMeshes = [], leftKnobMeshes = [], rightEndBodyMeshes = [], leftEndBodyMeshes = [];
+let rightTubeMesh = null, leftTubeMesh = null, rightGripMesh = null, leftGripMesh = null;
+const fastenerItems = [];
+
+const CENTER_HOLES = [
+  { side: +1, x:  34, dir: new THREE.Vector3(0,  0.0000,  1.0) },
+  { side: +1, x:  48, dir: new THREE.Vector3(0, -0.8660, -0.5) },
+  { side: +1, x:  62, dir: new THREE.Vector3(0,  0.8660, -0.5) },
+  { side: -1, x: -34, dir: new THREE.Vector3(0,  0.0000,  1.0) },
+  { side: -1, x: -48, dir: new THREE.Vector3(0,  0.8660, -0.5) },
+  { side: -1, x: -62, dir: new THREE.Vector3(0, -0.8660, -0.5) },
+];
+const END_HOLES = [
+  { side: +1, d: 14, dir: new THREE.Vector3(0,  0.0000,  1.0) },
+  { side: +1, d: 28, dir: new THREE.Vector3(0,  0.8660, -0.5) },
+  { side: +1, d: 42, dir: new THREE.Vector3(0, -0.8660, -0.5) },
+  { side: -1, d: 14, dir: new THREE.Vector3(0,  0.0000,  1.0) },
+  { side: -1, d: 28, dir: new THREE.Vector3(0, -0.8660, -0.5) },
+  { side: -1, d: 42, dir: new THREE.Vector3(0,  0.8660, -0.5) },
+];
+
+function orientToDir(obj, dir) { obj.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), dir.clone().normalize()); }
+
+function buildFasteners() {
+  for (const h of CENTER_HOLES) {
+    const bolt = createM2Bolt(); orientToDir(bolt, h.dir); fastenersGroup.add(bolt);
+    fastenerItems.push({ mesh: bolt, kind: 'center-bolt', side: h.side, xFixed: h.x, dir: h.dir, rBase: 11.0 });
+    const nut = createM2HexNut(); orientToDir(nut, h.dir); fastenersGroup.add(nut);
+    fastenerItems.push({ mesh: nut, kind: 'center-nut', side: h.side, xFixed: h.x, dir: h.dir, rBase: 1.2 });
+  }
+  for (const h of END_HOLES) {
+    const bolt = createM2Bolt(); orientToDir(bolt, h.dir); fastenersGroup.add(bolt);
+    fastenerItems.push({ mesh: bolt, kind: 'end-bolt', side: h.side, d: h.d, dir: h.dir, rBase: 11.0 });
+    const nut = createM2HexNut(); orientToDir(nut, h.dir); fastenersGroup.add(nut);
+    fastenerItems.push({ mesh: nut, kind: 'end-nut', side: h.side, d: h.d, dir: h.dir, rBase: 1.2 });
+  }
+}
+
+let explodePct = 0, targetExplodePct = 0, tubeLenMm = 200, camAnim = null;
+
+function updateDimensionsUI() {
+  const shoulderCm = ((40 + 2 * tubeLenMm) / 10).toFixed(1);
+  const totalCm = ((40 + 2 * tubeLenMm + 2 * 45.5) / 10).toFixed(1);
+  const gapMm = Math.max(0, tubeLenMm - 155);
+  document.getElementById('sum-shoulder').textContent = shoulderCm + ' cm';
+  document.getElementById('sum-total').textContent = totalCm + ' cm';
+  document.getElementById('sum-gap').textContent = gapMm + ' mm';
+  document.getElementById('top-spec').textContent = totalCm + ' cm';
+}
+
+function rebuildTubes() {
+  for (const old of [rightTubeMesh, leftTubeMesh, rightGripMesh, leftGripMesh]) {
+    if (!old) continue;
+    if (selectedMesh === old) clearSelection();
+    for (let i = stencilPairs.length - 1; i >= 0; i--) if (stencilPairs[i].parent === old) stencilPairs.splice(i, 1);
+    for (let i = shadeRegistry.length - 1; i >= 0; i--) if (shadeRegistry[i].mesh === old) shadeRegistry.splice(i, 1);
+    for (let i = selectableMeshes.length - 1; i >= 0; i--) if (selectableMeshes[i] === old) selectableMeshes.splice(i, 1);
+    old.parent?.remove(old); old.geometry.dispose();
+  }
+  const rightHoles = [
+    ...CENTER_HOLES.filter(h => h.side === +1).map(h => ({ localX: h.x - 20, dir: h.dir })),
+    ...END_HOLES.filter(h => h.side === +1).map(h => ({ localX: tubeLenMm - h.d, dir: h.dir })),
+  ];
+  const leftHoles = [
+    ...CENTER_HOLES.filter(h => h.side === -1).map(h => ({ localX: h.x + 20, dir: h.dir })),
+    ...END_HOLES.filter(h => h.side === -1).map(h => ({ localX: -(tubeLenMm - h.d), dir: h.dir })),
+  ];
+  rightTubeMesh = createDrilledCarbonTube(tubeLenMm, +1, rightHoles);
+  leftTubeMesh  = createDrilledCarbonTube(tubeLenMm, -1, leftHoles);
+  rightTubeGroup.add(rightTubeMesh); leftTubeGroup.add(leftTubeMesh);
+
+  rightGripMesh = createHeatShrinkGrip(tubeLenMm, +1);
+  leftGripMesh  = createHeatShrinkGrip(tubeLenMm, -1);
+  rightGripGroup.add(rightGripMesh); leftGripGroup.add(leftGripMesh);
+
+  const edgesOn = document.getElementById('vis-edges').checked;
+  edgeLines.forEach(l => l.visible = edgesOn);
+  updateDimensionsUI();
+  updateStencilVisibility();
+}
+
+function updateLayout() {
+  const t = explodePct / 100;
+  const tubeExplode = t * 90, gripExplode = t * 155, endExplode = t * 235;
+  const boltRadial = t * 34, nutRadial = t * 30;
+
+  rightTubeGroup.position.x =  20 + tubeExplode;
+  leftTubeGroup.position.x  = -20 - tubeExplode;
+  rightGripGroup.position.x =  20 + gripExplode;
+  leftGripGroup.position.x  = -20 - gripExplode;
+
+  const endX = 20 + tubeLenMm;
+  rightEndGroup.position.x =  endX + endExplode;
+  leftEndGroup.position.x  = -endX - endExplode;
+
+  const knobExplode = t * 55;
+  for (const m of rightKnobMeshes) m.position.x = knobExplode;
+  for (const m of leftKnobMeshes)  m.position.x = knobExplode;
+
+  for (const item of fastenerItems) {
+    if (item.kind === 'center-bolt') {
+      const r = item.rBase + boltRadial;
+      item.mesh.position.set(item.xFixed + item.side * tubeExplode * 0.45, item.dir.y * r, item.dir.z * r);
+    } else if (item.kind === 'center-nut') {
+      const r = item.rBase - nutRadial;
+      item.mesh.position.set(item.xFixed, item.dir.y * r, item.dir.z * r);
+    } else if (item.kind === 'end-bolt') {
+      const xBase = item.side * (endX - item.d) + item.side * (tubeExplode + (endExplode - tubeExplode) * 0.55);
+      const r = item.rBase + boltRadial;
+      item.mesh.position.set(xBase, item.dir.y * r, item.dir.z * r);
+    } else if (item.kind === 'end-nut') {
+      const xBase = item.side * (endX - item.d) + item.side * endExplode;
+      const r = item.rBase - nutRadial;
+      item.mesh.position.set(xBase, item.dir.y * r, item.dir.z * r);
+    }
+  }
+}
+
+// --- Selection & Focus ---
+const raycaster = new THREE.Raycaster();
+const selBoxHelper = new THREE.Box3Helper(new THREE.Box3(), 0x38bdf8);
+selBoxHelper.visible = false; scene.add(selBoxHelper);
+
+let selectedMesh = null, isIsolated = false;
+const selPill = document.getElementById('sel-pill');
+const selPillName = document.getElementById('sel-pill-name');
+const selPillMeta = document.getElementById('sel-pill-meta');
+const btnSelIsolate = document.getElementById('btn-sel-isolate');
+
+function isWorldVisible(obj) {
+  let p = obj; while (p) { if (!p.visible) return false; p = p.parent; } return true;
+}
+function updateSelectionBox() {
+  if (!selectedMesh || !isWorldVisible(selectedMesh)) { selBoxHelper.visible = false; return; }
+  const box = new THREE.Box3().setFromObject(selectedMesh);
+  if (!box.isEmpty()) { selBoxHelper.box.copy(box); selBoxHelper.visible = true; }
+}
+function selectMesh(mesh) {
+  selectedMesh = mesh;
+  if (!mesh) { selPill.classList.add('hidden'); selBoxHelper.visible = false; return; }
+  const info = mesh.userData.partInfo || { label: 'Part', meta: '' };
+  selPillName.textContent = info.label;
+  selPillMeta.textContent = info.meta;
+  selPill.classList.remove('hidden');
+  updateSelectionBox();
+}
+function clearSelection() { selectMesh(null); }
+
+function focusOnObject(obj) {
+  const box = new THREE.Box3().setFromObject(obj);
+  if (box.isEmpty()) return;
+  const center = new THREE.Vector3(), size = new THREE.Vector3();
+  box.getCenter(center); box.getSize(size);
+  const radius = Math.max(size.length() * 0.5, 18);
+  const dir = camera.position.clone().sub(controls.target).normalize();
+  if (dir.lengthSq() < 0.001) dir.set(0.4, -0.85, 0.35).normalize();
+  const dist = radius / Math.sin((camera.fov * Math.PI) / 360) * 1.18;
+  const newPos = center.clone().addScaledVector(dir, dist);
+  animateCamera([newPos.x, newPos.y, newPos.z], [center.x, center.y, center.z]);
+}
+
+function showAllParts() {
+  isIsolated = false; btnSelIsolate.classList.remove('active'); btnSelIsolate.textContent = 'Isolate';
+  selectableMeshes.forEach(m => m.visible = true);
+  centerGroup.visible = rightTubeGroup.visible = leftTubeGroup.visible = true;
+  rightGripGroup.visible = leftGripGroup.visible = (+gripAlphaSlider.value > 0);
+  rightEndGroup.visible = leftEndGroup.visible = fastenersGroup.visible = true;
+  ['vis-center', 'vis-grip', 'vis-tubes', 'vis-ends', 'vis-knobs', 'vis-bolts'].forEach(id => { document.getElementById(id).checked = true; });
+  updateStencilVisibility(); updateSelectionBox();
+}
+function hideAllParts() {
+  isIsolated = false; btnSelIsolate.classList.remove('active'); btnSelIsolate.textContent = 'Isolate';
+  centerGroup.visible = rightTubeGroup.visible = leftTubeGroup.visible = false;
+  rightGripGroup.visible = leftGripGroup.visible = false;
+  for (const m of [...rightEndBodyMeshes, ...leftEndBodyMeshes, ...rightKnobMeshes, ...leftKnobMeshes]) m.visible = false;
+  fastenersGroup.visible = false;
+  ['vis-center', 'vis-grip', 'vis-tubes', 'vis-ends', 'vis-knobs', 'vis-bolts'].forEach(id => { document.getElementById(id).checked = false; });
+  clearSelection(); updateStencilVisibility();
+}
+
+document.getElementById('btn-sel-focus').addEventListener('click', () => { if (selectedMesh) focusOnObject(selectedMesh); });
+btnSelIsolate.addEventListener('click', () => {
+  if (!selectedMesh) return;
+  if (isIsolated) { showAllParts(); return; }
+  isIsolated = true; btnSelIsolate.classList.add('active'); btnSelIsolate.textContent = 'Show All';
+  selectableMeshes.forEach(m => m.visible = (m === selectedMesh));
+  fastenersGroup.visible = false; updateStencilVisibility(); focusOnObject(selectedMesh);
+});
+document.getElementById('btn-sel-hide').addEventListener('click', () => {
+  if (!selectedMesh) return;
+  selectedMesh.visible = false; updateStencilVisibility(); clearSelection();
+});
+document.getElementById('btn-sel-clear').addEventListener('click', clearSelection);
+document.getElementById('btn-show-all').addEventListener('click', showAllParts);
+document.getElementById('btn-hide-all').addEventListener('click', hideAllParts);
+
+window.addEventListener('keydown', (e) => {
+  if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+  if (e.key === 'f' || e.key === 'F') {
+    if (selectedMesh && isWorldVisible(selectedMesh)) focusOnObject(selectedMesh);
+    else focusOnObject(assembly);
+  }
+});
+
+let pointerDownPos = null;
+renderer.domElement.addEventListener('pointerdown', (e) => { pointerDownPos = { x: e.clientX, y: e.clientY }; });
+renderer.domElement.addEventListener('pointerup', (e) => {
+  if (!pointerDownPos) return;
+  const moved = Math.hypot(e.clientX - pointerDownPos.x, e.clientY - pointerDownPos.y);
+  pointerDownPos = null;
+  if (moved > 5) return;
+  const rect = renderer.domElement.getBoundingClientRect();
+  const ndc = new THREE.Vector2(((e.clientX - rect.left) / rect.width) * 2 - 1, -((e.clientY - rect.top) / rect.height) * 2 + 1);
+  raycaster.setFromCamera(ndc, camera);
+  const hits = raycaster.intersectObjects(selectableMeshes.filter(isWorldVisible), false);
+  if (hits.length > 0) selectMesh(hits[0].object); else clearSelection();
+});
+
+// --- Load Manifest + Single-Body STEPs ---
+async function init() {
+  try {
+    setProgress(8, 'Loading build manifest…');
+    const manRes = await fetch('./manifest.json');
+    if (!manRes.ok) throw new Error('Could not load manifest.json');
+    manifest = await manRes.json();
+    if (manifest.repo_raw_base) REPO_RAW_BASE = manifest.repo_raw_base;
+    renderDownloadList();
+
+    setProgress(16, 'Initializing 3D engine…');
+    const occt = await occtimportjs();
+
+    setProgress(28, 'Loading center piece…');
+    const centerBytes = await fetchRepoBytes(manifest.viewer_models.center_piece);
+    setProgress(44, 'Building center piece…');
+    const centerRes = occt.ReadStepFile(centerBytes, { linearUnit: 'millimeter', linearDeflection: 0.04, angularDeflection: 0.12 });
+    centerGroup.add(buildGroupFromOcct(
+      centerRes, () => matTitanium, () => matCadCenter,
+      () => ({ key: 'center', label: 'Bar Center Piece', meta: '150 mm • R 1.80 mm rim' })
+    ));
+
+    setProgress(58, 'Loading bar ends…');
+    const endBodyBytes = await fetchRepoBytes(manifest.viewer_models.bar_end_body);
+    const endKnobBytes = await fetchRepoBytes(manifest.viewer_models.bar_end_knob);
+    setProgress(76, 'Building bar ends & knobs…');
+    const endBodyRes = occt.ReadStepFile(endBodyBytes, { linearUnit: 'millimeter', linearDeflection: 0.06, angularDeflection: 0.16 });
+    const endKnobRes = occt.ReadStepFile(endKnobBytes, { linearUnit: 'millimeter', linearDeflection: 0.06, angularDeflection: 0.16 });
+
+    const rightBody = buildGroupFromOcct(endBodyRes, () => matBarEndRight, () => matCadEndR, () => ({ key: 'right-end', label: 'Right Bar End', meta: 'Hollow bore • 3-hole 120°' }));
+    rightBody.children.forEach(m => rightEndBodyMeshes.push(m));
+    const rightKnob = buildGroupFromOcct(endKnobRes, () => matKnobRight, () => matCadKnob, () => ({ key: 'right-knob', label: 'Right End Knob', meta: 'Removable end cap' }));
+    rightKnob.children.forEach(m => rightKnobMeshes.push(m));
+    rightEndGroup.add(rightBody, rightKnob);
+
+    const leftBody = buildGroupFromOcct(endBodyRes, () => matBarEndLeft, () => matCadEndL, () => ({ key: 'left-end', label: 'Left Bar End', meta: 'Hollow bore • 3-hole 120°' }));
+    leftBody.rotation.z = Math.PI; leftBody.children.forEach(m => leftEndBodyMeshes.push(m));
+    const leftKnob = buildGroupFromOcct(endKnobRes, () => matKnobLeft, () => matCadKnob, () => ({ key: 'left-knob', label: 'Left End Knob', meta: 'Removable end cap' }));
+    leftKnob.rotation.z = Math.PI; leftKnob.children.forEach(m => leftKnobMeshes.push(m));
+    leftEndGroup.add(leftBody, leftKnob);
+
+    setProgress(94, 'Assembling kite bar…');
+    rebuildTubes();
+    buildFasteners();
+    updateLayout();
+
+    setProgress(100, 'Ready!');
+    setTimeout(() => loaderEl.classList.add('hidden'), 250);
+  } catch (err) {
+    console.error(err);
+    statusEl.textContent = 'Failed to load models: ' + err.message;
+    statusEl.style.color = '#f87171';
+  }
+}
+
+// --- Top Bar & Dock UI Bindings ---
+const btnInspect = document.getElementById('btn-inspect');
+const inspectPopover = document.getElementById('inspect-popover');
+function setInspectOpen(open) {
+  inspectPopover.classList.toggle('hidden', !open);
+  btnInspect.classList.toggle('active', open);
+  btnInspect.textContent = open ? 'Inspect ▴' : 'Inspect ▾';
+}
+btnInspect.addEventListener('click', (e) => {
+  e.stopPropagation();
+  setInspectOpen(inspectPopover.classList.contains('hidden'));
+});
+document.addEventListener('click', (e) => {
+  if (!inspectPopover.classList.contains('hidden') && !inspectPopover.contains(e.target) && e.target !== btnInspect) {
+    setInspectOpen(false);
+  }
+});
+
+// Docked bottom panel collapse & tabs
+const bottomDock = document.getElementById('bottom-dock');
+const dockToggle = document.getElementById('dock-toggle');
+function setDockOpen(open) {
+  bottomDock.classList.toggle('collapsed', !open);
+  dockToggle.textContent = open ? '▾ Hide Builder' : '▲ Customize Bar';
+}
+setDockOpen(window.innerWidth > 760);
+dockToggle.addEventListener('click', () => setDockOpen(bottomDock.classList.contains('collapsed')));
+
+document.querySelectorAll('.dock-tab').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.dock-tab').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.dock-pane').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('pane-' + btn.dataset.pane).classList.add('active');
+    if (bottomDock.classList.contains('collapsed')) setDockOpen(true);
+  });
+});
+
+// Explode
+const explodeSlider = document.getElementById('explode'), explodeVal = document.getElementById('explode-val');
+const btnAssembled = document.getElementById('btn-assembled'), btnExploded = document.getElementById('btn-exploded');
+function setExplodeImmediate(v) {
+  explodePct = targetExplodePct = v;
+  explodeSlider.value = v; explodeVal.textContent = Math.round(v) + '%';
+  btnAssembled.classList.toggle('active', v === 0);
+  btnExploded.classList.toggle('active', v === 100);
+  updateLayout(); updateSelectionBox();
+}
+explodeSlider.addEventListener('input', (e) => setExplodeImmediate(+e.target.value));
+btnAssembled.addEventListener('click', () => { targetExplodePct = 0; });
+btnExploded.addEventListener('click', () => { targetExplodePct = 100; });
+
+// Tube length
+const tubeLenSlider = document.getElementById('tube-len'), tubeLenVal = document.getElementById('tube-len-val');
+tubeLenSlider.addEventListener('input', (e) => {
+  tubeLenMm = +e.target.value;
+  tubeLenVal.textContent = (tubeLenMm / 10).toFixed(1) + ' cm';
+  rebuildTubes(); updateLayout();
+});
+
+// Opacity
+const gripAlphaSlider = document.getElementById('grip-alpha'), gripAlphaVal = document.getElementById('grip-alpha-val');
+gripAlphaSlider.addEventListener('input', (e) => {
+  const v = +e.target.value; gripAlphaVal.textContent = v + '%';
+  matGripLeft.opacity = matGripRight.opacity = matCadGrip.opacity = v / 100;
+  matGripLeft.depthWrite = matGripRight.depthWrite = matCadGrip.depthWrite = v >= 99;
+  rightGripGroup.visible = leftGripGroup.visible = v > 0 && document.getElementById('vis-grip').checked;
+  updateStencilVisibility();
+});
+const alphaSlider = document.getElementById('tube-alpha'), alphaVal = document.getElementById('tube-alpha-val');
+alphaSlider.addEventListener('input', (e) => {
+  const v = +e.target.value; alphaVal.textContent = v + '%';
+  matCarbon.opacity = matCadTube.opacity = v / 100;
+  matCarbon.depthWrite = matCadTube.depthWrite = v >= 99;
+});
+
+// Swatches
+document.querySelectorAll('.swatch-row').forEach((row) => {
+  const target = row.dataset.target;
+  row.querySelectorAll('.swatch').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      row.querySelectorAll('.swatch').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const key = btn.dataset.color;
+      buildColors[target] = key;
+      if (target === 'end-left')   matBarEndLeft.color.setHex(PART_COLORS[key]);
+      if (target === 'end-right')  matBarEndRight.color.setHex(PART_COLORS[key]);
+      if (target === 'knob-left')  matKnobLeft.color.setHex(PART_COLORS[key]);
+      if (target === 'knob-right') matKnobRight.color.setHex(PART_COLORS[key]);
+      if (target === 'grip-left') {
+        const next = makeGripTextures(key);
+        gripTexLeft.map.dispose(); gripTexLeft.bump.dispose(); gripTexLeft.rough.dispose();
+        gripTexLeft = next;
+        matGripLeft.map = next.map; matGripLeft.bumpMap = next.bump; matGripLeft.roughnessMap = next.rough; matGripLeft.needsUpdate = true;
+      }
+      if (target === 'grip-right') {
+        const next = makeGripTextures(key);
+        gripTexRight.map.dispose(); gripTexRight.bump.dispose(); gripTexRight.rough.dispose();
+        gripTexRight = next;
+        matGripRight.map = next.map; matGripRight.bumpMap = next.bump; matGripRight.roughnessMap = next.rough; matGripRight.needsUpdate = true;
+      }
+    });
+  });
+});
+
+// Print Pack ZIP & Order Guide Downloads
+document.getElementById('btn-dl-guide').addEventListener('click', () => {
+  triggerDownload(new Blob([generateOrderGuideMd()], { type: 'text/markdown;charset=utf-8' }), 'TPKB_PRINT_ORDER_GUIDE.md');
+});
+async function runZipDownload(triggerBtn) {
+  if (!manifest) return;
+  const origText = triggerBtn.textContent;
+  triggerBtn.disabled = true;
+  try {
+    const zip = new JSZip();
+    zip.file('PRINT_ORDER_GUIDE.md', generateOrderGuideMd());
+    const docsFolder = zip.folder('docs');
+    const zipParts = manifest.parts.filter(p => p.include_in_zip);
+    for (let i = 0; i < zipParts.length; i++) {
+      const p = zipParts[i];
+      triggerBtn.textContent = `Packing ${i + 1}/${zipParts.length}…`;
+      const bytes = await fetchRepoBytes(p.step);
+      zip.file(p.zip_name || p.step.split('/').pop(), bytes);
+      if (p.doc) { try { docsFolder.file(p.doc.split('/').pop(), await fetchRepoText(p.doc)); } catch (_) {} }
+    }
+    triggerBtn.textContent = 'Compressing…';
+    const blob = await zip.generateAsync({ type: 'blob', compression: 'DEFLATE', compressionOptions: { level: 6 } });
+    triggerDownload(blob, `TPKB_Print_Pack_${tubeLenMm}mm.zip`);
+  } catch (err) {
+    console.error(err);
+    alert('Failed to build Print Pack ZIP: ' + err.message);
+  } finally {
+    triggerBtn.disabled = false;
+    triggerBtn.textContent = origText;
+  }
+}
+document.getElementById('btn-dl-zip').addEventListener('click', (e) => runZipDownload(e.currentTarget));
+document.getElementById('btn-dl-zip-top').addEventListener('click', (e) => runZipDownload(e.currentTarget));
+
+// Shading & visibility
+const btnShadeReal = document.getElementById('btn-shade-real'), btnShadeCad = document.getElementById('btn-shade-cad');
+function setShading(mode) {
+  shadingMode = mode;
+  btnShadeReal.classList.toggle('active', mode === 'real');
+  btnShadeCad.classList.toggle('active', mode === 'cad');
+  matEdge.opacity = mode === 'cad' ? 0.52 : 0.30;
+  for (const item of shadeRegistry) item.mesh.material = mode === 'cad' ? item.cadMat : item.realMat;
+}
+btnShadeReal.addEventListener('click', () => setShading('real'));
+btnShadeCad.addEventListener('click', () => setShading('cad'));
+
+document.getElementById('vis-center').addEventListener('change', (e) => { centerGroup.visible = e.target.checked; updateStencilVisibility(); });
+document.getElementById('vis-grip').addEventListener('change', (e) => { rightGripGroup.visible = leftGripGroup.visible = e.target.checked && (+gripAlphaSlider.value > 0); updateStencilVisibility(); });
+document.getElementById('vis-tubes').addEventListener('change', (e) => { rightTubeGroup.visible = leftTubeGroup.visible = e.target.checked; updateStencilVisibility(); });
+document.getElementById('vis-ends').addEventListener('change', (e) => { for (const m of [...rightEndBodyMeshes, ...leftEndBodyMeshes]) m.visible = e.target.checked; updateStencilVisibility(); });
+document.getElementById('vis-knobs').addEventListener('change', (e) => { for (const m of [...rightKnobMeshes, ...leftKnobMeshes]) m.visible = e.target.checked; updateStencilVisibility(); });
+document.getElementById('vis-bolts').addEventListener('change', (e) => fastenersGroup.visible = e.target.checked);
+document.getElementById('vis-edges').addEventListener('change', (e) => edgeLines.forEach(l => l.visible = e.target.checked));
+
+// Cross-Section Clip
+const clipRow = document.getElementById('clip-row'), clipSlider = document.getElementById('clip-pos'), clipVal = document.getElementById('clip-val');
+function updateStencilVisibility() {
+  const active = activeClipAxis !== 'none';
+  capPlaneMesh.visible = active;
+  for (const s of stencilPairs) { const show = active && isWorldVisible(s.parent); s.back.visible = show; s.front.visible = show; }
+}
+function applyClip() {
+  const offset = +clipSlider.value; clipVal.textContent = offset + ' mm';
+  if (activeClipAxis === 'none') {
+    for (const m of allMaterials) m.clippingPlanes = [];
+    clipRow.style.display = 'none'; clipSlider.style.display = 'none'; updateStencilVisibility(); return;
+  }
+  const n = activeClipAxis === 'x' ? new THREE.Vector3(-1, 0, 0) : activeClipAxis === 'y' ? new THREE.Vector3(0, -1, 0) : new THREE.Vector3(0, 0, -1);
+  clipPlane.set(n, offset);
+  for (const m of allMaterials) m.clippingPlanes = [clipPlane];
+  capPlaneMesh.position.set(0, 0, 0); clipPlane.coplanarPoint(capPlaneMesh.position);
+  capPlaneMesh.lookAt(capPlaneMesh.position.clone().sub(clipPlane.normal));
+  clipRow.style.display = 'flex'; clipSlider.style.display = 'block'; updateStencilVisibility();
+}
+document.querySelectorAll('.clip-btn').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.clip-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active'); activeClipAxis = btn.dataset.axis;
+    clipSlider.min = activeClipAxis === 'x' ? -300 : -40; clipSlider.max = activeClipAxis === 'x' ? 300 : 60;
+    clipSlider.value = 0; applyClip();
+  });
+});
+clipSlider.addEventListener('input', applyClip);
+
+// Smooth Camera
+function animateCamera(pos, target) {
+  camAnim = { fromPos: camera.position.clone(), toPos: new THREE.Vector3(...pos), fromTarget: controls.target.clone(), toTarget: new THREE.Vector3(...target), t: 0 };
+}
+document.querySelectorAll('.cam-btn').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const v = btn.dataset.view;
+    if (v === 'iso')   animateCamera([190, -430, 185], [0, 0, 8]);
+    if (v === 'front') animateCamera([0, -540, 12], [0, 0, 12]);
+    if (v === 'top')   animateCamera([0, -1, 560], [0, 0, 0]);
+    if (v === 'side')  animateCamera([560, 0, 12], [0, 0, 12]);
+  });
+});
+controls.addEventListener('start', () => { camAnim = null; });
+
+function animate() {
+  requestAnimationFrame(animate);
+  if (Math.abs(explodePct - targetExplodePct) > 0.15) {
+    explodePct += (targetExplodePct - explodePct) * 0.12;
+    if (Math.abs(explodePct - targetExplodePct) <= 0.15) explodePct = targetExplodePct;
+    explodeSlider.value = Math.round(explodePct); explodeVal.textContent = Math.round(explodePct) + '%';
+    btnAssembled.classList.toggle('active', Math.round(explodePct) === 0);
+    btnExploded.classList.toggle('active', Math.round(explodePct) === 100);
+    updateLayout(); updateSelectionBox();
+  }
+  if (camAnim) {
+    camAnim.t = Math.min(1, camAnim.t + 0.06);
+    const e = 1 - Math.pow(1 - camAnim.t, 3);
+    camera.position.lerpVectors(camAnim.fromPos, camAnim.toPos, e);
+    controls.target.lerpVectors(camAnim.fromTarget, camAnim.toTarget, e);
+    if (camAnim.t >= 1) camAnim = null;
+  }
+  controls.update();
+  renderer.render(scene, camera);
+}
+animate();
+init();
+</script>
+</body>
+</html>

@@ -1,0 +1,98 @@
+{
+  "name": "The Perfect Kite Bar (TPKB) — 3-Hole 120° v3",
+  "repo_raw_base": "https://raw.githubusercontent.com/aniva/theperfectkitebar/main/",
+  "viewer_models": {
+    "center_piece": "experimental/bar_center_piece/bar-center-piece_22-20_3_holes_v3.step",
+    "bar_end_body": "experimental/bar_end/bar-end-body_22-20_3_holes_v3.step",
+    "bar_end_knob": "experimental/bar_end/bar-end-knob_22-20_3_holes_v3.step"
+  },
+  "parts": [
+    {
+      "id": "center_piece",
+      "label": "Bar Center Piece (v3)",
+      "step": "experimental/bar_center_piece/bar-center-piece_22-20_3_holes_v3.step",
+      "doc": "experimental/bar_center_piece/bar-center-piece_22-20_3_holes_v3.md",
+      "zip_name": "01_bar-center-piece_x1.step",
+      "qty": 1,
+      "vendor": "JLC3DP",
+      "process": "SLM Metal 3D Printing",
+      "material": "Titanium (Ti-6Al-4V)",
+      "finish": "Sandblasted / Tumbled Smooth",
+      "weight_g": 75.4,
+      "include_in_zip": true,
+      "notes": "Single closed solid (>1.24 mm walls, R 1.80 mm sheeting-line rim). Upload directly to JLC3DP."
+    },
+    {
+      "id": "bar_end_body",
+      "label": "Bar End Body",
+      "step": "experimental/bar_end/bar-end-body_22-20_3_holes_v3.step",
+      "doc": "experimental/bar_end/bar-end_22-20_3_holes_v3.md",
+      "zip_name": "02_bar-end-body_x2.step",
+      "qty": 2,
+      "vendor": "JLC3DP",
+      "process": "SLS / MJF Nylon",
+      "material": "PA12 Nylon (SLS or MJF PA12-HP)",
+      "color_slots": ["end-left", "end-right"],
+      "weight_g": 35.0,
+      "include_in_zip": true,
+      "notes": "Single-body STEP (no knob). Order 1x Left color + 1x Right color — identical geometry rotated 180 deg."
+    },
+    {
+      "id": "bar_end_knob",
+      "label": "Bar End Knob",
+      "step": "experimental/bar_end/bar-end-knob_22-20_3_holes_v3.step",
+      "doc": "experimental/bar_end/bar-end_22-20_3_holes_v3.md",
+      "zip_name": "03_bar-end-knob_x2.step",
+      "qty": 2,
+      "vendor": "JLC3DP",
+      "process": "SLS / MJF Nylon",
+      "material": "PA12 Nylon (SLS or MJF PA12-HP)",
+      "color_slots": ["knob-left", "knob-right"],
+      "weight_g": 1.6,
+      "include_in_zip": true,
+      "notes": "Standalone single-body knob. Order 1x Left color + 1x Right color."
+    },
+    {
+      "id": "drill_guide_fdm",
+      "label": "Drill Jig — Home FDM (OD 22 mm)",
+      "step": "experimental/jig/drill-guide_3_holes_v3_od22_triangle_fdm.step",
+      "doc": "experimental/jig/drill-guide_3_holes_v3_od22_triangle_fdm.md",
+      "zip_name": "04_drill-guide-fdm_x1.step",
+      "qty": 1,
+      "vendor": "Home FDM (e.g. Bambu X1C)",
+      "process": "FDM (Zero Supports)",
+      "material": "ASA or PETG (4+ walls, 40% infill)",
+      "weight_g": 24.0,
+      "include_in_zip": true,
+      "notes": "Print upright on Z=0 base with zero supports. Single jig drills all 4 tube ends (d = 14 / 28 / 42 mm)."
+    },
+    {
+      "id": "drill_guide_slm",
+      "label": "Drill Jig — Metal SLM (Optional)",
+      "step": "experimental/jig/drill-guide_3_holes_v3_od22_triangle_slm.step",
+      "doc": "experimental/jig/drill-guide_3_holes_v3_od22_triangle_slm.md",
+      "zip_name": "05_drill-guide-slm_optional_x1.step",
+      "qty": 1,
+      "vendor": "JLC3DP (Optional)",
+      "process": "SLM Metal 3D Printing",
+      "material": "316L Stainless Steel",
+      "weight_g": 39.5,
+      "include_in_zip": true,
+      "notes": "Optional hardened metal drill jig for repeated builds (0.80 mm+ walls)."
+    },
+    {
+      "id": "carbon_tube_ref",
+      "label": "Carbon Tube 200 mm (Reference)",
+      "step": "experimental/carbon_tube/carbon-tube_22-20_200mm_3_holes_v3.step",
+      "doc": "experimental/carbon_tube/carbon-tube_22-20_200mm_3_holes_v3.md",
+      "zip_name": "reference_carbon-tube-200mm_DO-NOT-3D-PRINT.step",
+      "qty": 2,
+      "vendor": "Off-the-shelf Carbon Tube",
+      "process": "Cut & Drill (Do NOT 3D print)",
+      "material": "3K Carbon Fiber Tube (OD 22 mm / ID 20 mm)",
+      "weight_g": 20.4,
+      "include_in_zip": false,
+      "notes": "CAD reference only. Cut 2x tubes to your chosen Build length and drill 6x Ø 2.2 mm holes using the jig."
+    }
+  ]
+}
