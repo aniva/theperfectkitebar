@@ -47,12 +47,21 @@
   #header h1 { font-size: 14px; font-weight: 600; }
   #header p { font-size: 11px; color: var(--muted); margin-top: 2px; }
 
-  /* Right control panel */
+  /* Right control panel + toggle button */
+  #panel-toggle {
+    position: fixed; top: 14px; right: 14px; z-index: 20;
+    background: var(--panel); color: var(--text); border: 1px solid var(--border);
+    border-radius: 10px; padding: 8px 12px; font-size: 12px; font-weight: 600;
+    cursor: pointer; backdrop-filter: blur(14px); display: flex; align-items: center; gap: 6px;
+  }
+  #panel-toggle:hover { background: rgba(30, 38, 52, 0.94); border-color: rgba(255,255,255,0.24); }
   #panel {
-    position: fixed; top: 14px; right: 14px; z-index: 10; width: 276px; max-height: calc(100vh - 28px);
+    position: fixed; top: 56px; right: 14px; z-index: 15; width: 276px; max-height: calc(100vh - 70px);
     overflow-y: auto; background: var(--panel); border: 1px solid var(--border); border-radius: 12px;
     padding: 14px; backdrop-filter: blur(14px); display: flex; flex-direction: column; gap: 13px;
+    transition: transform 0.25s ease, opacity 0.2s ease;
   }
+  #panel.collapsed { opacity: 0; pointer-events: none; transform: translateY(-10px); }
   .section { display: flex; flex-direction: column; gap: 8px; }
   .section-title { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
   .row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
@@ -70,6 +79,21 @@
   label.toggle input { accent-color: var(--accent); width: 15px; height: 15px; cursor: pointer; }
   .divider { height: 1px; background: var(--border); }
   .hint { position: fixed; bottom: 12px; left: 14px; z-index: 10; font-size: 11px; color: var(--muted); background: var(--panel); border: 1px solid var(--border); padding: 6px 10px; border-radius: 8px; backdrop-filter: blur(8px); }
+
+  /* Mobile / small screens: compact header + bottom sheet drawer */
+  @media (max-width: 720px) {
+    #header { top: 10px; left: 10px; right: 116px; padding: 7px 10px; }
+    #header h1 { font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    #header p { display: none; }
+    #panel-toggle { top: 10px; right: 10px; padding: 7px 11px; }
+    #panel {
+      top: auto; bottom: 0; left: 0; right: 0; width: 100%;
+      max-height: 52vh; border-radius: 16px 16px 0 0; border-bottom: none;
+      padding: 14px 16px 20px;
+    }
+    #panel.collapsed { transform: translateY(100%); }
+    .hint { display: none; }
+  }
 </style>
 </head>
 <body>
@@ -86,6 +110,8 @@
   <h1>The Perfect Kite Bar — 3-Hole 120° (v3)</h1>
   <p>Live High-Detail STEP Assembly • OD 22 / ID 20 mm Drilled Carbon Tubes • 14 / 28 / 42 mm</p>
 </div>
+
+<button id="panel-toggle" aria-expanded="true">⚙ Controls</button>
 
 <div id="panel">
   <div class="section">
@@ -634,6 +660,17 @@ async function init() {
 }
 
 // --- UI Bindings ---
+const panelEl = document.getElementById('panel');
+const panelToggleBtn = document.getElementById('panel-toggle');
+function setPanelOpen(open) {
+  panelEl.classList.toggle('collapsed', !open);
+  panelToggleBtn.setAttribute('aria-expanded', String(open));
+  panelToggleBtn.textContent = open ? '✕ Controls' : '⚙ Controls';
+}
+// Start collapsed on mobile/small screens, open on desktop
+setPanelOpen(window.innerWidth > 720);
+panelToggleBtn.addEventListener('click', () => setPanelOpen(panelEl.classList.contains('collapsed')));
+
 const explodeSlider = document.getElementById('explode');
 const explodeVal = document.getElementById('explode-val');
 const btnAssembled = document.getElementById('btn-assembled');
