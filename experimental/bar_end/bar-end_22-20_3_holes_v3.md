@@ -31,6 +31,6 @@ Compatible directly with **both** OD 22 mm triangular `120°` drill guides using
 - **Material:** PA12 SLS nylon (recommended) or high-infill ASA/PETG.
 
 ## Files
-- Modified STEP (bar end + knob): `bar-end_22-20_3_holes_v3.step`
+- Bar end body STEP (single body, JLC3DP-ready): `bar-end-body_22-20_3_holes_v3.step`
+- Bar end knob STEP (single body, JLC3DP-ready): `bar-end-knob_22-20_3_holes_v3.step`
 - SolidCraft source: `bar-end_22-20_3_holes_v3.sc`
-- Original unmodified STEP: `bar-end_22-20_sls.step`
