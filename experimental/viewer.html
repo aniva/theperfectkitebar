@@ -592,6 +592,8 @@ const rightTubeGroup = new THREE.Group();
 const leftTubeGroup = new THREE.Group();
 const rightEndGroup = new THREE.Group();
 const leftEndGroup = new THREE.Group();
+const rightKnobMeshes = [];
+const leftKnobMeshes = [];
 const fastenersGroup = new THREE.Group();
 assembly.add(centerGroup, rightTubeGroup, leftTubeGroup, rightEndGroup, leftEndGroup, fastenersGroup);
 
@@ -697,6 +699,11 @@ function updateLayout() {
   rightEndGroup.position.x =  endX + endExplode;
   leftEndGroup.position.x  = -endX - endExplode;
 
+  // Explode end knobs outward from the bar ends
+  const knobExplode = t * 55;
+  for (const m of rightKnobMeshes) m.position.x = knobExplode;
+  for (const m of leftKnobMeshes)  m.position.x = knobExplode; // local +X of rotated leftEndModel points outward (-X world)
+
   for (const item of fastenerItems) {
     if (item.kind === 'center-bolt') {
       const r = item.rBase + boltRadial;
@@ -733,15 +740,18 @@ async function init() {
     setProgress(82, 'Tessellating bar end & knob (high detail)…');
     const endRes = occt.ReadStepFile(endBytes, { linearUnit: 'millimeter', linearDeflection: 0.06, angularDeflection: 0.16 });
 
-    rightEndGroup.add(buildGroupFromOcct(endRes,
+    const rightEndModel = buildGroupFromOcct(endRes,
       (name) => name.toLowerCase().includes('knob') ? matKnobRight : matBarEndWhite,
       (name) => name.toLowerCase().includes('knob') ? matCadKnob : matCadEndR
-    ));
+    );
+    rightEndModel.children.forEach(m => { if (m.name.toLowerCase().includes('knob')) rightKnobMeshes.push(m); });
+    rightEndGroup.add(rightEndModel);
 
     const leftEndModel = buildGroupFromOcct(endRes,
       (name) => name.toLowerCase().includes('knob') ? matKnobLeft : matBarEndBlack,
       (name) => name.toLowerCase().includes('knob') ? matCadKnob : matCadEndL
     );
+    leftEndModel.children.forEach(m => { if (m.name.toLowerCase().includes('knob')) leftKnobMeshes.push(m); });
     leftEndModel.rotation.z = Math.PI;
     leftEndGroup.add(leftEndModel);
 
