@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TPKB Seatbelt-Style Click-In Chicken Loop QR — Prototype</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #0b0f19;
+            --bg-secondary: #121a2b;
+            --bg-tertiary: #1b263b;
+            --accent: #6366f1;
+            --accent-soft: rgba(99, 102, 241, 0.16);
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --border: #2c3a52;
+            --ti: #cbd5e1;
+            --ti-dark: #64748b;
+            --mjf: #334155;
+            --mjf-stroke: #818cf8;
+            --bungee: #22c55e;
+            --pu: #38bdf8;
+            --safety: #f59e0b;
+            --danger: #f43f5e;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+            line-height: 1.45;
+        }
+        .app {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 1.25rem 1.5rem 2.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.15rem;
+        }
+        header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 1px solid var(--border);
+        }
+        h1 {
+            font-size: 1.55rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            background: linear-gradient(135deg, #fff 0%, #94a3b8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .subtitle { font-size: 0.86rem; color: var(--text-secondary); margin-top: 0.2rem; }
+        .badge-exp {
+            display: inline-block;
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            color: #fda4af;
+            background: rgba(244, 63, 94, 0.14);
+            border: 1px solid rgba(244, 63, 94, 0.45);
+            padding: 0.2rem 0.55rem;
+            border-radius: 999px;
+            margin-left: 0.5rem;
+            vertical-align: middle;
+        }
+        .btn {
+            padding: 0.52rem 0.95rem;
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: var(--text-primary);
+            font-family: inherit;
+            font-size: 0.84rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            transition: background 0.2s, border-color 0.2s;
+        }
+        .btn:hover { background: #293854; border-color: var(--text-secondary); }
+        .workspace {
+            display: grid;
+            grid-template-columns: 1.25fr 0.75fr;
+            gap: 1.25rem;
+            align-items: start;
+        }
+        @media (max-width: 960px) {
+            .workspace { grid-template-columns: 1fr; }
+        }
+        .card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1rem 1.15rem;
+        }
+        .toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.65rem;
+            padding-bottom: 0.75rem;
+            margin-bottom: 0.75rem;
+            border-bottom: 1px solid var(--border);
+        }
+        .toggle-group {
+            display: inline-flex;
+            background: var(--bg-primary);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 0.2rem;
+            gap: 0.2rem;
+        }
+        .toggle-btn {
+            padding: 0.45rem 0.9rem;
+            border: none;
+            border-radius: 6px;
+            background: transparent;
+            color: var(--text-secondary);
+            font-family: inherit;
+            font-size: 0.82rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .toggle-btn.active { background: var(--accent-soft); color: #c7d2fe; box-shadow: inset 0 0 0 1px rgba(99,102,241,0.5); }
+        .toggle-btn.active.release { background: rgba(244,63,94,0.16); color: #fda4af; box-shadow: inset 0 0 0 1px rgba(244,63,94,0.5); }
+        .legend {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            font-size: 0.74rem;
+            color: var(--text-secondary);
+        }
+        .legend span { display: inline-flex; align-items: center; gap: 0.35rem; }
+        .swatch { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+        .svg-wrap {
+            background: #090d16;
+            border: 1px solid #1e293b;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        svg { width: 100%; height: auto; display: block; }
+        .lbl-title { fill: #f8fafc; font-size: 12px; font-weight: 700; }
+        .lbl-sub { fill: #94a3b8; font-size: 10.5px; font-weight: 500; }
+        .dim-line { stroke: #475569; stroke-width: 1.2; }
+        .pill { fill: #121a2b; stroke: #334155; stroke-width: 1.2; rx: 6; }
+        .anim { transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease; transform-box: fill-box; }
+        .released #cuffGroup { transform: translateY(-22px); }
+        .released #latchPivot { transform: rotate(-28deg); transform-origin: 266px 264px; }
+        .released #tongueGroup { transform: translateY(58px); }
+        .released #releaseArrow { opacity: 1; }
+        .released #statusText { fill: #fda4af; }
+        #releaseArrow { opacity: 0; }
+        .spec-list { display: flex; flex-direction: column; gap: 0.65rem; }
+        .spec-item {
+            background: var(--bg-primary);
+            border: 1px solid var(--border);
+            border-left: 4px solid var(--border);
+            border-radius: 9px;
+            padding: 0.7rem 0.85rem;
+        }
+        .spec-item.ti { border-left-color: var(--ti); }
+        .spec-item.mjf { border-left-color: var(--mjf-stroke); }
+        .spec-item.pu { border-left-color: var(--pu); }
+        .spec-item.bg { border-left-color: var(--bungee); }
+        .spec-item.sf { border-left-color: var(--safety); }
+        .spec-item h3 { font-size: 0.88rem; font-weight: 600; margin-bottom: 0.15rem; }
+        .spec-item p { font-size: 0.76rem; color: var(--text-secondary); }
+        .dims-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.55rem;
+            margin-top: 0.9rem;
+        }
+        .dim-box {
+            background: var(--bg-primary);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 0.55rem 0.7rem;
+            text-align: center;
+        }
+        .dim-box .v { font-size: 1.05rem; font-weight: 700; color: #c7d2fe; }
+        .dim-box .k { font-size: 0.7rem; color: var(--text-secondary); }
+    </style>
+</head>
+<body>
+<div class="app">
+    <header>
+        <div>
+            <h1>Seatbelt-Style Click-In Chicken Loop QR <span class="badge-exp">Concept Prototype</span></h1>
+            <p class="subtitle">Push-away MJF PA11 cuff · Grade 5 Ti load path (SendCutSend) · Short PU-tube loop · Integrated 51103CE swivel</p>
+        </div>
+        <a class="btn" href="https://github.com/aniva/theperfectkitebar/tree/main/hardware/quick_release/seatbelt_cl">← Back to Repo Spec</a>
+    </header>
+
+    <div class="workspace">
+        <section class="card">
+            <div class="toolbar">
+                <div class="toggle-group">
+                    <button class="toggle-btn active" id="btnLocked" type="button">1. Locked / Riding</button>
+                    <button class="toggle-btn" id="btnReleased" type="button">2. Push-Away Released</button>
+                </div>
+                <div class="legend">
+                    <span><i class="swatch" style="background:var(--ti)"></i>Ti Gr5 / Swivel</span>
+                    <span><i class="swatch" style="background:var(--mjf-stroke)"></i>MJF PA11 Cuff</span>
+                    <span><i class="swatch" style="background:var(--pu)"></i>PU-Tube Loop</span>
+                    <span><i class="swatch" style="background:var(--bungee)"></i>2.5mm Bungee / Spring</span>
+                    <span><i class="swatch" style="background:var(--safety)"></i>Safety Line</span>
+                </div>
+            </div>
+
+            <div class="svg-wrap" id="scene">
+                <svg viewBox="0 0 680 610" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <marker id="arrUp" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                            <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#f43f5e"/>
+                        </marker>
+                        <marker id="arrDim" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+                            <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#64748b"/>
+                        </marker>
+                    </defs>
+
+                    <rect width="680" height="610" fill="#090d16"/>
+                    <line x1="300" y1="18" x2="300" y2="590" stroke="#1e293b" stroke-width="1" stroke-dasharray="4 4"/>
+
+                    <!-- State Label -->
+                    <text x="24" y="34" class="lbl-title" id="statusText" fill="#10b981">STATE: LOCKED / RIDING (Load on 100% Ti path)</text>
+
+                    <!-- Sheeting & Safety Lines (Top) -->
+                    <line x1="306" y1="16" x2="306" y2="86" stroke="#38bdf8" stroke-width="4" stroke-linecap="round"/>
+                    <line x1="292" y1="16" x2="292" y2="152" stroke="var(--safety)" stroke-width="2.6" stroke-dasharray="4 3" stroke-linecap="round"/>
+                    <text x="326" y="42" class="lbl-sub">4mm Sheeting Line</text>
+                    <text x="276" y="42" class="lbl-sub" text-anchor="end">Safety Line (center)</text>
+
+                    <!-- Existing 51103CE Swivel Assembly (reused Variant 4) -->
+                    <g id="swivelGroup">
+                        <rect x="266" y="84" width="68" height="16" rx="5" fill="#475569" stroke="#94a3b8" stroke-width="1.5"/>
+                        <rect x="272" y="100" width="56" height="44" rx="4" fill="#64748b" stroke="var(--ti)" stroke-width="2"/>
+                        <rect x="278" y="110" width="44" height="12" rx="2" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.2"/>
+                        <text x="300" y="119" font-size="8" font-weight="700" fill="#0f172a" text-anchor="middle">51103CE</text>
+                        <!-- Inner shaft down to buckle frame -->
+                        <rect x="288" y="144" width="24" height="42" rx="3" fill="#94a3b8" stroke="var(--ti)" stroke-width="1.8"/>
+                        <!-- Safety leash ring (reused) -->
+                        <circle cx="268" cy="166" r="10" fill="none" stroke="var(--safety)" stroke-width="3"/>
+                        <text x="246" y="170" class="lbl-sub" text-anchor="end">Safety Leash Ring</text>
+                        <line x1="336" y1="118" x2="412" y2="118" class="dim-line"/>
+                        <text x="420" y="116" class="lbl-title">Integrated Ti Swivel</text>
+                        <text x="420" y="131" class="lbl-sub">Reused Variant 4 (51103CE ceramic)</text>
+                    </g>
+
+                    <!-- Ti Gr5 Inner Frame (fixed to swivel bottom) -->
+                    <path d="M 262 186 L 338 186 L 338 292 L 320 292 L 320 210 L 280 210 L 280 292 L 262 292 Z"
+                          fill="#475569" stroke="var(--ti)" stroke-width="2.2" stroke-linejoin="round"/>
+                    <!-- Pivot pin anchor -->
+                    <circle cx="271" cy="264" r="5" fill="#0f172a" stroke="var(--ti)" stroke-width="2"/>
+
+                    <!-- Pivoting Ti Gr5 Latch / Sear (rotates open when cuff pushes up) -->
+                    <g id="latchPivot" class="anim">
+                        <path d="M 266 258 L 312 252 C 318 252, 319 262, 313 265 L 266 271 Z"
+                              fill="var(--ti)" stroke="#e2e8f0" stroke-width="1.5"/>
+                        <circle cx="271" cy="264" r="3" fill="#0f172a"/>
+                    </g>
+
+                    <!-- Replaceable Return Bungee / 316 SS Spring (inside cuff cavity) -->
+                    <path d="M 250 214 L 250 264" stroke="var(--bungee)" stroke-width="3" stroke-dasharray="4 3" stroke-linecap="round"/>
+                    <path d="M 350 214 L 350 264" stroke="var(--bungee)" stroke-width="3" stroke-dasharray="4 3" stroke-linecap="round"/>
+
+                    <!-- MJF PA11-HP Push-Away Cuff (slides UP on release) -->
+                    <g id="cuffGroup" class="anim">
+                        <rect x="234" y="206" width="132" height="84" rx="14"
+                              fill="rgba(51,65,85,0.68)" stroke="var(--mjf-stroke)" stroke-width="2.5"/>
+                        <!-- Grip ribs -->
+                        <line x1="234" y1="226" x2="256" y2="226" stroke="#a5b4fc" stroke-width="2"/>
+                        <line x1="234" y1="242" x2="256" y2="242" stroke="#a5b4fc" stroke-width="2"/>
+                        <line x1="344" y1="226" x2="366" y2="226" stroke="#a5b4fc" stroke-width="2"/>
+                        <line x1="344" y1="242" x2="366" y2="242" stroke="#a5b4fc" stroke-width="2"/>
+                        <!-- Open sand flush ports -->
+                        <rect x="278" y="274" width="44" height="8" rx="4" fill="#090d16" stroke="#475569" stroke-width="1"/>
+                    </g>
+
+                    <!-- Push-away release arrow (visible in Released state) -->
+                    <g id="releaseArrow" class="anim">
+                        <line x1="210" y1="274" x2="210" y2="200" stroke="#f43f5e" stroke-width="3.5" marker-end="url(#arrUp)"/>
+                        <text x="198" y="236" fill="#fda4af" font-size="11" font-weight="700" text-anchor="end">PUSH UP ↑</text>
+                        <text x="198" y="250" fill="#fda4af" font-size="9.5" text-anchor="end">to release</text>
+                    </g>
+
+                    <!-- Callouts for Cuff / Latch / Spring -->
+                    <line x1="366" y1="228" x2="412" y2="228" class="dim-line"/>
+                    <text x="420" y="226" class="lbl-title">MJF PA11-HP Cuff</text>
+                    <text x="420" y="241" class="lbl-sub">1.0–1.5 mm sand clearance + flush ports</text>
+
+                    <line x1="354" y1="262" x2="412" y2="262" class="dim-line"/>
+                    <text x="420" y="260" class="lbl-title">Ti Gr5 Pivoting Latch</text>
+                    <text x="420" y="275" class="lbl-sub">SendCutSend .187" · low release angle</text>
+
+                    <line x1="350" y1="292" x2="412" y2="292" class="dim-line"/>
+                    <text x="420" y="294" class="lbl-sub" fill="#4ade80">Replaceable 2.5mm bungee / 316 SS spring</text>
+
+                    <!-- Ti Gr5 Tongue + Short Stiffened PU-Tube Chicken Loop (drops free on release) -->
+                    <g id="tongueGroup" class="anim">
+                        <!-- Flat slotted Ti tongue -->
+                        <path d="M 284 228 C 284 220, 316 220, 316 228 L 316 322 C 316 330, 310 336, 300 336 C 290 336, 284 330, 284 322 Z"
+                              fill="#94a3b8" stroke="#e2e8f0" stroke-width="2"/>
+                        <!-- Keyhole latch slot -->
+                        <rect x="291" y="244" width="18" height="22" rx="5" fill="#090d16" stroke="#cbd5e1" stroke-width="1.4"/>
+                        <!-- Loop anchor eye -->
+                        <circle cx="300" cy="316" r="8" fill="#090d16" stroke="#e2e8f0" stroke-width="2"/>
+
+                        <!-- Short Stiffened PU-Tube Chicken Loop (4mm SK78 inside PU tube) -->
+                        <path d="M 294 320 C 248 336, 240 434, 300 440 C 360 434, 352 336, 306 320"
+                              fill="none" stroke="var(--pu)" stroke-width="12" stroke-linecap="round"/>
+                        <path d="M 294 320 C 248 336, 240 434, 300 440 C 360 434, 352 336, 306 320"
+                              fill="none" stroke="#e0f2fe" stroke-width="2.5" stroke-dasharray="5 4" stroke-linecap="round"/>
+
+                        <!-- Optional chicken stick finger -->
+                        <path d="M 332 396 L 344 434" stroke="#64748b" stroke-width="6" stroke-linecap="round"/>
+                        <text x="358" y="424" class="lbl-sub">Optional chicken stick</text>
+
+                        <!-- Tongue & Loop Callouts -->
+                        <line x1="316" y1="316" x2="412" y2="338" class="dim-line"/>
+                        <text x="420" y="336" class="lbl-title">Ti Gr5 Tongue / Insert</text>
+                        <text x="420" y="351" class="lbl-sub">SendCutSend .125" / .187" · smooth faces</text>
+
+                        <line x1="348" y1="382" x2="412" y2="382" class="dim-line"/>
+                        <text x="420" y="380" class="lbl-title">PU-Tube Chicken Loop</text>
+                        <text x="420" y="395" class="lbl-sub">4mm SK78 core inside stiff PU tube</text>
+                    </g>
+
+                    <!-- Harness Spreader Bar Metal Hook (reference silhouette) -->
+                    <g id="hookGroup">
+                        <path d="M 244 498 L 284 498 C 306 498, 314 484, 314 468 C 314 452, 306 444, 294 444"
+                              fill="none" stroke="#94a3b8" stroke-width="11" stroke-linecap="round"/>
+                        <rect x="196" y="486" width="52" height="24" rx="5" fill="#334155" stroke="#64748b" stroke-width="1.5"/>
+                        <text x="222" y="502" font-size="9" fill="#cbd5e1" font-weight="600" text-anchor="middle">HARNESS</text>
+                        <text x="330" y="492" class="lbl-sub">Metal Spreader Hook (6–12mm)</text>
+                    </g>
+
+                    <!-- Overall Stack Dimension (left) -->
+                    <line x1="92" y1="84" x2="92" y2="440" class="dim-line" marker-start="url(#arrDim)" marker-end="url(#arrDim)"/>
+                    <rect x="28" y="242" width="56" height="40" class="pill"/>
+                    <text x="56" y="259" class="lbl-sub" text-anchor="middle">~110–130</text>
+                    <text x="56" y="274" class="lbl-title" text-anchor="middle">mm</text>
+
+                    <!-- Body Dimension -->
+                    <line x1="138" y1="186" x2="138" y2="292" class="dim-line" marker-start="url(#arrDim)" marker-end="url(#arrDim)"/>
+                    <text x="128" y="243" class="lbl-sub" text-anchor="end">45–55 mm</text>
+                </svg>
+            </div>
+        </section>
+
+        <aside class="card">
+            <h2 style="font-size:0.95rem; text-transform:uppercase; letter-spacing:0.05em; margin-bottom:0.75rem;">Component Breakdown</h2>
+            <div class="spec-list">
+                <div class="spec-item ti">
+                    <h3>1. Grade 5 Ti Tongue + Pivoting Latch</h3>
+                    <p>SendCutSend laser-cut (<code>.125"</code> / <code>.187"</code>). Smoother sliding faces, stronger wrought grain, and cheaper than SLM Ti for flat latch plates.</p>
+                </div>
+                <div class="spec-item mjf">
+                    <h3>2. MJF PA11-HP Push-Away Cuff</h3>
+                    <p>JLC3DP Dyed Black. Non-structural ergonomic shell with <code>1.0–1.5 mm</code> sand clearance and open bottom/side drain slots.</p>
+                </div>
+                <div class="spec-item pu">
+                    <h3>3. Short Stiffened PU-Tube Loop</h3>
+                    <p><code>4mm SK78</code> Dyneema core inside stiff PU tube. Absorbs side-loads when slack and swaps in 2 minutes when worn.</p>
+                </div>
+                <div class="spec-item bg">
+                    <h3>4. Replaceable Return Spring / Bungee</h3>
+                    <p><code>2.5mm</code> elastic shock cord (Paracord Planet) or <code>316 SS</code> coil spring — easy to inspect &amp; swap every season.</p>
+                </div>
+                <div class="spec-item sf">
+                    <h3>5. Reused Swivel + Leash Ring</h3>
+                    <p>Directly stacks your existing Variant 4 Ti swivel (<code>51103CE</code> ceramic bearing) + <code>leash_ring_scs_v1</code>.</p>
+                </div>
+            </div>
+
+            <div class="dims-grid">
+                <div class="dim-box">
+                    <div class="v">110–130 mm</div>
+                    <div class="k">Total Stack Height</div>
+                </div>
+                <div class="dim-box">
+                    <div class="v">45–55 mm</div>
+                    <div class="k">QR Body Length</div>
+                </div>
+                <div class="dim-box">
+                    <div class="v">55–65 mm</div>
+                    <div class="k">PU Loop Inner Span</div>
+                </div>
+                <div class="dim-box">
+                    <div class="v">&lt; 10 daN</div>
+                    <div class="k">Target Release Load</div>
+                </div>
+            </div>
+
+            <p style="margin-top:0.9rem; font-size:0.75rem; color:#fda4af; background:rgba(244,63,94,0.1); border:1px solid rgba(244,63,94,0.3); padding:0.65rem 0.75rem; border-radius:8px;">
+                <strong>Gate before water:</strong> SLA/SLS mockup first, then laser-cut Ti Gr5 + MJF PA11 — confirm clean release while hanging full bodyweight (~80–100 kg) and after wet sand pour + rinse.
+            </p>
+        </aside>
+    </div>
+</div>
+
+<script>
+    const scene = document.getElementById("scene");
+    const btnLocked = document.getElementById("btnLocked");
+    const btnReleased = document.getElementById("btnReleased");
+    const statusText = document.getElementById("statusText");
+
+    function setState(released) {
+        scene.classList.toggle("released", released);
+        btnLocked.classList.toggle("active", !released);
+        btnReleased.classList.toggle("active", released);
+        btnReleased.classList.toggle("release", released);
+        statusText.textContent = released
+            ? "STATE: PUSH-AWAY RELEASED (Latch pivots open, tongue drops free)"
+            : "STATE: LOCKED / RIDING (Load on 100% Ti path)";
+        statusText.setAttribute("fill", released ? "#fda4af" : "#10b981");
+    }
+
+    btnLocked.addEventListener("click", () => setState(false));
+    btnReleased.addEventListener("click", () => setState(true));
+</script>
+</body>
+</html>
