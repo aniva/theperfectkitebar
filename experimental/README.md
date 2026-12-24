@@ -2,6 +2,8 @@
 
 Self-contained experimental redesign of the `OD 22.00 mm / ID 20.00 mm` carbon-tube hardware for `theperfectkitebar`, unifying the **bar center piece**, **bar ends**, and **triangular drill jigs** onto a single 3-hole `120°` fastener pattern.
 
+- **Interactive 3D Assembly Viewer:** [`viewer.html`](viewer.html) — loads the live `.step` files directly in-browser (`Three.js` + `occt-import-js`), assembles the center piece + two `OD 22 / ID 20 mm` carbon tubes + left & right bar ends + 12× M2 bolts & hex nuts, with **Exploded View**, **Bar Width**, **Carbon Tube X-ray**, and **Cross-Section Clipping**.
+
 ---
 
 ## Directory & File Map
@@ -9,6 +11,7 @@ Self-contained experimental redesign of the `OD 22.00 mm / ID 20.00 mm` carbon-t
 | Component | Manufacturing File (`.step`) | Editable SolidCraft Source (`.sc`) | Spec / Notes (`.md`) |
 | :--- | :--- | :--- | :--- |
 | **Bar Center Piece (v3, Ti SLM)** | [`bar_center_piece/bar-center-piece_22-20_3_holes_v3.step`](bar_center_piece/bar-center-piece_22-20_3_holes_v3.step) | [`bar-center-piece_22-20_3_holes_v3.sc`](bar_center_piece/bar-center-piece_22-20_3_holes_v3.sc) | [`bar-center-piece_22-20_3_holes_v3.md`](bar_center_piece/bar-center-piece_22-20_3_holes_v3.md) |
+| **Carbon Tube (`200 mm`, 22/20)** | [`carbon_tube/carbon-tube_22-20_200mm_3_holes_v3.step`](carbon_tube/carbon-tube_22-20_200mm_3_holes_v3.step) | [`carbon-tube_22-20_200mm_3_holes_v3.sc`](carbon_tube/carbon-tube_22-20_200mm_3_holes_v3.sc) | [`carbon-tube_22-20_200mm_3_holes_v3.md`](carbon_tube/carbon-tube_22-20_200mm_3_holes_v3.md) |
 | **Bar End (v7 base, PA12 SLS)** | [`bar_end/bar-end_22-20_3_holes_v3.step`](bar_end/bar-end_22-20_3_holes_v3.step) | [`bar-end_22-20_3_holes_v3.sc`](bar_end/bar-end_22-20_3_holes_v3.sc) | [`bar-end_22-20_3_holes_v3.md`](bar_end/bar-end_22-20_3_holes_v3.md) |
 | **Drill Jig — Home FDM (X1C)** | [`jig/drill-guide_3_holes_v3_od22_triangle_fdm.step`](jig/drill-guide_3_holes_v3_od22_triangle_fdm.step) | [`drill-guide_3_holes_v3_od22_triangle_fdm.sc`](jig/drill-guide_3_holes_v3_od22_triangle_fdm.sc) | [`drill-guide_3_holes_v3_od22_triangle_fdm.md`](jig/drill-guide_3_holes_v3_od22_triangle_fdm.md) |
 | **Drill Jig — Metal SLM (316L)** | [`jig/drill-guide_3_holes_v3_od22_triangle_slm.step`](jig/drill-guide_3_holes_v3_od22_triangle_slm.step) | [`drill-guide_3_holes_v3_od22_triangle_slm.sc`](jig/drill-guide_3_holes_v3_od22_triangle_slm.sc) | [`drill-guide_3_holes_v3_od22_triangle_slm.md`](jig/drill-guide_3_holes_v3_od22_triangle_slm.md) |

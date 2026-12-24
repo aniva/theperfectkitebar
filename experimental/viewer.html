@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>The Perfect Kite Bar — 3-Hole 120° Assembly Viewer</title>
+<style>
+  :root {
+    --bg: #0f1217;
+    --panel: rgba(20, 24, 32, 0.88);
+    --border: rgba(255, 255, 255, 0.10);
+    --text: #e6eaf2;
+    --muted: #8b95a7;
+    --accent: #38bdf8;
+    --accent-dim: rgba(56, 189, 248, 0.16);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 100%; height: 100%; overflow: hidden; background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif; font-size: 13px; }
+  #canvas-wrap { position: fixed; inset: 0; }
+  canvas { display: block; width: 100%; height: 100%; }
+
+  /* Loading overlay */
+  #loader {
+    position: fixed; inset: 0; z-index: 50;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
+    background: rgba(15, 18, 23, 0.94); backdrop-filter: blur(8px);
+    transition: opacity 0.35s ease;
+  }
+  #loader.hidden { opacity: 0; pointer-events: none; }
+  .loader-title { font-size: 16px; font-weight: 600; letter-spacing: 0.02em; }
+  .loader-sub { color: var(--muted); font-size: 12px; max-width: 380px; text-align: center; }
+  .progress-track { width: 280px; height: 6px; background: rgba(255,255,255,0.08); border-radius: 99px; overflow: hidden; }
+  .progress-bar { width: 0%; height: 100%; background: linear-gradient(90deg, #38bdf8, #818cf8); border-radius: 99px; transition: width 0.25s ease; }
+
+  /* Top-left title badge */
+  #header {
+    position: fixed; top: 14px; left: 14px; z-index: 10;
+    background: var(--panel); border: 1px solid var(--border); border-radius: 10px;
+    padding: 10px 14px; backdrop-filter: blur(10px);
+  }
+  #header h1 { font-size: 14px; font-weight: 600; }
+  #header p { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+  /* Right control panel */
+  #panel {
+    position: fixed; top: 14px; right: 14px; z-index: 10; width: 270px; max-height: calc(100vh - 28px);
+    overflow-y: auto; background: var(--panel); border: 1px solid var(--border); border-radius: 12px;
+    padding: 14px; backdrop-filter: blur(12px); display: flex; flex-direction: column; gap: 14px;
+  }
+  .section { display: flex; flex-direction: column; gap: 8px; }
+  .section-title { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+  .row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .val { font-variant-numeric: tabular-nums; color: var(--accent); font-weight: 600; font-size: 12px; }
+  input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; }
+  .btn-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
+  .btn-grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
+  button {
+    background: rgba(255,255,255,0.06); color: var(--text); border: 1px solid var(--border);
+    border-radius: 7px; padding: 6px 8px; font-size: 12px; cursor: pointer; transition: 0.15s;
+  }
+  button:hover { background: rgba(255,255,255,0.12); border-color: rgba(255,255,255,0.22); }
+  button.active { background: var(--accent-dim); border-color: var(--accent); color: #bae6fd; }
+  label.toggle { display: flex; align-items: center; justify-content: space-between; cursor: pointer; padding: 2px 0; }
+  label.toggle input { accent-color: var(--accent); width: 15px; height: 15px; cursor: pointer; }
+  .divider { height: 1px; background: var(--border); }
+  .hint { position: fixed; bottom: 12px; left: 14px; z-index: 10; font-size: 11px; color: var(--muted); background: var(--panel); border: 1px solid var(--border); padding: 6px 10px; border-radius: 8px; backdrop-filter: blur(8px); }
+</style>
+</head>
+<body>
+
+<div id="canvas-wrap"></div>
+
+<div id="loader">
+  <div class="loader-title">Loading 3-Hole 120° Kite Bar Assembly</div>
+  <div class="progress-track"><div class="progress-bar" id="progress-bar"></div></div>
+  <div class="loader-sub" id="loader-status">Initializing OpenCASCADE WASM STEP engine…</div>
+</div>
+
+<div id="header">
+  <h1>The Perfect Kite Bar — 3-Hole 120° (v3)</h1>
+  <p>Live STEP Assembly • OD 22 / ID 20 mm Carbon Tubes • 14 / 28 / 42 mm Single-Jig Pattern</p>
+</div>
+
+<div id="panel">
+  <div class="section">
+    <div class="section-title">Exploded View</div>
+    <div class="row"><span>Explosion</span><span class="val" id="explode-val">0%</span></div>
+    <input type="range" id="explode" min="0" max="100" value="0" />
+    <div class="btn-grid">
+      <button id="btn-assembled" class="active">Assembled</button>
+      <button id="btn-exploded">Exploded</button>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="section">
+    <div class="section-title">Bar Geometry</div>
+    <div class="row"><span>Each Carbon Tube</span><span class="val" id="tube-len-val">20.0 cm</span></div>
+    <input type="range" id="tube-len" min="160" max="270" step="5" value="200" />
+    <div class="row"><span>Total Bar (tip-to-tip)</span><span class="val" id="total-len-val">53.1 cm</span></div>
+    <div class="row"><span>Carbon Tube Opacity</span><span class="val" id="tube-alpha-val">100%</span></div>
+    <input type="range" id="tube-alpha" min="15" max="100" value="100" />
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="section">
+    <div class="section-title">Parts</div>
+    <label class="toggle"><span>Center Piece (Ti SLM)</span><input type="checkbox" id="vis-center" checked /></label>
+    <label class="toggle"><span>Carbon Tubes (22/20 mm)</span><input type="checkbox" id="vis-tubes" checked /></label>
+    <label class="toggle"><span>Bar Ends & Knobs (SLS)</span><input type="checkbox" id="vis-ends" checked /></label>
+    <label class="toggle"><span>M2 Bolts & Hex Nuts (12×)</span><input type="checkbox" id="vis-bolts" checked /></label>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="section">
+    <div class="section-title">Cross-Section Clip</div>
+    <div class="btn-grid-4">
+      <button class="clip-btn active" data-axis="none">Off</button>
+      <button class="clip-btn" data-axis="x">YZ</button>
+      <button class="clip-btn" data-axis="y">XZ</button>
+      <button class="clip-btn" data-axis="z">XY</button>
+    </div>
+    <div class="row" id="clip-row" style="display:none;">
+      <span>Slice Offset</span><span class="val" id="clip-val">0 mm</span>
+    </div>
+    <input type="range" id="clip-pos" min="-280" max="280" value="0" style="display:none;" />
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="section">
+    <div class="section-title">Camera</div>
+    <div class="btn-grid-4">
+      <button class="cam-btn" data-view="iso">Iso</button>
+      <button class="cam-btn" data-view="front">Front</button>
+      <button class="cam-btn" data-view="top">Top</button>
+      <button class="cam-btn" data-view="side">Side</button>
+    </div>
+  </div>
+</div>
+
+<div class="hint">Left-drag: Rotate • Right-drag: Pan • Scroll: Zoom</div>
+
+<script src="https://cdn.jsdelivr.net/npm/occt-import-js@0.0.23/dist/occt-import-js.js"></script>
+<script type="module">
+import * as THREE from 'https://esm.sh/three@0.168.0';
+import { OrbitControls } from 'https://esm.sh/three@0.168.0/examples/jsm/controls/OrbitControls.js';
+import { RoomEnvironment } from 'https://esm.sh/three@0.168.0/examples/jsm/environments/RoomEnvironment.js';
+import { Brush, Evaluator, SUBTRACTION } from 'https://esm.sh/three-bvh-csg@0.0.16?deps=three@0.168.0';
+
+const RAW_BASE = 'https://raw.githubusercontent.com/aniva/theperfectkitebar/main/experimental/';
+const CENTER_REL = 'bar_center_piece/bar-center-piece_22-20_3_holes_v3.step';
+const END_REL    = 'bar_end/bar-end_22-20_3_holes_v3.step';
+
+const loaderEl = document.getElementById('loader');
+const statusEl = document.getElementById('loader-status');
+const progressEl = document.getElementById('progress-bar');
+function setProgress(pct, msg) {
+  progressEl.style.width = pct + '%';
+  if (msg) statusEl.textContent = msg;
+}
+
+// --- Three.js Scene Setup (Z-up CAD convention) ---
+const wrap = document.getElementById('canvas-wrap');
+const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.15;
+renderer.localClippingEnabled = true;
+wrap.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x0f1217);
+
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+
+const camera = new THREE.PerspectiveCamera(40, window.innerWidth / window.innerHeight, 1, 5000);
+camera.up.set(0, 0, 1);
+camera.position.set(220, -460, 220);
+
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true;
+controls.dampingFactor = 0.06;
+controls.target.set(0, 0, 10);
+
+const dirLight = new THREE.DirectionalLight(0xffffff, 1.4);
+dirLight.position.set(300, -400, 500);
+scene.add(dirLight);
+scene.add(new THREE.AmbientLight(0xffffff, 0.35));
+
+// Subtle floor grid on Z = -40
+const grid = new THREE.GridHelper(900, 36, 0x2a3342, 0x1a202c);
+grid.rotation.x = Math.PI / 2;
+grid.position.z = -40;
+scene.add(grid);
+
+// Clipping plane
+const clipPlane = new THREE.Plane(new THREE.Vector3(0, -1, 0), 0);
+let activeClipAxis = 'none';
+
+// --- Procedural Carbon Weave Texture ---
+function makeCarbonTexture() {
+  const c = document.createElement('canvas');
+  c.width = 64; c.height = 64;
+  const ctx = c.getContext('2d');
+  ctx.fillStyle = '#14171d';
+  ctx.fillRect(0, 0, 64, 64);
+  for (let y = 0; y < 64; y += 16) {
+    for (let x = 0; x < 64; x += 16) {
+      const shift = ((y / 16) % 2) * 8;
+      const g1 = ctx.createLinearGradient(x + shift, y, x + shift + 8, y + 16);
+      g1.addColorStop(0, '#1a1f28');
+      g1.addColorStop(0.5, '#2b323f');
+      g1.addColorStop(1, '#141820');
+      ctx.fillStyle = g1;
+      ctx.fillRect((x + shift) % 64, y, 8, 16);
+      ctx.fillStyle = '#0e1116';
+      ctx.fillRect((x + shift + 8) % 64, y, 8, 8);
+    }
+  }
+  const tex = new THREE.CanvasTexture(c);
+  tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+  tex.repeat.set(14, 4);
+  return tex;
+}
+
+// --- Materials ---
+const matTitanium = new THREE.MeshStandardMaterial({
+  color: 0xbac3cf, metalness: 0.85, roughness: 0.28, side: THREE.DoubleSide
+});
+const matBarEnd = new THREE.MeshStandardMaterial({
+  color: 0x262b34, metalness: 0.12, roughness: 0.62, side: THREE.DoubleSide
+});
+const matKnobRight = new THREE.MeshStandardMaterial({
+  color: 0xe11d48, metalness: 0.15, roughness: 0.45, side: THREE.DoubleSide
+});
+const matKnobLeft = new THREE.MeshStandardMaterial({
+  color: 0x0ea5e9, metalness: 0.15, roughness: 0.45, side: THREE.DoubleSide
+});
+const matCarbon = new THREE.MeshStandardMaterial({
+  map: makeCarbonTexture(), color: 0xffffff, metalness: 0.25, roughness: 0.35,
+  transparent: true, opacity: 1.0, side: THREE.DoubleSide
+});
+const matStainless = new THREE.MeshStandardMaterial({
+  color: 0xd8dee9, metalness: 0.92, roughness: 0.22, side: THREE.DoubleSide
+});
+const matBrassNut = new THREE.MeshStandardMaterial({
+  color: 0xd4a94e, metalness: 0.85, roughness: 0.28, side: THREE.DoubleSide
+});
+const allMaterials = [matTitanium, matBarEnd, matKnobRight, matKnobLeft, matCarbon, matStainless, matBrassNut];
+
+// --- Fetch helper (relative first, then GitHub raw fallback) ---
+async function fetchStepBytes(relPath) {
+  const urls = ['./' + relPath, RAW_BASE + relPath];
+  let lastErr;
+  for (const url of urls) {
+    try {
+      const res = await fetch(url);
+      if (res.ok) return new Uint8Array(await res.arrayBuffer());
+      lastErr = new Error(`${url} -> HTTP ${res.status}`);
+    } catch (e) {
+      lastErr = e;
+    }
+  }
+  throw lastErr;
+}
+
+function buildGroupFromOcct(result, materialFn) {
+  const group = new THREE.Group();
+  for (const m of result.meshes) {
+    const geom = new THREE.BufferGeometry();
+    geom.setAttribute('position', new THREE.Float32BufferAttribute(m.attributes.position.array, 3));
+    if (m.attributes.normal) {
+      geom.setAttribute('normal', new THREE.Float32BufferAttribute(m.attributes.normal.array, 3));
+    }
+    geom.setIndex(new THREE.Uint32BufferAttribute(m.index.array, 1));
+    if (!m.attributes.normal) geom.computeVertexNormals();
+    const mesh = new THREE.Mesh(geom, materialFn(m.name || ''));
+    mesh.name = m.name || '';
+    group.add(mesh);
+  }
+  return group;
+}
+
+// --- Procedural Hollow Carbon Tube (OD 22 mm / ID 20 mm) with real CSG Ø 2.20 mm drilled holes ---
+const csgEvaluator = new Evaluator();
+csgEvaluator.useGroups = false;
+
+function createDrilledCarbonTube(length, side, holes) {
+  const shape = new THREE.Shape();
+  shape.absarc(0, 0, 11.0, 0, Math.PI * 2, false);
+  const hole = new THREE.Path();
+  hole.absarc(0, 0, 10.0, 0, Math.PI * 2, true);
+  shape.holes.push(hole);
+  const geom = new THREE.ExtrudeGeometry(shape, { depth: length, bevelEnabled: false, curveSegments: 64 });
+  geom.rotateY(Math.PI / 2); // X: 0 -> +length
+  if (side === -1) geom.translate(-length, 0, 0); // X: -length -> 0
+
+  try {
+    let tubeBrush = new Brush(geom, matCarbon);
+    tubeBrush.updateMatrixWorld();
+    const drillGeom = new THREE.CylinderGeometry(1.10, 1.10, 3.0, 20);
+    drillGeom.rotateX(Math.PI / 2); // align cylinder axis to +Z
+
+    for (const h of holes) {
+      const drillBrush = new Brush(drillGeom);
+      drillBrush.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), h.dir.clone().normalize());
+      // Single-wall drill centered at r = 10.5 mm (cuts r = 9.0 -> 12.0 mm, one wall only)
+      drillBrush.position.set(h.localX, h.dir.y * 10.5, h.dir.z * 10.5);
+      drillBrush.updateMatrixWorld();
+      tubeBrush = csgEvaluator.evaluate(tubeBrush, drillBrush, SUBTRACTION);
+    }
+    drillGeom.dispose();
+    const mesh = new THREE.Mesh(tubeBrush.geometry, matCarbon);
+    return mesh;
+  } catch (e) {
+    console.warn('CSG hole drill fallback:', e);
+    return new THREE.Mesh(geom, matCarbon);
+  }
+}
+
+// --- Procedural M2 Countersunk Bolt + M2 Hex Nut ---
+function createM2Bolt() {
+  const g = new THREE.Group();
+  // Countersunk head (Ø 3.8 -> Ø 2.0 over 0.9 mm)
+  const head = new THREE.Mesh(new THREE.CylinderGeometry(1.9, 1.0, 0.9, 24), matStainless);
+  head.rotation.x = Math.PI / 2; // axis along Z
+  head.position.z = -0.45;
+  g.add(head);
+  // Shaft (Ø 2.0, length 10.5 mm)
+  const shaft = new THREE.Mesh(new THREE.CylinderGeometry(1.0, 1.0, 10.5, 20), matStainless);
+  shaft.rotation.x = Math.PI / 2;
+  shaft.position.z = -0.9 - 5.25;
+  g.add(shaft);
+  return g;
+}
+
+function createM2HexNut() {
+  // M2 hex nut: 4.0 mm AF -> circumradius 2.31 mm, thickness 1.6 mm
+  const nut = new THREE.Mesh(new THREE.CylinderGeometry(2.25, 2.25, 1.6, 6), matBrassNut);
+  nut.rotation.x = Math.PI / 2;
+  nut.rotation.z = Math.PI / 6; // 2 flats parallel to X
+  return nut;
+}
+
+// --- Assembly Containers ---
+const assembly = new THREE.Group();
+scene.add(assembly);
+
+const centerGroup = new THREE.Group();
+const rightTubeGroup = new THREE.Group();
+const leftTubeGroup = new THREE.Group();
+const rightEndGroup = new THREE.Group();
+const leftEndGroup = new THREE.Group();
+const fastenersGroup = new THREE.Group();
+assembly.add(centerGroup, rightTubeGroup, leftTubeGroup, rightEndGroup, leftEndGroup, fastenersGroup);
+
+let rightTubeMesh = null;
+let leftTubeMesh = null;
+const fastenerItems = []; // { mesh, basePos, dir, parentXFn }
+
+// Hole definitions (matching experimental/README.md 100%)
+// Center piece sleeves: |X| = 34, 48, 62 mm (d = 14, 28, 42 mm from |X| = 20 mm)
+const CENTER_HOLES = [
+  // Right (+X): 0°, 120° (-Y,-Z), 240° (+Y,-Z)
+  { side: +1, x:  34, dir: new THREE.Vector3(0,  0.0000,  1.0) },
+  { side: +1, x:  48, dir: new THREE.Vector3(0, -0.8660, -0.5) },
+  { side: +1, x:  62, dir: new THREE.Vector3(0,  0.8660, -0.5) },
+  // Left (-X): 180° Z-rotational symmetry -> 0°, 240° (+Y,-Z), 120° (-Y,-Z)
+  { side: -1, x: -34, dir: new THREE.Vector3(0,  0.0000,  1.0) },
+  { side: -1, x: -48, dir: new THREE.Vector3(0,  0.8660, -0.5) },
+  { side: -1, x: -62, dir: new THREE.Vector3(0, -0.8660, -0.5) },
+];
+
+// Bar end holes: d = 14, 28, 42 mm inward from tube outer end
+const END_HOLES = [
+  // Right bar end (unrotated): X = endX - d, dirs (+Z), (+Y,-Z), (-Y,-Z)
+  { side: +1, d: 14, dir: new THREE.Vector3(0,  0.0000,  1.0) },
+  { side: +1, d: 28, dir: new THREE.Vector3(0,  0.8660, -0.5) },
+  { side: +1, d: 42, dir: new THREE.Vector3(0, -0.8660, -0.5) },
+  // Left bar end (rotated 180° around Z): X = -endX + d, dirs (+Z), (-Y,-Z), (+Y,-Z)
+  { side: -1, d: 14, dir: new THREE.Vector3(0,  0.0000,  1.0) },
+  { side: -1, d: 28, dir: new THREE.Vector3(0, -0.8660, -0.5) },
+  { side: -1, d: 42, dir: new THREE.Vector3(0,  0.8660, -0.5) },
+];
+
+function orientToDir(obj, dir) {
+  obj.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), dir.clone().normalize());
+}
+
+function buildFasteners() {
+  for (const h of CENTER_HOLES) {
+    const bolt = createM2Bolt();
+    orientToDir(bolt, h.dir);
+    fastenersGroup.add(bolt);
+    fastenerItems.push({ mesh: bolt, kind: 'center-bolt', side: h.side, xFixed: h.x, dir: h.dir, rBase: 11.0 });
+
+    const nut = createM2HexNut();
+    orientToDir(nut, h.dir);
+    fastenersGroup.add(nut);
+    fastenerItems.push({ mesh: nut, kind: 'center-nut', side: h.side, xFixed: h.x, dir: h.dir, rBase: 1.2 });
+  }
+  for (const h of END_HOLES) {
+    const bolt = createM2Bolt();
+    orientToDir(bolt, h.dir);
+    fastenersGroup.add(bolt);
+    fastenerItems.push({ mesh: bolt, kind: 'end-bolt', side: h.side, d: h.d, dir: h.dir, rBase: 11.0 });
+
+    const nut = createM2HexNut();
+    orientToDir(nut, h.dir);
+    fastenersGroup.add(nut);
+    fastenerItems.push({ mesh: nut, kind: 'end-nut', side: h.side, d: h.d, dir: h.dir, rBase: 1.2 });
+  }
+}
+
+// --- State & Layout Update ---
+let explodePct = 0;
+let tubeLenMm = 200; // 20.0 cm per carbon tube (40 mm hub + 2*200 mm tubes = 440 mm shoulder-to-shoulder, 531 mm tip-to-tip)
+
+function rebuildTubes() {
+  if (rightTubeMesh) { rightTubeGroup.remove(rightTubeMesh); rightTubeMesh.geometry.dispose(); }
+  if (leftTubeMesh) { leftTubeGroup.remove(leftTubeMesh); leftTubeMesh.geometry.dispose(); }
+
+  // Right tube local X runs 0 -> +tubeLenMm (mounted at X = +20 mm)
+  const rightHoles = [
+    ...CENTER_HOLES.filter(h => h.side === +1).map(h => ({ localX: h.x - 20, dir: h.dir })),
+    ...END_HOLES.filter(h => h.side === +1).map(h => ({ localX: tubeLenMm - h.d, dir: h.dir })),
+  ];
+  // Left tube local X runs -tubeLenMm -> 0 (mounted at X = -20 mm)
+  const leftHoles = [
+    ...CENTER_HOLES.filter(h => h.side === -1).map(h => ({ localX: h.x + 20, dir: h.dir })),
+    ...END_HOLES.filter(h => h.side === -1).map(h => ({ localX: -(tubeLenMm - h.d), dir: h.dir })),
+  ];
+
+  rightTubeMesh = createDrilledCarbonTube(tubeLenMm, +1, rightHoles);
+  leftTubeMesh  = createDrilledCarbonTube(tubeLenMm, -1, leftHoles);
+  rightTubeGroup.add(rightTubeMesh);
+  leftTubeGroup.add(leftTubeMesh);
+}
+
+function updateLayout() {
+  const t = explodePct / 100;
+  const tubeExplode = t * 90;
+  const endExplode  = t * 215;
+  const boltRadial  = t * 34;
+  const nutRadial   = t * 30;
+
+  // Carbon tubes seat at |X| = 20 mm
+  rightTubeGroup.position.x =  20 + tubeExplode;
+  leftTubeGroup.position.x  = -20 - tubeExplode;
+
+  // Bar ends seat at |X| = 20 + tubeLenMm
+  const endX = 20 + tubeLenMm;
+  rightEndGroup.position.x =  endX + endExplode;
+  leftEndGroup.position.x  = -endX - endExplode;
+
+  // Fasteners
+  for (const item of fastenerItems) {
+    if (item.kind === 'center-bolt') {
+      const r = item.rBase + boltRadial;
+      item.mesh.position.set(item.xFixed + item.side * tubeExplode * 0.45, item.dir.y * r, item.dir.z * r);
+    } else if (item.kind === 'center-nut') {
+      const r = item.rBase - nutRadial;
+      item.mesh.position.set(item.xFixed, item.dir.y * r, item.dir.z * r);
+    } else if (item.kind === 'end-bolt') {
+      const xBase = item.side * (endX - item.d) + item.side * (tubeExplode + (endExplode - tubeExplode) * 0.55);
+      const r = item.rBase + boltRadial;
+      item.mesh.position.set(xBase, item.dir.y * r, item.dir.z * r);
+    } else if (item.kind === 'end-nut') {
+      const xBase = item.side * (endX - item.d) + item.side * endExplode;
+      const r = item.rBase - nutRadial;
+      item.mesh.position.set(xBase, item.dir.y * r, item.dir.z * r);
+    }
+  }
+}
+
+// --- Load STEP Models via occt-import-js ---
+async function init() {
+  try {
+    setProgress(10, 'Initializing OpenCASCADE WASM STEP engine…');
+    const occt = await occtimportjs();
+
+    setProgress(25, 'Downloading bar center piece STEP (2.1 MB)…');
+    const centerBytes = await fetchStepBytes(CENTER_REL);
+    setProgress(45, 'Tessellating bar center piece…');
+    const centerRes = occt.ReadStepFile(centerBytes, { linearUnit: 'millimeter', linearDeflection: 0.15, angularDeflection: 0.35 });
+    const centerModel = buildGroupFromOcct(centerRes, () => matTitanium);
+    centerGroup.add(centerModel);
+
+    setProgress(60, 'Downloading bar end STEP (17 MB)…');
+    const endBytes = await fetchStepBytes(END_REL);
+    setProgress(82, 'Tessellating bar end & knob (this takes a few seconds)…');
+    const endRes = occt.ReadStepFile(endBytes, { linearUnit: 'millimeter', linearDeflection: 0.2, angularDeflection: 0.4 });
+
+    const rightEndModel = buildGroupFromOcct(endRes, (name) =>
+      name.toLowerCase().includes('knob') ? matKnobRight : matBarEnd
+    );
+    rightEndGroup.add(rightEndModel);
+
+    // Clone for left side (180° around Z keeps +Z horn & Hole 1 pointing UP!)
+    const leftEndModel = buildGroupFromOcct(endRes, (name) =>
+      name.toLowerCase().includes('knob') ? matKnobLeft : matBarEnd
+    );
+    leftEndModel.rotation.z = Math.PI;
+    leftEndGroup.add(leftEndModel);
+
+    setProgress(95, 'Assembling carbon tubes & 12× M2 fasteners…');
+    rebuildTubes();
+    buildFasteners();
+    updateLayout();
+
+    setProgress(100, 'Ready!');
+    setTimeout(() => loaderEl.classList.add('hidden'), 250);
+  } catch (err) {
+    console.error(err);
+    statusEl.textContent = 'Failed to load STEP models: ' + err.message;
+    statusEl.style.color = '#f87171';
+  }
+}
+
+// --- UI Bindings ---
+const explodeSlider = document.getElementById('explode');
+const explodeVal = document.getElementById('explode-val');
+const btnAssembled = document.getElementById('btn-assembled');
+const btnExploded = document.getElementById('btn-exploded');
+
+function setExplode(v) {
+  explodePct = v;
+  explodeSlider.value = v;
+  explodeVal.textContent = v + '%';
+  btnAssembled.classList.toggle('active', v === 0);
+  btnExploded.classList.toggle('active', v === 100);
+  updateLayout();
+}
+explodeSlider.addEventListener('input', (e) => setExplode(+e.target.value));
+btnAssembled.addEventListener('click', () => setExplode(0));
+btnExploded.addEventListener('click', () => setExplode(100));
+
+const tubeLenSlider = document.getElementById('tube-len');
+const tubeLenVal = document.getElementById('tube-len-val');
+const totalLenVal = document.getElementById('total-len-val');
+tubeLenSlider.addEventListener('input', (e) => {
+  tubeLenMm = +e.target.value;
+  tubeLenVal.textContent = (tubeLenMm / 10).toFixed(1) + ' cm';
+  const tipToTip = 40 + 2 * tubeLenMm + 2 * 45.5;
+  totalLenVal.textContent = (tipToTip / 10).toFixed(1) + ' cm';
+  rebuildTubes();
+  updateLayout();
+});
+
+const alphaSlider = document.getElementById('tube-alpha');
+const alphaVal = document.getElementById('tube-alpha-val');
+alphaSlider.addEventListener('input', (e) => {
+  const v = +e.target.value;
+  alphaVal.textContent = v + '%';
+  matCarbon.opacity = v / 100;
+  matCarbon.depthWrite = v >= 99;
+});
+
+document.getElementById('vis-center').addEventListener('change', (e) => centerGroup.visible = e.target.checked);
+document.getElementById('vis-tubes').addEventListener('change', (e) => {
+  rightTubeGroup.visible = leftTubeGroup.visible = e.target.checked;
+});
+document.getElementById('vis-ends').addEventListener('change', (e) => {
+  rightEndGroup.visible = leftEndGroup.visible = e.target.checked;
+});
+document.getElementById('vis-bolts').addEventListener('change', (e) => fastenersGroup.visible = e.target.checked);
+
+// Clipping planes
+const clipRow = document.getElementById('clip-row');
+const clipSlider = document.getElementById('clip-pos');
+const clipVal = document.getElementById('clip-val');
+function applyClip() {
+  const offset = +clipSlider.value;
+  clipVal.textContent = offset + ' mm';
+  if (activeClipAxis === 'none') {
+    for (const m of allMaterials) m.clippingPlanes = [];
+    clipRow.style.display = 'none';
+    clipSlider.style.display = 'none';
+    return;
+  }
+  if (activeClipAxis === 'x') clipPlane.set(new THREE.Vector3(-1, 0, 0), offset);
+  if (activeClipAxis === 'y') clipPlane.set(new THREE.Vector3(0, -1, 0), offset);
+  if (activeClipAxis === 'z') clipPlane.set(new THREE.Vector3(0, 0, -1), offset);
+  for (const m of allMaterials) m.clippingPlanes = [clipPlane];
+  clipRow.style.display = 'flex';
+  clipSlider.style.display = 'block';
+}
+document.querySelectorAll('.clip-btn').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.clip-btn').forEach((b) => b.classList.remove('active'));
+    btn.classList.add('active');
+    activeClipAxis = btn.dataset.axis;
+    clipSlider.min = activeClipAxis === 'x' ? -300 : -40;
+    clipSlider.max = activeClipAxis === 'x' ? 300 : 60;
+    clipSlider.value = 0;
+    applyClip();
+  });
+});
+clipSlider.addEventListener('input', applyClip);
+
+// Camera presets
+document.querySelectorAll('.cam-btn').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const v = btn.dataset.view;
+    controls.target.set(0, 0, 10);
+    if (v === 'iso')   camera.position.set(220, -460, 220);
+    if (v === 'front') camera.position.set(0, -560, 15);
+    if (v === 'top')   camera.position.set(0, -1, 580);
+    if (v === 'side')  camera.position.set(580, 0, 15);
+    controls.update();
+  });
+});
+
+window.addEventListener('resize', () => {
+  camera.aspect = window.innerWidth / window.innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(window.innerWidth, window.innerHeight);
+});
+
+function animate() {
+  requestAnimationFrame(animate);
+  controls.update();
+  renderer.render(scene, camera);
+}
+animate();
+init();
+</script>
+</body>
+</html>
