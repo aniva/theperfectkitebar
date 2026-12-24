@@ -7,7 +7,7 @@
 <style>
   :root {
     --bg: #11151d;
-    --panel: rgba(18, 22, 30, 0.86);
+    --panel: rgba(18, 22, 30, 0.88);
     --border: rgba(255, 255, 255, 0.11);
     --text: #eef2f8;
     --muted: #8b95a7;
@@ -56,35 +56,71 @@
   }
   #panel-toggle:hover { background: rgba(30, 38, 52, 0.94); border-color: rgba(255,255,255,0.24); }
   #panel {
-    position: fixed; top: 56px; right: 14px; z-index: 15; width: 276px; max-height: calc(100vh - 70px);
+    position: fixed; top: 56px; right: 14px; z-index: 15; width: 290px; max-height: calc(100vh - 70px);
     overflow-y: auto; background: var(--panel); border: 1px solid var(--border); border-radius: 12px;
-    padding: 14px; backdrop-filter: blur(14px); display: flex; flex-direction: column; gap: 13px;
+    padding: 12px 14px 14px; backdrop-filter: blur(14px); display: flex; flex-direction: column; gap: 12px;
     transition: transform 0.25s ease, opacity 0.2s ease;
   }
   #panel.collapsed { opacity: 0; pointer-events: none; transform: translateY(-10px); }
+
+  /* Tabs */
+  .tabs {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 4px;
+    background: rgba(255,255,255,0.05); border: 1px solid var(--border); border-radius: 9px; padding: 3px;
+  }
+  .tab-btn {
+    border: none; background: transparent; color: var(--muted); font-weight: 600; font-size: 12px;
+    padding: 6px 8px; border-radius: 6px; cursor: pointer; transition: 0.15s;
+  }
+  .tab-btn:hover { color: var(--text); background: rgba(255,255,255,0.05); }
+  .tab-btn.active { background: var(--accent-dim); color: #bae6fd; box-shadow: inset 0 0 0 1px rgba(56,189,248,0.45); }
+  .tab-pane { display: none; flex-direction: column; gap: 12px; }
+  .tab-pane.active { display: flex; }
+
   .section { display: flex; flex-direction: column; gap: 8px; }
   .section-title { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
   .row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
   .val { font-variant-numeric: tabular-nums; color: var(--accent); font-weight: 600; font-size: 12px; }
   input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; }
   .btn-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
+  .btn-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; }
   .btn-grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
-  .swatch-row { display: flex; align-items: center; gap: 6px; }
-  .swatch {
-    width: 18px; height: 18px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.2);
-    cursor: pointer; padding: 0; transition: transform 0.12s, border-color 0.12s;
-  }
-  .swatch:hover { transform: scale(1.12); }
-  .swatch.active { border-color: var(--accent); transform: scale(1.12); }
   button {
     background: rgba(255,255,255,0.06); color: var(--text); border: 1px solid var(--border);
     border-radius: 7px; padding: 6px 8px; font-size: 12px; cursor: pointer; transition: 0.15s;
   }
   button:hover { background: rgba(255,255,255,0.13); border-color: rgba(255,255,255,0.24); }
   button.active { background: var(--accent-dim); border-color: var(--accent); color: #bae6fd; }
+  button:disabled { opacity: 0.35; cursor: default; }
   label.toggle { display: flex; align-items: center; justify-content: space-between; cursor: pointer; padding: 2px 0; }
   label.toggle input { accent-color: var(--accent); width: 15px; height: 15px; cursor: pointer; }
   .divider { height: 1px; background: var(--border); }
+
+  /* Selection card */
+  .sel-card {
+    background: rgba(56, 189, 248, 0.08); border: 1px solid rgba(56, 189, 248, 0.25);
+    border-radius: 9px; padding: 9px 10px; display: flex; flex-direction: column; gap: 7px;
+  }
+  .sel-card.empty { background: rgba(255,255,255,0.03); border-color: var(--border); }
+  .sel-name { font-weight: 600; font-size: 12.5px; color: var(--text); }
+  .sel-meta { font-size: 11px; color: var(--muted); }
+
+  /* Swatches */
+  .swatch-row { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+  .swatch {
+    width: 18px; height: 18px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.22);
+    cursor: pointer; padding: 0; transition: transform 0.12s, border-color 0.12s;
+  }
+  .swatch:hover { transform: scale(1.12); }
+  .swatch.active { border-color: var(--accent); transform: scale(1.15); box-shadow: 0 0 0 2px rgba(56,189,248,0.3); }
+
+  /* Build summary box */
+  .summary-box {
+    background: rgba(255,255,255,0.04); border: 1px solid var(--border);
+    border-radius: 9px; padding: 9px 10px; display: flex; flex-direction: column; gap: 5px;
+    font-size: 12px;
+  }
+
   .hint { position: fixed; bottom: 12px; left: 14px; z-index: 10; font-size: 11px; color: var(--muted); background: var(--panel); border: 1px solid var(--border); padding: 6px 10px; border-radius: 8px; backdrop-filter: blur(8px); }
 
   /* Mobile / small screens: compact header + bottom sheet drawer */
@@ -95,8 +131,8 @@
     #panel-toggle { top: 10px; right: 10px; padding: 7px 11px; }
     #panel {
       top: auto; bottom: 0; left: 0; right: 0; width: 100%;
-      max-height: 52vh; border-radius: 16px 16px 0 0; border-bottom: none;
-      padding: 14px 16px 20px;
+      max-height: 54vh; border-radius: 16px 16px 0 0; border-bottom: none;
+      padding: 12px 16px 20px;
     }
     #panel.collapsed { transform: translateY(100%); }
     .hint { display: none; }
@@ -118,92 +154,194 @@
   <p>Live High-Detail STEP Assembly • OD 22 / ID 20 mm Drilled Carbon Tubes • 14 / 28 / 42 mm</p>
 </div>
 
-<button id="panel-toggle" aria-expanded="true">⚙ Controls</button>
+<button id="panel-toggle" aria-expanded="true">✕ Controls</button>
 
 <div id="panel">
-  <div class="section">
-    <div class="section-title">Exploded View</div>
-    <div class="row"><span>Explosion</span><span class="val" id="explode-val">0%</span></div>
-    <input type="range" id="explode" min="0" max="100" value="0" />
-    <div class="btn-grid">
-      <button id="btn-assembled" class="active">Assembled</button>
-      <button id="btn-exploded">Exploded</button>
-    </div>
+  <div class="tabs">
+    <button class="tab-btn active" data-tab="inspect">Inspect</button>
+    <button class="tab-btn" data-tab="build">Build</button>
   </div>
 
-  <div class="divider"></div>
-
-  <div class="section">
-    <div class="section-title">Bar Geometry</div>
-    <div class="row"><span>Each Carbon Tube</span><span class="val" id="tube-len-val">20.0 cm</span></div>
-    <input type="range" id="tube-len" min="160" max="270" step="5" value="200" />
-    <div class="row"><span>Total Bar (tip-to-tip)</span><span class="val" id="total-len-val">53.1 cm</span></div>
-    <div class="row"><span>Heat-Shrink Opacity</span><span class="val" id="grip-alpha-val">100%</span></div>
-    <input type="range" id="grip-alpha" min="0" max="100" value="100" />
-    <div class="row">
-      <span>Grip Color</span>
-      <div class="swatch-row">
-        <button class="swatch active" data-grip="black"  style="background:#262930;" title="Black"></button>
-        <button class="swatch"        data-grip="red"    style="background:#e04f4f;" title="Red"></button>
-        <button class="swatch"        data-grip="blue"   style="background:#4b7ec2;" title="Blue"></button>
-        <button class="swatch"        data-grip="yellow" style="background:#eab839;" title="Yellow"></button>
-        <button class="swatch"        data-grip="green"  style="background:#3a9d78;" title="Green"></button>
+  <!-- ================= TAB 1: INSPECT (Rendering & CAD Inspection) ================= -->
+  <div class="tab-pane active" id="tab-inspect">
+    <div class="sel-card empty" id="sel-card">
+      <div class="sel-name" id="sel-name">Click any part to select</div>
+      <div class="sel-meta" id="sel-meta">Select a component in 3D to focus, isolate, or hide it</div>
+      <div class="btn-grid-3">
+        <button id="btn-sel-focus" disabled>Focus</button>
+        <button id="btn-sel-isolate" disabled>Isolate</button>
+        <button id="btn-sel-hide" disabled>Hide</button>
       </div>
     </div>
-    <div class="row"><span>Carbon Tube Opacity</span><span class="val" id="tube-alpha-val">100%</span></div>
-    <input type="range" id="tube-alpha" min="15" max="100" value="100" />
+
+    <div class="section">
+      <div class="section-title">Exploded View</div>
+      <div class="row"><span>Explosion</span><span class="val" id="explode-val">0%</span></div>
+      <input type="range" id="explode" min="0" max="100" value="0" />
+      <div class="btn-grid">
+        <button id="btn-assembled" class="active">Assembled</button>
+        <button id="btn-exploded">Exploded</button>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="section">
+      <div class="section-title">Shading & X-Ray</div>
+      <div class="btn-grid">
+        <button id="btn-shade-real" class="active">Realistic</button>
+        <button id="btn-shade-cad">CAD Inspect</button>
+      </div>
+      <div class="row"><span>Heat-Shrink Opacity</span><span class="val" id="grip-alpha-val">100%</span></div>
+      <input type="range" id="grip-alpha" min="0" max="100" value="100" />
+      <div class="row"><span>Carbon Tube Opacity</span><span class="val" id="tube-alpha-val">100%</span></div>
+      <input type="range" id="tube-alpha" min="15" max="100" value="100" />
+      <label class="toggle"><span>CAD Crease Edges</span><input type="checkbox" id="vis-edges" checked /></label>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="section">
+      <div class="row">
+        <span class="section-title">Visible Parts</span>
+        <button id="btn-show-all" style="padding:3px 7px; font-size:11px;">Show All</button>
+      </div>
+      <label class="toggle"><span>Center Piece (Ti SLM)</span><input type="checkbox" id="vis-center" checked /></label>
+      <label class="toggle"><span>Heat-Shrink Grip (1.5 mm)</span><input type="checkbox" id="vis-grip" checked /></label>
+      <label class="toggle"><span>Carbon Tubes (22/20 mm)</span><input type="checkbox" id="vis-tubes" checked /></label>
+      <label class="toggle"><span>Bar Ends (PA12 SLS)</span><input type="checkbox" id="vis-ends" checked /></label>
+      <label class="toggle"><span>End Knobs (PA12 SLS)</span><input type="checkbox" id="vis-knobs" checked /></label>
+      <label class="toggle"><span>M2 Bolts & Hex Nuts (12×)</span><input type="checkbox" id="vis-bolts" checked /></label>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="section">
+      <div class="section-title">Cross-Section Clip</div>
+      <div class="btn-grid-4">
+        <button class="clip-btn active" data-axis="none">Off</button>
+        <button class="clip-btn" data-axis="x">YZ</button>
+        <button class="clip-btn" data-axis="y">XZ</button>
+        <button class="clip-btn" data-axis="z">XY</button>
+      </div>
+      <div class="row" id="clip-row" style="display:none;">
+        <span>Slice Offset</span><span class="val" id="clip-val">0 mm</span>
+      </div>
+      <input type="range" id="clip-pos" min="-280" max="280" value="0" style="display:none;" />
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="section">
+      <div class="section-title">Camera</div>
+      <div class="btn-grid-4">
+        <button class="cam-btn" data-view="iso">Iso</button>
+        <button class="cam-btn" data-view="front">Front</button>
+        <button class="cam-btn" data-view="top">Top</button>
+        <button class="cam-btn" data-view="side">Side</button>
+      </div>
+    </div>
   </div>
 
-  <div class="divider"></div>
-
-  <div class="section">
-    <div class="section-title">Parts & Shading</div>
-    <div class="btn-grid">
-      <button id="btn-shade-real" class="active">Realistic</button>
-      <button id="btn-shade-cad">CAD Inspect</button>
+  <!-- ================= TAB 2: BUILD (Physical Bar Configurator) ================= -->
+  <div class="tab-pane" id="tab-build">
+    <div class="section">
+      <div class="section-title">Carbon Tube Length</div>
+      <div class="row"><span>Each Carbon Tube</span><span class="val" id="tube-len-val">20.0 cm</span></div>
+      <input type="range" id="tube-len" min="160" max="270" step="5" value="200" />
     </div>
-    <label class="toggle"><span>Center Piece (Ti SLM)</span><input type="checkbox" id="vis-center" checked /></label>
-    <label class="toggle"><span>Heat-Shrink Grip (1.5 mm)</span><input type="checkbox" id="vis-grip" checked /></label>
-    <label class="toggle"><span>Carbon Tubes (22/20 mm)</span><input type="checkbox" id="vis-tubes" checked /></label>
-    <label class="toggle"><span>Bar Ends & Knobs (SLS)</span><input type="checkbox" id="vis-ends" checked /></label>
-    <label class="toggle"><span>M2 Bolts & Hex Nuts (12×)</span><input type="checkbox" id="vis-bolts" checked /></label>
-    <label class="toggle"><span>CAD Crease Edges</span><input type="checkbox" id="vis-edges" checked /></label>
-  </div>
 
-  <div class="divider"></div>
+    <div class="divider"></div>
 
-  <div class="section">
-    <div class="section-title">Cross-Section Clip</div>
-    <div class="btn-grid-4">
-      <button class="clip-btn active" data-axis="none">Off</button>
-      <button class="clip-btn" data-axis="x">YZ</button>
-      <button class="clip-btn" data-axis="y">XZ</button>
-      <button class="clip-btn" data-axis="z">XY</button>
+    <div class="section">
+      <div class="section-title">Left Side (−X)</div>
+      <div class="row">
+        <span>Bar End</span>
+        <div class="swatch-row" data-target="end-left">
+          <button class="swatch active" data-color="black"  style="background:#181c22;" title="Black"></button>
+          <button class="swatch"        data-color="white"  style="background:#eef1f5;" title="White"></button>
+          <button class="swatch"        data-color="red"    style="background:#dc2626;" title="Red"></button>
+          <button class="swatch"        data-color="blue"   style="background:#0284c7;" title="Blue"></button>
+          <button class="swatch"        data-color="yellow" style="background:#eab308;" title="Yellow"></button>
+          <button class="swatch"        data-color="green"  style="background:#16a34a;" title="Green"></button>
+        </div>
+      </div>
+      <div class="row">
+        <span>End Knob</span>
+        <div class="swatch-row" data-target="knob-left">
+          <button class="swatch active" data-color="black"  style="background:#111419;" title="Black"></button>
+          <button class="swatch"        data-color="white"  style="background:#eef1f5;" title="White"></button>
+          <button class="swatch"        data-color="red"    style="background:#e11d48;" title="Red"></button>
+          <button class="swatch"        data-color="blue"   style="background:#0ea5e9;" title="Blue"></button>
+          <button class="swatch"        data-color="yellow" style="background:#facc15;" title="Yellow"></button>
+          <button class="swatch"        data-color="green"  style="background:#22c55e;" title="Green"></button>
+        </div>
+      </div>
+      <div class="row">
+        <span>Heat-Shrink Grip</span>
+        <div class="swatch-row" data-target="grip-left">
+          <button class="swatch active" data-color="black"  style="background:#262930;" title="Black"></button>
+          <button class="swatch"        data-color="red"    style="background:#e04f4f;" title="Red"></button>
+          <button class="swatch"        data-color="blue"   style="background:#4b7ec2;" title="Blue"></button>
+          <button class="swatch"        data-color="yellow" style="background:#eab839;" title="Yellow"></button>
+          <button class="swatch"        data-color="green"  style="background:#3a9d78;" title="Green"></button>
+        </div>
+      </div>
     </div>
-    <div class="row" id="clip-row" style="display:none;">
-      <span>Slice Offset</span><span class="val" id="clip-val">0 mm</span>
-    </div>
-    <input type="range" id="clip-pos" min="-280" max="280" value="0" style="display:none;" />
-  </div>
 
-  <div class="divider"></div>
+    <div class="divider"></div>
 
-  <div class="section">
-    <div class="section-title">Camera</div>
-    <div class="btn-grid-4">
-      <button class="cam-btn" data-view="iso">Iso</button>
-      <button class="cam-btn" data-view="front">Front</button>
-      <button class="cam-btn" data-view="top">Top</button>
-      <button class="cam-btn" data-view="side">Side</button>
+    <div class="section">
+      <div class="section-title">Right Side (+X)</div>
+      <div class="row">
+        <span>Bar End</span>
+        <div class="swatch-row" data-target="end-right">
+          <button class="swatch"        data-color="black"  style="background:#181c22;" title="Black"></button>
+          <button class="swatch active" data-color="white"  style="background:#eef1f5;" title="White"></button>
+          <button class="swatch"        data-color="red"    style="background:#dc2626;" title="Red"></button>
+          <button class="swatch"        data-color="blue"   style="background:#0284c7;" title="Blue"></button>
+          <button class="swatch"        data-color="yellow" style="background:#eab308;" title="Yellow"></button>
+          <button class="swatch"        data-color="green"  style="background:#16a34a;" title="Green"></button>
+        </div>
+      </div>
+      <div class="row">
+        <span>End Knob</span>
+        <div class="swatch-row" data-target="knob-right">
+          <button class="swatch"        data-color="black"  style="background:#111419;" title="Black"></button>
+          <button class="swatch active" data-color="white"  style="background:#eef1f5;" title="White"></button>
+          <button class="swatch"        data-color="red"    style="background:#e11d48;" title="Red"></button>
+          <button class="swatch"        data-color="blue"   style="background:#0ea5e9;" title="Blue"></button>
+          <button class="swatch"        data-color="yellow" style="background:#facc15;" title="Yellow"></button>
+          <button class="swatch"        data-color="green"  style="background:#22c55e;" title="Green"></button>
+        </div>
+      </div>
+      <div class="row">
+        <span>Heat-Shrink Grip</span>
+        <div class="swatch-row" data-target="grip-right">
+          <button class="swatch active" data-color="black"  style="background:#262930;" title="Black"></button>
+          <button class="swatch"        data-color="red"    style="background:#e04f4f;" title="Red"></button>
+          <button class="swatch"        data-color="blue"   style="background:#4b7ec2;" title="Blue"></button>
+          <button class="swatch"        data-color="yellow" style="background:#eab839;" title="Yellow"></button>
+          <button class="swatch"        data-color="green"  style="background:#3a9d78;" title="Green"></button>
+        </div>
+      </div>
     </div>
-    <div class="btn-grid">
-      <button class="cam-btn" data-view="center">Zoom Center</button>
-      <button class="cam-btn" data-view="barend">Zoom Bar End</button>
+
+    <div class="divider"></div>
+
+    <div class="section">
+      <div class="section-title">Build Summary</div>
+      <div class="summary-box">
+        <div class="row"><span>Tube-End to Tube-End</span><span class="val" id="sum-shoulder">44.0 cm</span></div>
+        <div class="row"><span>Total Bar (tip-to-tip)</span><span class="val" id="sum-total">53.1 cm</span></div>
+        <div class="row"><span>Sleeve Clear Gap</span><span class="val" id="sum-gap">45 mm</span></div>
+        <div class="row"><span>Est. Hardware Weight</span><span class="val" id="sum-weight">~209 g</span></div>
+      </div>
     </div>
   </div>
 </div>
 
-<div class="hint">Left-drag: Rotate • Right-drag: Pan • Scroll: Zoom</div>
+<div class="hint">Click part: Select • Left-drag: Rotate • Right-drag: Pan • Scroll: Zoom</div>
 
 <script src="https://cdn.jsdelivr.net/npm/occt-import-js@0.0.23/dist/occt-import-js.js"></script>
 <script type="module">
@@ -295,7 +433,7 @@ scene.add(grid);
 const clipPlane = new THREE.Plane(new THREE.Vector3(0, -1, 0), 0);
 let activeClipAxis = 'none';
 
-// --- High-Res 2x2 Twill Carbon Fiber Texture (Color + Bump) ---
+// --- High-Res 2x2 Twill Carbon Fiber Texture ---
 function makeCarbonTextures() {
   const size = 256;
   const col = document.createElement('canvas');
@@ -310,7 +448,7 @@ function makeCarbonTextures() {
   bCtx.fillStyle = '#404040';
   bCtx.fillRect(0, 0, size, size);
 
-  const cell = 32; // 8 cells across 256px
+  const cell = 32;
   for (let row = 0; row < 8; row++) {
     for (let k = 0; k < 8; k++) {
       const x = k * cell;
@@ -318,32 +456,18 @@ function makeCarbonTextures() {
       const isWarp = ((k + row) % 4) < 2;
       if (isWarp) {
         const g = cCtx.createLinearGradient(x, y, x + cell, y);
-        g.addColorStop(0.0, '#07090c');
-        g.addColorStop(0.5, '#171b22');
-        g.addColorStop(1.0, '#07090c');
-        cCtx.fillStyle = g;
-        cCtx.fillRect(x + 1, y + 1, cell - 2, cell - 2);
-
+        g.addColorStop(0.0, '#07090c'); g.addColorStop(0.5, '#171b22'); g.addColorStop(1.0, '#07090c');
+        cCtx.fillStyle = g; cCtx.fillRect(x + 1, y + 1, cell - 2, cell - 2);
         const bg = bCtx.createLinearGradient(x, y, x + cell, y);
-        bg.addColorStop(0.0, '#505050');
-        bg.addColorStop(0.5, '#e0e0e0');
-        bg.addColorStop(1.0, '#505050');
-        bCtx.fillStyle = bg;
-        bCtx.fillRect(x + 1, y + 1, cell - 2, cell - 2);
+        bg.addColorStop(0.0, '#505050'); bg.addColorStop(0.5, '#e0e0e0'); bg.addColorStop(1.0, '#505050');
+        bCtx.fillStyle = bg; bCtx.fillRect(x + 1, y + 1, cell - 2, cell - 2);
       } else {
         const g = cCtx.createLinearGradient(x, y, x, y + cell);
-        g.addColorStop(0.0, '#050608');
-        g.addColorStop(0.5, '#12151b');
-        g.addColorStop(1.0, '#050608');
-        cCtx.fillStyle = g;
-        cCtx.fillRect(x + 1, y + 1, cell - 2, cell - 2);
-
+        g.addColorStop(0.0, '#050608'); g.addColorStop(0.5, '#12151b'); g.addColorStop(1.0, '#050608');
+        cCtx.fillStyle = g; cCtx.fillRect(x + 1, y + 1, cell - 2, cell - 2);
         const bg = bCtx.createLinearGradient(x, y, x, y + cell);
-        bg.addColorStop(0.0, '#404040');
-        bg.addColorStop(0.5, '#b8b8b8');
-        bg.addColorStop(1.0, '#404040');
-        bCtx.fillStyle = bg;
-        bCtx.fillRect(x + 1, y + 1, cell - 2, cell - 2);
+        bg.addColorStop(0.0, '#404040'); bg.addColorStop(0.5, '#b8b8b8'); bg.addColorStop(1.0, '#404040');
+        bCtx.fillStyle = bg; bCtx.fillRect(x + 1, y + 1, cell - 2, cell - 2);
       }
     }
   }
@@ -359,13 +483,21 @@ function makeCarbonTextures() {
 }
 const carbonTex = makeCarbonTextures();
 
-// --- X-Pattern Textured Heat-Shrink Grip (Color + Bump + Roughness) ---
+// --- X-Pattern Textured Heat-Shrink Grip (Independent Left / Right) ---
 const GRIP_PALETTES = {
   black:  { base: '#2c3037', rib: '#14171c' },
   red:    { base: '#e85d5d', rib: '#b82a2a' },
   blue:   { base: '#5584c4', rib: '#234478' },
   yellow: { base: '#f5d24e', rib: '#c99b18' },
   green:  { base: '#48a885', rib: '#1d6b50' },
+};
+const PART_COLORS = {
+  black:  0x181c22,
+  white:  0xeef1f5,
+  red:    0xdc2626,
+  blue:   0x0284c7,
+  yellow: 0xeab308,
+  green:  0x16a34a,
 };
 
 function makeGripTextures(colorKey = 'black') {
@@ -380,12 +512,10 @@ function makeGripTextures(colorKey = 'black') {
   const bCtx = bmp.getContext('2d');
   const rCtx = rgh.getContext('2d');
 
-  // Matte velvety base
   cCtx.fillStyle = pal.base; cCtx.fillRect(0, 0, size, size);
   bCtx.fillStyle = '#505050'; bCtx.fillRect(0, 0, size, size);
-  rCtx.fillStyle = '#e8e8e8'; rCtx.fillRect(0, 0, size, size); // high roughness (~0.91)
+  rCtx.fillStyle = '#e8e8e8'; rCtx.fillRect(0, 0, size, size);
 
-  // Raised satin X-lattice ribs (tile seamlessly across 256x256)
   const drawRibs = (ctx, stroke, width) => {
     ctx.strokeStyle = stroke;
     ctx.lineWidth = width;
@@ -398,7 +528,7 @@ function makeGripTextures(colorKey = 'black') {
   };
   drawRibs(cCtx, pal.rib, 13);
   drawRibs(bCtx, '#f0f0f0', 13);
-  drawRibs(rCtx, '#6c6c6c', 13); // smoother satin rib (~0.42 roughness)
+  drawRibs(rCtx, '#6c6c6c', 13);
 
   const map = new THREE.CanvasTexture(col);
   const bump = new THREE.CanvasTexture(bmp);
@@ -411,27 +541,28 @@ function makeGripTextures(colorKey = 'black') {
   }
   return { map, bump, rough };
 }
-let gripTex = makeGripTextures('black');
+let gripTexLeft  = makeGripTextures('black');
+let gripTexRight = makeGripTextures('black');
 
-// --- Physical PBR Materials ---
+// --- Physical PBR Materials (Per-Side Independent!) ---
 const matTitanium = new THREE.MeshPhysicalMaterial({
   color: 0xc2cbd6, metalness: 0.88, roughness: 0.26, clearcoat: 0.12, clearcoatRoughness: 0.3,
   side: THREE.DoubleSide
 });
-const matBarEndBlack = new THREE.MeshPhysicalMaterial({
-  color: 0x181c22, metalness: 0.06, roughness: 0.58, sheen: 0.2, sheenColor: new THREE.Color(0x334155),
+const matBarEndLeft = new THREE.MeshPhysicalMaterial({
+  color: PART_COLORS.black, metalness: 0.06, roughness: 0.56, sheen: 0.2, sheenColor: new THREE.Color(0x334155),
   side: THREE.DoubleSide
 });
-const matBarEndWhite = new THREE.MeshPhysicalMaterial({
-  color: 0xeef1f5, metalness: 0.04, roughness: 0.48, clearcoat: 0.15, clearcoatRoughness: 0.35,
-  side: THREE.DoubleSide
-});
-const matKnobRight = new THREE.MeshPhysicalMaterial({
-  color: 0xdbe1e8, metalness: 0.05, roughness: 0.38, clearcoat: 0.25, clearcoatRoughness: 0.28,
+const matBarEndRight = new THREE.MeshPhysicalMaterial({
+  color: PART_COLORS.white, metalness: 0.04, roughness: 0.48, clearcoat: 0.15, clearcoatRoughness: 0.35,
   side: THREE.DoubleSide
 });
 const matKnobLeft = new THREE.MeshPhysicalMaterial({
-  color: 0x111419, metalness: 0.08, roughness: 0.42, clearcoat: 0.25, clearcoatRoughness: 0.28,
+  color: 0x111419, metalness: 0.08, roughness: 0.40, clearcoat: 0.28, clearcoatRoughness: 0.26,
+  side: THREE.DoubleSide
+});
+const matKnobRight = new THREE.MeshPhysicalMaterial({
+  color: 0xeef1f5, metalness: 0.05, roughness: 0.38, clearcoat: 0.28, clearcoatRoughness: 0.26,
   side: THREE.DoubleSide
 });
 const matCarbon = new THREE.MeshPhysicalMaterial({
@@ -440,13 +571,14 @@ const matCarbon = new THREE.MeshPhysicalMaterial({
   clearcoat: 0.78, clearcoatRoughness: 0.16,
   transparent: true, opacity: 1.0, side: THREE.DoubleSide
 });
-const matGrip = new THREE.MeshPhysicalMaterial({
-  map: gripTex.map, bumpMap: gripTex.bump, bumpScale: 0.28, roughnessMap: gripTex.rough,
+const matGripLeft = new THREE.MeshPhysicalMaterial({
+  map: gripTexLeft.map, bumpMap: gripTexLeft.bump, bumpScale: 0.28, roughnessMap: gripTexLeft.rough,
   color: 0xffffff, metalness: 0.02, roughness: 1.0,
   transparent: true, opacity: 1.0, side: THREE.DoubleSide
 });
-const matCadGrip = new THREE.MeshPhysicalMaterial({
-  color: 0x475569, metalness: 0.05, roughness: 0.72,
+const matGripRight = new THREE.MeshPhysicalMaterial({
+  map: gripTexRight.map, bumpMap: gripTexRight.bump, bumpScale: 0.28, roughnessMap: gripTexRight.rough,
+  color: 0xffffff, metalness: 0.02, roughness: 1.0,
   transparent: true, opacity: 1.0, side: THREE.DoubleSide
 });
 const matStainless = new THREE.MeshPhysicalMaterial({
@@ -458,16 +590,18 @@ const matBrassNut = new THREE.MeshPhysicalMaterial({
 const matEdge = new THREE.LineBasicMaterial({
   color: 0x05070a, transparent: true, opacity: 0.30
 });
+
 // Shapr3D-style high-contrast CAD Inspect materials
 const matCadCenter = new THREE.MeshPhysicalMaterial({ color: 0xb8c4d4, metalness: 0.25, roughness: 0.42, side: THREE.DoubleSide });
 const matCadTube   = new THREE.MeshPhysicalMaterial({ color: 0x64748b, metalness: 0.15, roughness: 0.45, transparent: true, opacity: 1.0, side: THREE.DoubleSide });
+const matCadGrip   = new THREE.MeshPhysicalMaterial({ color: 0x475569, metalness: 0.05, roughness: 0.72, transparent: true, opacity: 1.0, side: THREE.DoubleSide });
 const matCadEndR   = new THREE.MeshPhysicalMaterial({ color: 0xd8dee9, metalness: 0.10, roughness: 0.48, side: THREE.DoubleSide });
 const matCadEndL   = new THREE.MeshPhysicalMaterial({ color: 0x94a3b8, metalness: 0.10, roughness: 0.48, side: THREE.DoubleSide });
 const matCadKnob   = new THREE.MeshPhysicalMaterial({ color: 0x38bdf8, metalness: 0.15, roughness: 0.40, side: THREE.DoubleSide });
 
 const allMaterials = [
-  matTitanium, matBarEndBlack, matBarEndWhite, matKnobRight, matKnobLeft, matCarbon, matGrip,
-  matStainless, matBrassNut, matEdge,
+  matTitanium, matBarEndLeft, matBarEndRight, matKnobLeft, matKnobRight,
+  matCarbon, matGripLeft, matGripRight, matStainless, matBrassNut, matEdge,
   matCadCenter, matCadTube, matCadGrip, matCadEndR, matCadEndL, matCadKnob
 ];
 
@@ -481,10 +615,7 @@ function makeHatchTexture() {
   ctx.strokeStyle = '#1b3147';
   ctx.lineWidth = 4;
   for (let i = -64; i < 128; i += 16) {
-    ctx.beginPath();
-    ctx.moveTo(i, 0);
-    ctx.lineTo(i + 64, 64);
-    ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(i, 0); ctx.lineTo(i + 64, 64); ctx.stroke();
   }
   const tex = new THREE.CanvasTexture(c);
   tex.colorSpace = THREE.SRGBColorSpace;
@@ -506,8 +637,7 @@ const stencilFrontMat = new THREE.MeshBasicMaterial({
   stencilFail: THREE.DecrementWrapStencilOp, stencilZFail: THREE.DecrementWrapStencilOp, stencilZPass: THREE.DecrementWrapStencilOp
 });
 const capMat = new THREE.MeshBasicMaterial({
-  map: makeHatchTexture(),
-  side: THREE.DoubleSide,
+  map: makeHatchTexture(), side: THREE.DoubleSide,
   stencilWrite: true, stencilRef: 0, stencilFunc: THREE.NotEqualStencilFunc,
   stencilFail: THREE.ReplaceStencilOp, stencilZFail: THREE.ReplaceStencilOp, stencilZPass: THREE.ReplaceStencilOp
 });
@@ -520,13 +650,9 @@ scene.add(capPlaneMesh);
 const stencilPairs = [];
 function attachStencilCap(mesh) {
   const back = new THREE.Mesh(mesh.geometry, stencilBackMat);
-  back.renderOrder = 2;
-  back.visible = false;
-  back.raycast = () => {};
+  back.renderOrder = 2; back.visible = false; back.raycast = () => {};
   const front = new THREE.Mesh(mesh.geometry, stencilFrontMat);
-  front.renderOrder = 2;
-  front.visible = false;
-  front.raycast = () => {};
+  front.renderOrder = 2; front.visible = false; front.raycast = () => {};
   mesh.add(back, front);
   stencilPairs.push({ parent: mesh, back, front });
 }
@@ -534,11 +660,18 @@ function attachStencilCap(mesh) {
 const shadeRegistry = []; // { mesh, realMat, cadMat }
 let shadingMode = 'real';
 function registerShade(mesh, realMat, cadMat) {
+  // Clone material per mesh instance only if needed for individual selection highlight
   shadeRegistry.push({ mesh, realMat, cadMat });
   mesh.material = shadingMode === 'cad' ? cadMat : realMat;
 }
 
-// --- Fetch helper (relative first, then GitHub raw fallback) ---
+const selectableMeshes = [];
+function registerSelectable(mesh, info) {
+  mesh.userData.partInfo = info;
+  selectableMeshes.push(mesh);
+}
+
+// --- Fetch helper ---
 async function fetchStepBytes(relPath) {
   const urls = ['./' + relPath, RAW_BASE + relPath];
   let lastErr;
@@ -547,9 +680,7 @@ async function fetchStepBytes(relPath) {
       const res = await fetch(url);
       if (res.ok) return new Uint8Array(await res.arrayBuffer());
       lastErr = new Error(`${url} -> HTTP ${res.status}`);
-    } catch (e) {
-      lastErr = e;
-    }
+    } catch (e) { lastErr = e; }
   }
   throw lastErr;
 }
@@ -564,7 +695,7 @@ function addCreaseEdges(mesh, thresholdDeg = 26) {
   return line;
 }
 
-function buildGroupFromOcct(result, materialFn, cadMaterialFn) {
+function buildGroupFromOcct(result, materialFn, cadMaterialFn, infoFn) {
   const group = new THREE.Group();
   for (const m of result.meshes) {
     const geom = new THREE.BufferGeometry();
@@ -574,15 +705,19 @@ function buildGroupFromOcct(result, materialFn, cadMaterialFn) {
     }
     geom.setIndex(new THREE.Uint32BufferAttribute(m.index.array, 1));
     if (!m.attributes.normal) geom.computeVertexNormals();
-    const realMat = materialFn(m.name || '');
-    const cadMat = cadMaterialFn ? cadMaterialFn(m.name || '') : realMat;
+    geom.computeBoundingBox();
+    const isKnob = geom.boundingBox && geom.boundingBox.min.x > 20;
+    const realMat = materialFn(m.name || '', isKnob);
+    const cadMat = cadMaterialFn ? cadMaterialFn(m.name || '', isKnob) : realMat;
     const mesh = new THREE.Mesh(geom, realMat);
     mesh.name = m.name || '';
+    mesh.userData.isKnob = isKnob;
     mesh.castShadow = true;
     mesh.receiveShadow = true;
     addCreaseEdges(mesh, 26);
     attachStencilCap(mesh);
     registerShade(mesh, realMat, cadMat);
+    if (infoFn) registerSelectable(mesh, infoFn(isKnob));
     group.add(mesh);
   }
   return group;
@@ -599,15 +734,15 @@ function createDrilledCarbonTube(length, side, holes) {
   hole.absarc(0, 0, 10.0, 0, Math.PI * 2, true);
   shape.holes.push(hole);
   const geom = new THREE.ExtrudeGeometry(shape, { depth: length, bevelEnabled: false, curveSegments: 128 });
-  geom.rotateY(Math.PI / 2); // X: 0 -> +length
-  if (side === -1) geom.translate(-length, 0, 0); // X: -length -> 0
+  geom.rotateY(Math.PI / 2);
+  if (side === -1) geom.translate(-length, 0, 0);
 
+  let mesh;
   try {
     let tubeBrush = new Brush(geom, matCarbon);
     tubeBrush.updateMatrixWorld();
     const drillGeom = new THREE.CylinderGeometry(1.10, 1.10, 3.0, 36);
     drillGeom.rotateX(Math.PI / 2);
-
     for (const h of holes) {
       const drillBrush = new Brush(drillGeom);
       drillBrush.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), h.dir.clone().normalize());
@@ -616,27 +751,29 @@ function createDrilledCarbonTube(length, side, holes) {
       tubeBrush = csgEvaluator.evaluate(tubeBrush, drillBrush, SUBTRACTION);
     }
     drillGeom.dispose();
-    const mesh = new THREE.Mesh(tubeBrush.geometry, matCarbon);
-    mesh.castShadow = true;
-    mesh.receiveShadow = true;
+    mesh = new THREE.Mesh(tubeBrush.geometry, matCarbon);
     addCreaseEdges(mesh, 32);
-    attachStencilCap(mesh);
-    registerShade(mesh, matCarbon, matCadTube);
-    return mesh;
   } catch (e) {
     console.warn('CSG hole drill fallback:', e);
-    const mesh = new THREE.Mesh(geom, matCarbon);
-    mesh.castShadow = true;
-    mesh.receiveShadow = true;
-    return mesh;
+    mesh = new THREE.Mesh(geom, matCarbon);
   }
+  mesh.castShadow = true;
+  mesh.receiveShadow = true;
+  attachStencilCap(mesh);
+  registerShade(mesh, matCarbon, matCadTube);
+  registerSelectable(mesh, {
+    key: side === +1 ? 'right-tube' : 'left-tube',
+    label: side === +1 ? 'Right Carbon Tube (+X)' : 'Left Carbon Tube (−X)',
+    meta: `OD 22 / ID 20 mm • ${length} mm • 6× Ø 2.2 mm holes`
+  });
+  return mesh;
 }
 
-// --- Procedural 1.5 mm X-Pattern Heat-Shrink Grip Sleeve (OD 25.0 / ID 22.0 mm, tapered ends) ---
+// --- Procedural 1.5 mm X-Pattern Heat-Shrink Grip Sleeve ---
 function createHeatShrinkGrip(length, side) {
   const rIn = 11.04;
-  const rEnd = 11.85; // smoothly contracts down to OD 23.7 mm hub & bar-end shoulders
-  const rOut = 12.50; // 1.5 mm wall over OD 22.0 mm carbon tube
+  const rEnd = 11.85;
+  const rOut = 12.50;
   const pts = [
     new THREE.Vector2(rIn,  0),
     new THREE.Vector2(rEnd, 0),
@@ -647,62 +784,51 @@ function createHeatShrinkGrip(length, side) {
     new THREE.Vector2(rIn,  0),
   ];
   const geom = new THREE.LatheGeometry(pts, 96);
-  // Assign true millimeter-scale cylindrical UVs so X-diamonds stay 1:1 (45°) at any tube length
-  // Circumference = 2 * PI * 12.5 = 78.54 mm -> tileSize = 78.54 / 4 = 19.635 mm (4 seamless tiles around)
   const tileMm = (2 * Math.PI * rOut) / 4;
   const posAttr = geom.attributes.position;
   const uvAttr = geom.attributes.uv;
   for (let i = 0; i < posAttr.count; i++) {
-    const x = posAttr.getX(i);
-    const y = posAttr.getY(i); // axial coordinate 0..length before rotation
-    const z = posAttr.getZ(i);
-    // Keep lathe's seam-clean u (0..1 around circumference) * 4 tiles, and exact axial mm / tileMm for v
-    const uOrig = uvAttr.getX(i);
-    uvAttr.setXY(i, uOrig * 4, y / tileMm);
+    uvAttr.setXY(i, uvAttr.getX(i) * 4, posAttr.getY(i) / tileMm);
   }
   uvAttr.needsUpdate = true;
+  geom.rotateZ(-Math.PI / 2);
+  if (side === -1) geom.translate(-length, 0, 0);
 
-  geom.rotateZ(-Math.PI / 2); // align lathe Y axis -> +X (0 .. +length)
-  if (side === -1) geom.translate(-length, 0, 0); // -length .. 0
-  const mesh = new THREE.Mesh(geom, matGrip);
+  const realMat = side === +1 ? matGripRight : matGripLeft;
+  const mesh = new THREE.Mesh(geom, realMat);
   mesh.castShadow = true;
   mesh.receiveShadow = true;
   attachStencilCap(mesh);
-  registerShade(mesh, matGrip, matCadGrip);
+  registerShade(mesh, realMat, matCadGrip);
+  registerSelectable(mesh, {
+    key: side === +1 ? 'right-grip' : 'left-grip',
+    label: side === +1 ? 'Right Heat-Shrink Grip (+X)' : 'Left Heat-Shrink Grip (−X)',
+    meta: `OD 25 / ID 22 mm • 1.5 mm X-pattern wall • ${length} mm`
+  });
   return mesh;
 }
 
-// --- Detailed Procedural M2 Countersunk Bolt (with hex socket) + M2 Hex Nut ---
+// --- Procedural M2 Countersunk Bolt + M2 Hex Nut ---
 function createM2Bolt() {
   const g = new THREE.Group();
   const head = new THREE.Mesh(new THREE.CylinderGeometry(1.9, 1.0, 0.9, 32), matStainless);
-  head.rotation.x = Math.PI / 2;
-  head.position.z = -0.45;
-  head.castShadow = true;
+  head.rotation.x = Math.PI / 2; head.position.z = -0.45; head.castShadow = true;
   g.add(head);
-
-  // Dark hex-socket drive recess on top of M2 countersunk head
   const socket = new THREE.Mesh(
     new THREE.CylinderGeometry(0.72, 0.72, 0.12, 6),
     new THREE.MeshStandardMaterial({ color: 0x1e2430, roughness: 0.7, metalness: 0.4 })
   );
-  socket.rotation.x = Math.PI / 2;
-  socket.position.z = 0.01;
+  socket.rotation.x = Math.PI / 2; socket.position.z = 0.01;
   g.add(socket);
-
   const shaft = new THREE.Mesh(new THREE.CylinderGeometry(1.0, 1.0, 10.5, 24), matStainless);
-  shaft.rotation.x = Math.PI / 2;
-  shaft.position.z = -0.9 - 5.25;
-  shaft.castShadow = true;
+  shaft.rotation.x = Math.PI / 2; shaft.position.z = -0.9 - 5.25; shaft.castShadow = true;
   g.add(shaft);
   return g;
 }
 
 function createM2HexNut() {
   const nut = new THREE.Mesh(new THREE.CylinderGeometry(2.25, 2.25, 1.6, 6), matBrassNut);
-  nut.rotation.x = Math.PI / 2;
-  nut.rotation.z = Math.PI / 6;
-  nut.castShadow = true;
+  nut.rotation.x = Math.PI / 2; nut.rotation.z = Math.PI / 6; nut.castShadow = true;
   return nut;
 }
 
@@ -719,6 +845,8 @@ const rightEndGroup = new THREE.Group();
 const leftEndGroup = new THREE.Group();
 const rightKnobMeshes = [];
 const leftKnobMeshes = [];
+const rightEndBodyMeshes = [];
+const leftEndBodyMeshes = [];
 const fastenersGroup = new THREE.Group();
 assembly.add(centerGroup, rightTubeGroup, leftTubeGroup, rightGripGroup, leftGripGroup, rightEndGroup, leftEndGroup, fastenersGroup);
 
@@ -752,43 +880,48 @@ function orientToDir(obj, dir) {
 
 function buildFasteners() {
   for (const h of CENTER_HOLES) {
-    const bolt = createM2Bolt();
-    orientToDir(bolt, h.dir);
-    fastenersGroup.add(bolt);
+    const bolt = createM2Bolt(); orientToDir(bolt, h.dir); fastenersGroup.add(bolt);
     fastenerItems.push({ mesh: bolt, kind: 'center-bolt', side: h.side, xFixed: h.x, dir: h.dir, rBase: 11.0 });
-
-    const nut = createM2HexNut();
-    orientToDir(nut, h.dir);
-    fastenersGroup.add(nut);
+    const nut = createM2HexNut(); orientToDir(nut, h.dir); fastenersGroup.add(nut);
     fastenerItems.push({ mesh: nut, kind: 'center-nut', side: h.side, xFixed: h.x, dir: h.dir, rBase: 1.2 });
   }
   for (const h of END_HOLES) {
-    const bolt = createM2Bolt();
-    orientToDir(bolt, h.dir);
-    fastenersGroup.add(bolt);
+    const bolt = createM2Bolt(); orientToDir(bolt, h.dir); fastenersGroup.add(bolt);
     fastenerItems.push({ mesh: bolt, kind: 'end-bolt', side: h.side, d: h.d, dir: h.dir, rBase: 11.0 });
-
-    const nut = createM2HexNut();
-    orientToDir(nut, h.dir);
-    fastenersGroup.add(nut);
+    const nut = createM2HexNut(); orientToDir(nut, h.dir); fastenersGroup.add(nut);
     fastenerItems.push({ mesh: nut, kind: 'end-nut', side: h.side, d: h.d, dir: h.dir, rBase: 1.2 });
   }
 }
 
-// --- State & Smooth Animations ---
+// --- State & Layout ---
 let explodePct = 0;
 let targetExplodePct = 0;
 let tubeLenMm = 200;
 let camAnim = null;
 
+function updateBuildSummary() {
+  const shoulderCm = (40 + 2 * tubeLenMm) / 10;
+  const totalCm = (40 + 2 * tubeLenMm + 2 * 45.5) / 10;
+  const gapMm = Math.max(0, tubeLenMm - 155);
+  const weightG = 75.4 + 2 * (20.4 * tubeLenMm / 200) + 2 * (14.0 * tubeLenMm / 200) + 2 * 36.5 + 6.0;
+  document.getElementById('sum-shoulder').textContent = shoulderCm.toFixed(1) + ' cm';
+  document.getElementById('sum-total').textContent = totalCm.toFixed(1) + ' cm';
+  document.getElementById('sum-gap').textContent = gapMm + ' mm';
+  document.getElementById('sum-weight').textContent = '~' + Math.round(weightG) + ' g';
+}
+
 function rebuildTubes() {
   for (const old of [rightTubeMesh, leftTubeMesh, rightGripMesh, leftGripMesh]) {
     if (!old) continue;
+    if (selectedMesh === old) clearSelection();
     for (let i = stencilPairs.length - 1; i >= 0; i--) {
       if (stencilPairs[i].parent === old) stencilPairs.splice(i, 1);
     }
     for (let i = shadeRegistry.length - 1; i >= 0; i--) {
       if (shadeRegistry[i].mesh === old) shadeRegistry.splice(i, 1);
+    }
+    for (let i = selectableMeshes.length - 1; i >= 0; i--) {
+      if (selectableMeshes[i] === old) selectableMeshes.splice(i, 1);
     }
     old.parent?.remove(old);
     old.geometry.dispose();
@@ -815,6 +948,7 @@ function rebuildTubes() {
 
   const edgesOn = document.getElementById('vis-edges').checked;
   edgeLines.forEach(l => l.visible = edgesOn);
+  updateBuildSummary();
   updateStencilVisibility();
 }
 
@@ -836,10 +970,9 @@ function updateLayout() {
   rightEndGroup.position.x =  endX + endExplode;
   leftEndGroup.position.x  = -endX - endExplode;
 
-  // Explode end knobs outward from the bar ends
   const knobExplode = t * 55;
   for (const m of rightKnobMeshes) m.position.x = knobExplode;
-  for (const m of leftKnobMeshes)  m.position.x = knobExplode; // local +X of rotated leftEndModel points outward (-X world)
+  for (const m of leftKnobMeshes)  m.position.x = knobExplode;
 
   for (const item of fastenerItems) {
     if (item.kind === 'center-bolt') {
@@ -860,6 +993,135 @@ function updateLayout() {
   }
 }
 
+// --- Selection & Focus (Raycaster) ---
+const raycaster = new THREE.Raycaster();
+const selBoxHelper = new THREE.Box3Helper(new THREE.Box3(), 0x38bdf8);
+selBoxHelper.visible = false;
+scene.add(selBoxHelper);
+
+let selectedMesh = null;
+let isIsolated = false;
+
+const selCard = document.getElementById('sel-card');
+const selNameEl = document.getElementById('sel-name');
+const selMetaEl = document.getElementById('sel-meta');
+const btnSelFocus = document.getElementById('btn-sel-focus');
+const btnSelIsolate = document.getElementById('btn-sel-isolate');
+const btnSelHide = document.getElementById('btn-sel-hide');
+
+function updateSelectionBox() {
+  if (!selectedMesh || !selectedMesh.visible) {
+    selBoxHelper.visible = false;
+    return;
+  }
+  const box = new THREE.Box3().setFromObject(selectedMesh);
+  if (!box.isEmpty()) {
+    selBoxHelper.box.copy(box);
+    selBoxHelper.visible = true;
+  }
+}
+
+function selectMesh(mesh) {
+  selectedMesh = mesh;
+  if (!mesh) {
+    selCard.classList.add('empty');
+    selNameEl.textContent = 'Click any part to select';
+    selMetaEl.textContent = 'Select a component in 3D to focus, isolate, or hide it';
+    btnSelFocus.disabled = btnSelIsolate.disabled = btnSelHide.disabled = true;
+    selBoxHelper.visible = false;
+    return;
+  }
+  const info = mesh.userData.partInfo || { label: mesh.name || 'Part', meta: '' };
+  selCard.classList.remove('empty');
+  selNameEl.textContent = info.label;
+  selMetaEl.textContent = info.meta;
+  btnSelFocus.disabled = btnSelIsolate.disabled = btnSelHide.disabled = false;
+  updateSelectionBox();
+}
+
+function clearSelection() { selectMesh(null); }
+
+function focusOnObject(obj) {
+  const box = new THREE.Box3().setFromObject(obj);
+  if (box.isEmpty()) return;
+  const center = new THREE.Vector3();
+  const size = new THREE.Vector3();
+  box.getCenter(center);
+  box.getSize(size);
+  const radius = Math.max(size.length() * 0.5, 18);
+  const dir = camera.position.clone().sub(controls.target).normalize();
+  if (dir.lengthSq() < 0.001) dir.set(0.4, -0.85, 0.35).normalize();
+  const dist = radius / Math.sin((camera.fov * Math.PI) / 360) * 1.18;
+  const newPos = center.clone().addScaledVector(dir, dist);
+  animateCamera([newPos.x, newPos.y, newPos.z], [center.x, center.y, center.z]);
+}
+
+function showAllParts() {
+  isIsolated = false;
+  btnSelIsolate.classList.remove('active');
+  btnSelIsolate.textContent = 'Isolate';
+  selectableMeshes.forEach(m => m.visible = true);
+  centerGroup.visible = rightTubeGroup.visible = leftTubeGroup.visible = true;
+  rightGripGroup.visible = leftGripGroup.visible = (+gripAlphaSlider.value > 0);
+  rightEndGroup.visible = leftEndGroup.visible = fastenersGroup.visible = true;
+  ['vis-center', 'vis-grip', 'vis-tubes', 'vis-ends', 'vis-knobs', 'vis-bolts'].forEach(id => {
+    document.getElementById(id).checked = true;
+  });
+  updateStencilVisibility();
+  updateSelectionBox();
+}
+
+btnSelFocus.addEventListener('click', () => { if (selectedMesh) focusOnObject(selectedMesh); });
+btnSelIsolate.addEventListener('click', () => {
+  if (!selectedMesh) return;
+  if (isIsolated) { showAllParts(); return; }
+  isIsolated = true;
+  btnSelIsolate.classList.add('active');
+  btnSelIsolate.textContent = 'Show All';
+  selectableMeshes.forEach(m => m.visible = (m === selectedMesh));
+  fastenersGroup.visible = false;
+  updateStencilVisibility();
+  focusOnObject(selectedMesh);
+});
+btnSelHide.addEventListener('click', () => {
+  if (!selectedMesh) return;
+  selectedMesh.visible = false;
+  updateStencilVisibility();
+  clearSelection();
+});
+document.getElementById('btn-show-all').addEventListener('click', showAllParts);
+
+// Pointer click detection (ignores orbit drags > 5px)
+let pointerDownPos = null;
+renderer.domElement.addEventListener('pointerdown', (e) => {
+  pointerDownPos = { x: e.clientX, y: e.clientY };
+});
+renderer.domElement.addEventListener('pointerup', (e) => {
+  if (!pointerDownPos) return;
+  const dx = e.clientX - pointerDownPos.x;
+  const dy = e.clientY - pointerDownPos.y;
+  pointerDownPos = null;
+  if (Math.hypot(dx, dy) > 5) return;
+
+  const rect = renderer.domElement.getBoundingClientRect();
+  const ndc = new THREE.Vector2(
+    ((e.clientX - rect.left) / rect.width) * 2 - 1,
+    -((e.clientY - rect.top) / rect.height) * 2 + 1
+  );
+  raycaster.setFromCamera(ndc, camera);
+  const visibleTargets = selectableMeshes.filter(m => {
+    let p = m;
+    while (p) { if (!p.visible) return false; p = p.parent; }
+    return true;
+  });
+  const hits = raycaster.intersectObjects(visibleTargets, false);
+  if (hits.length > 0) {
+    selectMesh(hits[0].object);
+  } else {
+    clearSelection();
+  }
+});
+
 // --- Load High-Detail STEP Models ---
 async function init() {
   try {
@@ -870,29 +1132,46 @@ async function init() {
     const centerBytes = await fetchStepBytes(CENTER_REL);
     setProgress(45, 'Tessellating center piece (high detail)…');
     const centerRes = occt.ReadStepFile(centerBytes, { linearUnit: 'millimeter', linearDeflection: 0.04, angularDeflection: 0.12 });
-    centerGroup.add(buildGroupFromOcct(centerRes, () => matTitanium, () => matCadCenter));
+    centerGroup.add(buildGroupFromOcct(
+      centerRes,
+      () => matTitanium,
+      () => matCadCenter,
+      () => ({ key: 'center', label: 'Bar Center Piece (v3)', meta: 'Ti-6Al-4V SLM • 150 mm • R 1.80 mm rim • ~75.4 g' })
+    ));
 
     setProgress(62, 'Downloading bar end STEP (17 MB)…');
     const endBytes = await fetchStepBytes(END_REL);
     setProgress(82, 'Tessellating bar end & knob (high detail)…');
     const endRes = occt.ReadStepFile(endBytes, { linearUnit: 'millimeter', linearDeflection: 0.06, angularDeflection: 0.16 });
 
-    const rightEndModel = buildGroupFromOcct(endRes,
-      (name) => name.toLowerCase().includes('knob') ? matKnobRight : matBarEndWhite,
-      (name) => name.toLowerCase().includes('knob') ? matCadKnob : matCadEndR
+    const rightEndModel = buildGroupFromOcct(
+      endRes,
+      (_name, isKnob) => isKnob ? matKnobRight : matBarEndRight,
+      (_name, isKnob) => isKnob ? matCadKnob : matCadEndR,
+      (isKnob) => isKnob
+        ? { key: 'right-knob', label: 'Right End Knob (+X)', meta: 'PA12 SLS • ~1.6 g' }
+        : { key: 'right-end',  label: 'Right Bar End (+X)',  meta: 'PA12 SLS • Hollow bore • 3-hole 120° • ~35.0 g' }
     );
-    rightEndModel.children.forEach(m => { if (m.name.toLowerCase().includes('knob')) rightKnobMeshes.push(m); });
+    rightEndModel.children.forEach(m => {
+      if (m.userData.isKnob) rightKnobMeshes.push(m); else rightEndBodyMeshes.push(m);
+    });
     rightEndGroup.add(rightEndModel);
 
-    const leftEndModel = buildGroupFromOcct(endRes,
-      (name) => name.toLowerCase().includes('knob') ? matKnobLeft : matBarEndBlack,
-      (name) => name.toLowerCase().includes('knob') ? matCadKnob : matCadEndL
+    const leftEndModel = buildGroupFromOcct(
+      endRes,
+      (_name, isKnob) => isKnob ? matKnobLeft : matBarEndLeft,
+      (_name, isKnob) => isKnob ? matCadKnob : matCadEndL,
+      (isKnob) => isKnob
+        ? { key: 'left-knob', label: 'Left End Knob (−X)', meta: 'PA12 SLS • ~1.6 g' }
+        : { key: 'left-end',  label: 'Left Bar End (−X)',  meta: 'PA12 SLS • Hollow bore • 3-hole 120° • ~35.0 g' }
     );
-    leftEndModel.children.forEach(m => { if (m.name.toLowerCase().includes('knob')) leftKnobMeshes.push(m); });
+    leftEndModel.children.forEach(m => {
+      if (m.userData.isKnob) leftKnobMeshes.push(m); else leftEndBodyMeshes.push(m);
+    });
     leftEndModel.rotation.z = Math.PI;
     leftEndGroup.add(leftEndModel);
 
-    setProgress(94, 'Drilling carbon tubes & placing 12× M2 fasteners…');
+    setProgress(94, 'Drilling carbon tubes, wrapping grip & placing 12× M2 bolts…');
     rebuildTubes();
     buildFasteners();
     updateLayout();
@@ -914,15 +1193,24 @@ function setPanelOpen(open) {
   panelToggleBtn.setAttribute('aria-expanded', String(open));
   panelToggleBtn.textContent = open ? '✕ Controls' : '⚙ Controls';
 }
-// Start collapsed on mobile/small screens, open on desktop
 setPanelOpen(window.innerWidth > 720);
 panelToggleBtn.addEventListener('click', () => setPanelOpen(panelEl.classList.contains('collapsed')));
 
+// Tabs
+document.querySelectorAll('.tab-btn').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+  });
+});
+
+// Explode
 const explodeSlider = document.getElementById('explode');
 const explodeVal = document.getElementById('explode-val');
 const btnAssembled = document.getElementById('btn-assembled');
 const btnExploded = document.getElementById('btn-exploded');
-
 function setExplodeImmediate(v) {
   explodePct = targetExplodePct = v;
   explodeSlider.value = v;
@@ -930,47 +1218,33 @@ function setExplodeImmediate(v) {
   btnAssembled.classList.toggle('active', v === 0);
   btnExploded.classList.toggle('active', v === 100);
   updateLayout();
+  updateSelectionBox();
 }
 explodeSlider.addEventListener('input', (e) => setExplodeImmediate(+e.target.value));
 btnAssembled.addEventListener('click', () => { targetExplodePct = 0; });
 btnExploded.addEventListener('click', () => { targetExplodePct = 100; });
 
+// Tube length
 const tubeLenSlider = document.getElementById('tube-len');
 const tubeLenVal = document.getElementById('tube-len-val');
-const totalLenVal = document.getElementById('total-len-val');
 tubeLenSlider.addEventListener('input', (e) => {
   tubeLenMm = +e.target.value;
   tubeLenVal.textContent = (tubeLenMm / 10).toFixed(1) + ' cm';
-  const tipToTip = 40 + 2 * tubeLenMm + 2 * 45.5;
-  totalLenVal.textContent = (tipToTip / 10).toFixed(1) + ' cm';
   rebuildTubes();
   updateLayout();
 });
 
+// Grip & Tube opacity
 const gripAlphaSlider = document.getElementById('grip-alpha');
 const gripAlphaVal = document.getElementById('grip-alpha-val');
 gripAlphaSlider.addEventListener('input', (e) => {
   const v = +e.target.value;
   gripAlphaVal.textContent = v + '%';
-  matGrip.opacity = matCadGrip.opacity = v / 100;
-  matGrip.depthWrite = matCadGrip.depthWrite = v >= 99;
+  matGripLeft.opacity = matGripRight.opacity = matCadGrip.opacity = v / 100;
+  matGripLeft.depthWrite = matGripRight.depthWrite = matCadGrip.depthWrite = v >= 99;
   const show = v > 0 && document.getElementById('vis-grip').checked;
   rightGripGroup.visible = leftGripGroup.visible = show;
   updateStencilVisibility();
-});
-
-document.querySelectorAll('.swatch').forEach((btn) => {
-  btn.addEventListener('click', () => {
-    document.querySelectorAll('.swatch').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-    const next = makeGripTextures(btn.dataset.grip);
-    gripTex.map.dispose(); gripTex.bump.dispose(); gripTex.rough.dispose();
-    gripTex = next;
-    matGrip.map = gripTex.map;
-    matGrip.bumpMap = gripTex.bump;
-    matGrip.roughnessMap = gripTex.rough;
-    matGrip.needsUpdate = true;
-  });
 });
 
 const alphaSlider = document.getElementById('tube-alpha');
@@ -982,6 +1256,37 @@ alphaSlider.addEventListener('input', (e) => {
   matCarbon.depthWrite = matCadTube.depthWrite = v >= 99;
 });
 
+// Per-Side Build Color Swatches
+document.querySelectorAll('.swatch-row').forEach((row) => {
+  const target = row.dataset.target;
+  row.querySelectorAll('.swatch').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      row.querySelectorAll('.swatch').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const key = btn.dataset.color;
+      if (target === 'end-left')   matBarEndLeft.color.setHex(PART_COLORS[key]);
+      if (target === 'end-right')  matBarEndRight.color.setHex(PART_COLORS[key]);
+      if (target === 'knob-left')  matKnobLeft.color.setHex(PART_COLORS[key]);
+      if (target === 'knob-right') matKnobRight.color.setHex(PART_COLORS[key]);
+      if (target === 'grip-left') {
+        const next = makeGripTextures(key);
+        gripTexLeft.map.dispose(); gripTexLeft.bump.dispose(); gripTexLeft.rough.dispose();
+        gripTexLeft = next;
+        matGripLeft.map = next.map; matGripLeft.bumpMap = next.bump; matGripLeft.roughnessMap = next.rough;
+        matGripLeft.needsUpdate = true;
+      }
+      if (target === 'grip-right') {
+        const next = makeGripTextures(key);
+        gripTexRight.map.dispose(); gripTexRight.bump.dispose(); gripTexRight.rough.dispose();
+        gripTexRight = next;
+        matGripRight.map = next.map; matGripRight.bumpMap = next.bump; matGripRight.roughnessMap = next.rough;
+        matGripRight.needsUpdate = true;
+      }
+    });
+  });
+});
+
+// Shading toggle
 const btnShadeReal = document.getElementById('btn-shade-real');
 const btnShadeCad = document.getElementById('btn-shade-cad');
 function setShading(mode) {
@@ -996,10 +1301,10 @@ function setShading(mode) {
 btnShadeReal.addEventListener('click', () => setShading('real'));
 btnShadeCad.addEventListener('click', () => setShading('cad'));
 
+// Part visibility toggles
 document.getElementById('vis-center').addEventListener('change', (e) => { centerGroup.visible = e.target.checked; updateStencilVisibility(); });
 document.getElementById('vis-grip').addEventListener('change', (e) => {
-  const show = e.target.checked && (+gripAlphaSlider.value > 0);
-  rightGripGroup.visible = leftGripGroup.visible = show;
+  rightGripGroup.visible = leftGripGroup.visible = e.target.checked && (+gripAlphaSlider.value > 0);
   updateStencilVisibility();
 });
 document.getElementById('vis-tubes').addEventListener('change', (e) => {
@@ -1007,7 +1312,11 @@ document.getElementById('vis-tubes').addEventListener('change', (e) => {
   updateStencilVisibility();
 });
 document.getElementById('vis-ends').addEventListener('change', (e) => {
-  rightEndGroup.visible = leftEndGroup.visible = e.target.checked;
+  for (const m of [...rightEndBodyMeshes, ...leftEndBodyMeshes]) m.visible = e.target.checked;
+  updateStencilVisibility();
+});
+document.getElementById('vis-knobs').addEventListener('change', (e) => {
+  for (const m of [...rightKnobMeshes, ...leftKnobMeshes]) m.visible = e.target.checked;
   updateStencilVisibility();
 });
 document.getElementById('vis-bolts').addEventListener('change', (e) => fastenersGroup.visible = e.target.checked);
@@ -1020,11 +1329,17 @@ const clipRow = document.getElementById('clip-row');
 const clipSlider = document.getElementById('clip-pos');
 const clipVal = document.getElementById('clip-val');
 
+function isWorldVisible(obj) {
+  let p = obj;
+  while (p) { if (!p.visible) return false; p = p.parent; }
+  return true;
+}
+
 function updateStencilVisibility() {
   const active = activeClipAxis !== 'none';
   capPlaneMesh.visible = active;
   for (const s of stencilPairs) {
-    const show = active && s.parent.visible;
+    const show = active && isWorldVisible(s.parent);
     s.back.visible = show;
     s.front.visible = show;
   }
@@ -1046,7 +1361,6 @@ function applyClip() {
   clipPlane.set(n, offset);
   for (const m of allMaterials) m.clippingPlanes = [clipPlane];
 
-  // Position & orient solid hatched cap plane right on the clipping plane
   capPlaneMesh.position.set(0, 0, 0);
   clipPlane.coplanarPoint(capPlaneMesh.position);
   capPlaneMesh.lookAt(capPlaneMesh.position.clone().sub(clipPlane.normal));
@@ -1055,6 +1369,7 @@ function applyClip() {
   clipSlider.style.display = 'block';
   updateStencilVisibility();
 }
+
 document.querySelectorAll('.clip-btn').forEach((btn) => {
   btn.addEventListener('click', () => {
     document.querySelectorAll('.clip-btn').forEach((b) => b.classList.remove('active'));
@@ -1081,13 +1396,10 @@ function animateCamera(pos, target) {
 document.querySelectorAll('.cam-btn').forEach((btn) => {
   btn.addEventListener('click', () => {
     const v = btn.dataset.view;
-    const endX = rightEndGroup.position.x;
-    if (v === 'iso')    animateCamera([210, -440, 210], [0, 0, 8]);
-    if (v === 'front')  animateCamera([0, -540, 12], [0, 0, 12]);
-    if (v === 'top')    animateCamera([0, -1, 560], [0, 0, 0]);
-    if (v === 'side')   animateCamera([560, 0, 12], [0, 0, 12]);
-    if (v === 'center') animateCamera([55, -135, 65], [0, 0, 2]);
-    if (v === 'barend') animateCamera([endX + 45, -155, 75], [endX - 18, 0, 14]);
+    if (v === 'iso')   animateCamera([210, -440, 210], [0, 0, 8]);
+    if (v === 'front') animateCamera([0, -540, 12], [0, 0, 12]);
+    if (v === 'top')   animateCamera([0, -1, 560], [0, 0, 0]);
+    if (v === 'side')  animateCamera([560, 0, 12], [0, 0, 12]);
   });
 });
 controls.addEventListener('start', () => { camAnim = null; });
@@ -1108,6 +1420,7 @@ function animate() {
     btnAssembled.classList.toggle('active', Math.round(explodePct) === 0);
     btnExploded.classList.toggle('active', Math.round(explodePct) === 100);
     updateLayout();
+    updateSelectionBox();
   }
   if (camAnim) {
     camAnim.t = Math.min(1, camAnim.t + 0.06);
