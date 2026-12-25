@@ -5,7 +5,7 @@
 
 Self-contained experimental R&D workspace for `theperfectkitebar`, covering the **3-hole `120°` single-jig `OD 22 / ID 20 mm` bar hardware**, the **Auto-Untwist V5 Titanium Swivel**, the **SLM Titanium V-Splitter**, the **Mini Chicken Loop (Seatbelt-Style Click-In)** option, and full **FEA validation** prior to promotion into `hardware/` under new variant IDs.
 
-- **The Perfect Kite Bar (TPKB) Builder:** [`builder/builder.html`](builder/builder.html) (driven by [`builder/manifest.json`](builder/manifest.json)) — interactive 3D kite bar configurator & inspector with single-body JLC3DP **Print Pack (`.zip`)** + auto-generated **`PRINT_ORDER_GUIDE.md`** downloads.
+- **The Perfect Kite Bar (TPKB) Builder:** **[Open Live 3D Builder](https://aniva.github.io/theperfectkitebar/experimental/builder/builder.html)** ([source](builder/builder.html), [manifest](builder/manifest.json)) — interactive 3D kite bar configurator & inspector with single-body JLC3DP **Print Pack (`.zip`)** + auto-generated **`PRINT_ORDER_GUIDE.md`** downloads.
 
 ---
 
