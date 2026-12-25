@@ -14,6 +14,10 @@ Follow these rules when modifying the `.sc` files with SolidCraft MCP:
 3. **Avoid coincident Boolean seams:**
    - Inset boolean chamfer tools by `~0.05 mm` inward so they cleanly intersect drafted walls (prevents `0.002 mm²` annular sliver faces).
    - Offset curved cutter radii by `~0.05 mm` when cutting into an existing cylinder of the same nominal radius (e.g., `R = 6.95 mm` bore into an existing `R = 7.00 mm` bore).
-4. **Always run the validation checklist before committing:**
+4. **Zero sharp edges on rope / bungee contact:**
+   - Always apply the **maximum practical constant rolling-ball fillet** wherever a rope, Dyneema core, covered line, or bungee touches plastic or metal (entries, exits, throats, and U-shaped tail slots — no sharp `90°` edges or rectangular rope cutouts).
+5. **Always test full-assembly scenarios before committing to a design decision:**
+   - Assemble and cross-section every new or modified part together with **all mating parts** (e.g., unchanged V4 housing, ceramic bearing, shaft, half-rings, cap, bolts, and rope/tail routing) and run `inspect.interference` (`0` interferences) — if unsure which other parts or fasteners are involved, **ask the user first**.
+6. **Always run the validation checklist before committing:**
    - Follow [`cad_validation_checklist.md`](cad_validation_checklist.md): verify `finalize_part` (`ok: true`, `all_closed: true`), `inspect.holes` (`0.000°` deviation), `inspect.interference` (`0` interferences), `inspect.thickness` (`min: 1.0`, then `clear: true`), sliver audit (`< 1.5 mm²`), and `XZ` / `XY` / `YZ` cross-sections for walls and powder drainage.
    - Hide all construction sketches (`browser.visibility {"folder": "sketches", "visible": false}`) before saving `.sc`, and keep each part's `.md` spec in sync with any dimension or volume changes.
