@@ -81,6 +81,7 @@ Each subsystem lives in its own flat folder under `experimental/` so [`builder/m
 
 ### Shared Reference Docs
 - **Unified Hole & Nut-Pocket Geometry:** [`docs/hole_geometry_spec.md`](docs/hole_geometry_spec.md)
+- **Gold-Standard Dovetail O-Ring Groove Spec:** [`docs/oring_groove_spec.md`](docs/oring_groove_spec.md)
 - **Pre-Export Validation Checklist:** [`docs/cad_validation_checklist.md`](docs/cad_validation_checklist.md)
 
 ---
