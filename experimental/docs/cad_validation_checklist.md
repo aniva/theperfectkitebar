@@ -21,14 +21,23 @@ Use this checklist before exporting final `.step` files for manufacturing (JLC3D
 - [ ] **G1 tangency & zero step faces at seams:** Where rebuilt sections join imported/existing geometry (e.g., swept channels meeting straight channels), verify `0` step faces (`normal = ±X` flats) and smooth `G1` tangent entry/exit.
 - [ ] **Viewport hygiene (`.sc`):** Hide construction/reference sketches before saving so the model opens cleanly.
 
-## 3. Wall Thickness & Manufacturing Rules
-- [ ] **SLM Titanium (Ti-6Al-4V):** Minimum wall thickness **`> 1.20 mm` everywhere** (sleeves, O-ring groove floors, funnel throats, rim fillets to interior bores/cheeks, internal bolt pillars).
-- [ ] **SLM 316L Stainless (jigs/tooling):** Minimum wall thickness **`≥ 0.80 mm`** (JLC3DP SLM limit).
-- [ ] **SLS PA12 (bar ends):** Minimum wall thickness **`≥ 1.00–1.20 mm`**, with **`≥ 2.0 mm`** clearance between line channels and bolt/nut pockets.
+## 3. Wall Thickness & Manufacturing Rules (JLC3DP Reference)
+
+| Process | Materials | JLC3DP Min Wall | JLC3DP Recommended Wall | TPKB Target & Key Feature Rules |
+| :--- | :--- | :---: | :---: | :--- |
+| **SLM Metal** | **Titanium TC4 (`Ti-6Al-4V`)** | `0.8 mm` *(high warning/warp risk)* | **`> 1.5 mm`** | **`> 1.20 mm` everywhere** (`≥ 1.50 mm` preferred on load-bearing/thermal-stress areas); min hole `1.0–2.0 mm` (`≤ 3:1` depth:dia); min column `2.0 mm`; mating clearance `0.2–0.5 mm`. |
+| **SLM Metal** | **316L Stainless Steel** | `0.8 mm` | **`> 1.5 mm`** | **`≥ 0.80 mm`** acceptable for compact drill jigs/tooling (`≥ 1.20–1.50 mm` for structural parts). |
+| **MJF Nylon** | **PA11-HP**, **PA12-HP** | `0.8–1.0 mm` | **`≥ 1.0 mm`** (`5×5 mm` span)<br>**`≥ 1.2 mm`** (`10×10 mm+` span) | **`≥ 1.20 mm`** on housings/caps/V-splitters to avoid warping & depowdering breakage; min hole `≥ 1.5 mm`; min column `≥ 2.0 mm`; emboss/engrave `≥ 0.8 × 0.8 mm`. |
+| **SLS Nylon** | **PA12** (`3201PA-F`, `3301PA`) | `1.0 mm` | **`≥ 1.0 mm`** (`5×5 mm` span)<br>**`≥ 1.2 mm`** (`10×10 mm+` span) | **`≥ 1.00–1.20 mm`** on bar ends, with **`≥ 2.0 mm`** clearance between line channels and bolt/nut pockets; avoid `< 1.0 mm` walls due to shrinkage & depowdering risk. |
+| **FDM (Home)** | **ASA / PETG** (Bambu X1C) | `1.2 mm` | **`≥ 1.6–2.0 mm`** (`4+` perimeters) | Design for **zero-support** print orientation (`Z = 0` flat base) and overhang angles `≤ 45°`. |
+
+- [ ] **SLM Titanium (`Ti-6Al-4V` / TC4):** Verify **`> 1.20 mm` everywhere** (sleeves, O-ring groove floors, funnel throats, rim fillets to interior bores/cheeks, internal bolt pillars) and **`≥ 1.50 mm`** wherever geometry allows (JLC3DP recommended threshold).
+- [ ] **SLM 316L Stainless (jigs/tooling):** Verify **`≥ 0.80 mm`** minimum wall thickness (JLC3DP SLM floor).
+- [ ] **MJF (`PA11-HP` / `PA12-HP`) & SLS (`PA12` / `3301PA`):** Verify **`≥ 1.00 mm`** minimum (`≥ 1.20 mm` on spans `≥ 10 mm`, `≥ 1.5 mm` holes, `≥ 2.0 mm` columns/pins, `≥ 2.0 mm` clearance between bar-end line channels and bolt/nut pockets).
 - [ ] **FDM (Bambu X1C ASA/PETG):** Design for **zero-support** print orientation, `≥ 1.6–2.0 mm` walls (`4+` perimeters), and overhang angles `≤ 45°`.
 - [ ] **Automated thickness & interference checks:** Run `inspect.thickness` (`min: 1.0–1.2 mm`, `method: "ray"`) on every body (confirm `0` structural thin walls, and clear the overlay with `{clear: true}` before screenshots) and `inspect.interference` (`0` overlaps on multi-body parts).
 - [ ] **Parametric resize test (`inspect.parameter_variants`):** For parametric `.sc` parts, verify clean rebuild (`ok: true`, `0` errors/warnings) across target tube sizes (e.g., `tube_od=24, tube_id=22`).
-- [ ] **Powder drainage (SLM / SLS):** Cross-section every hollow pocket (`XY`, `XZ`, `YZ`) to confirm **zero sealed internal cavities** — every hollow volume must have an open drain path.
+- [ ] **Powder drainage (SLM / SLS / MJF):** Cross-section every hollow pocket (`XY`, `XZ`, `YZ`) to confirm **zero sealed internal cavities** — every hollow volume must have an open drain path.
 
 ## 4. Fillets, Chamfers & Stress Relief
 - [ ] **Line-contact openings (sheeting/depower holes & channels):** Use **constant rolling-ball fillets** (e.g., `R = 1.80 mm` on center hole rim) for uniform curvature and minimum line wear. Where a pipe breaks through a cylinder at a grazing `0°` teardrop angle or meets a 3-way recess corner (where rolling-ball fillets pinch or fail), use a continuous **`0.35–0.45 mm × 45°` chamfer** (`tangent_chain: true`) to break acute knife-edges cleanly.
