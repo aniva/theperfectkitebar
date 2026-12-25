@@ -3,8 +3,8 @@
   "repo_raw_base": "https://raw.githubusercontent.com/aniva/theperfectkitebar/main/",
   "viewer_models": {
     "center_piece": "experimental/bar_center_piece/bar-center-piece_22-20_3_holes_v3.step",
-    "bar_end_body": "experimental/bar_end/bar-end-body_22-20_3_holes_v3.step",
-    "bar_end_knob": "experimental/bar_end/bar-end-knob_22-20_3_holes_v3.step"
+    "bar_end_body": "experimental/bar_end/bar-end-body_22-20_3_holes_v3_native.step",
+    "bar_end_knob": "experimental/bar_end/bar-end-knob_22-20_3_holes_v3_native.step"
   },
   "parts": [
     {
@@ -25,7 +25,7 @@
     {
       "id": "bar_end_body",
       "label": "Bar End Body",
-      "step": "experimental/bar_end/bar-end-body_22-20_3_holes_v3.step",
+      "step": "experimental/bar_end/bar-end-body_22-20_3_holes_v3_native.step",
       "doc": "experimental/bar_end/bar-end_22-20_3_holes_v3.md",
       "zip_name": "02_bar-end-body_x2.step",
       "qty": 2,
@@ -40,7 +40,7 @@
     {
       "id": "bar_end_knob",
       "label": "Bar End Knob",
-      "step": "experimental/bar_end/bar-end-knob_22-20_3_holes_v3.step",
+      "step": "experimental/bar_end/bar-end-knob_22-20_3_holes_v3_native.step",
       "doc": "experimental/bar_end/bar-end_22-20_3_holes_v3.md",
       "zip_name": "03_bar-end-knob_x2.step",
       "qty": 2,

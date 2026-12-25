@@ -272,6 +272,7 @@
       <div class="row"><span>Carbon Tube Opacity</span><span class="val" id="tube-alpha-val">100%</span></div>
       <input type="range" id="tube-alpha" min="15" max="100" value="100" />
       <label class="toggle"><span>CAD Crease Edges</span><input type="checkbox" id="vis-edges" checked /></label>
+      <label class="toggle"><span>B-Rep Face Edges</span><input type="checkbox" id="vis-brep-edges" /></label>
     </div>
 
     <div class="divider"></div>
@@ -651,6 +652,7 @@ const matGripRight   = new THREE.MeshPhysicalMaterial({ map: gripTexRight.map, b
 const matStainless   = new THREE.MeshPhysicalMaterial({ color: 0xe2e8f0, metalness: 0.94, roughness: 0.18, side: THREE.DoubleSide });
 const matBrassNut    = new THREE.MeshPhysicalMaterial({ color: 0xd9ae52, metalness: 0.88, roughness: 0.24, side: THREE.DoubleSide });
 const matEdge        = new THREE.LineBasicMaterial({ color: 0x05070a, transparent: true, opacity: 0.30 });
+const matBrepEdge    = new THREE.LineBasicMaterial({ color: 0x0b0f17, transparent: true, opacity: 0.78 });
 
 const matCadCenter = new THREE.MeshPhysicalMaterial({ color: 0xb8c4d4, metalness: 0.25, roughness: 0.42, side: THREE.DoubleSide });
 const matCadTube   = new THREE.MeshPhysicalMaterial({ color: 0x64748b, metalness: 0.15, roughness: 0.45, transparent: true, opacity: 1.0, side: THREE.DoubleSide });
@@ -661,7 +663,7 @@ const matCadKnob   = new THREE.MeshPhysicalMaterial({ color: 0x38bdf8, metalness
 
 const allMaterials = [
   matTitanium, matBarEndLeft, matBarEndRight, matKnobLeft, matKnobRight,
-  matCarbon, matGripLeft, matGripRight, matStainless, matBrassNut, matEdge,
+  matCarbon, matGripLeft, matGripRight, matStainless, matBrassNut, matEdge, matBrepEdge,
   matCadCenter, matCadTube, matCadGrip, matCadEndR, matCadEndL, matCadKnob
 ];
 
@@ -726,7 +728,7 @@ function repoUrlCandidates(repoPath) {
 async function fetchRepoBytes(repoPath) {
   let lastErr;
   for (const url of repoUrlCandidates(repoPath)) {
-    try { const res = await fetch(url); if (res.ok) return new Uint8Array(await res.arrayBuffer()); lastErr = new Error(`${url} -> HTTP ${res.status}`); }
+    try { const res = await fetch(url, { cache: 'no-store' }); if (res.ok) return new Uint8Array(await res.arrayBuffer()); lastErr = new Error(`${url} -> HTTP ${res.status}`); }
     catch (e) { lastErr = e; }
   }
   throw lastErr;
@@ -836,11 +838,54 @@ function renderDownloadList() {
 }
 
 const edgeLines = [];
+const brepEdgeLines = [];
 function addCreaseEdges(mesh, thresholdDeg = 26) {
   const line = new THREE.LineSegments(new THREE.EdgesGeometry(mesh.geometry, thresholdDeg), matEdge);
   line.raycast = () => {};
   mesh.add(line);
   edgeLines.push(line);
+  return line;
+}
+
+function addBrepFaceEdges(mesh, occtMesh) {
+  const faces = occtMesh.brep_faces;
+  const pos = occtMesh.attributes && occtMesh.attributes.position && occtMesh.attributes.position.array;
+  const idx = occtMesh.index && occtMesh.index.array;
+  if (!faces || !faces.length || !pos || !idx) return null;
+  const segs = [];
+  for (let fi = 0; fi < faces.length; fi++) {
+    const f = faces[fi];
+    const counts = new Map();
+    const pairs = new Map();
+    for (let t = f.first; t <= f.last; t++) {
+      const i0 = idx[t * 3], i1 = idx[t * 3 + 1], i2 = idx[t * 3 + 2];
+      const triEdges = [[i0, i1], [i1, i2], [i2, i0]];
+      for (let e = 0; e < 3; e++) {
+        let a = triEdges[e][0], b = triEdges[e][1];
+        if (a > b) { const tmp = a; a = b; b = tmp; }
+        const key = a * 4294967296 + b;
+        counts.set(key, (counts.get(key) || 0) + 1);
+        if (!pairs.has(key)) pairs.set(key, [a, b]);
+      }
+    }
+    for (const [key, c] of counts) {
+      if (c === 1) {
+        const [a, b] = pairs.get(key);
+        segs.push(
+          pos[a * 3], pos[a * 3 + 1], pos[a * 3 + 2],
+          pos[b * 3], pos[b * 3 + 1], pos[b * 3 + 2]
+        );
+      }
+    }
+  }
+  if (!segs.length) return null;
+  const lineGeom = new THREE.BufferGeometry();
+  lineGeom.setAttribute('position', new THREE.Float32BufferAttribute(segs, 3));
+  const line = new THREE.LineSegments(lineGeom, matBrepEdge);
+  line.visible = document.getElementById('vis-brep-edges').checked;
+  line.raycast = () => {};
+  mesh.add(line);
+  brepEdgeLines.push(line);
   return line;
 }
 
@@ -858,6 +903,7 @@ function buildGroupFromOcct(result, materialFn, cadMaterialFn, infoFn) {
     mesh.name = m.name || '';
     mesh.castShadow = true; mesh.receiveShadow = true;
     addCreaseEdges(mesh, 26);
+    addBrepFaceEdges(mesh, m);
     attachStencilCap(mesh);
     registerShade(mesh, realMat, cadMat);
     if (infoFn) registerSelectable(mesh, infoFn());
@@ -1179,7 +1225,7 @@ renderer.domElement.addEventListener('pointerup', (e) => {
 async function init() {
   try {
     setProgress(8, 'Loading build manifest…');
-    const manRes = await fetch('./manifest.json');
+    const manRes = await fetch('./manifest.json', { cache: 'no-store' });
     if (!manRes.ok) throw new Error('Could not load manifest.json');
     manifest = await manRes.json();
     if (manifest.repo_raw_base) REPO_RAW_BASE = manifest.repo_raw_base;
@@ -1376,11 +1422,20 @@ document.getElementById('btn-dl-zip').addEventListener('click', async (e) => {
 
 // Shading & visibility
 const btnShadeReal = document.getElementById('btn-shade-real'), btnShadeCad = document.getElementById('btn-shade-cad');
+const visBrepEdgesCb = document.getElementById('vis-brep-edges');
+function setBrepEdges(on) {
+  visBrepEdgesCb.checked = on;
+  brepEdgeLines.forEach(l => l.visible = on);
+}
 function setShading(mode) {
   shadingMode = mode;
   btnShadeReal.classList.toggle('active', mode === 'real');
   btnShadeCad.classList.toggle('active', mode === 'cad');
   matEdge.opacity = mode === 'cad' ? 0.52 : 0.30;
+  setBrepEdges(mode === 'cad');
+  const creaseCb = document.getElementById('vis-edges');
+  creaseCb.checked = mode !== 'cad';
+  edgeLines.forEach(l => l.visible = creaseCb.checked);
   for (const item of shadeRegistry) item.mesh.material = mode === 'cad' ? item.cadMat : item.realMat;
 }
 btnShadeReal.addEventListener('click', () => setShading('real'));
@@ -1393,6 +1448,7 @@ document.getElementById('vis-ends').addEventListener('change', (e) => { for (con
 document.getElementById('vis-knobs').addEventListener('change', (e) => { for (const m of [...rightKnobMeshes, ...leftKnobMeshes]) m.visible = e.target.checked; updateStencilVisibility(); });
 document.getElementById('vis-bolts').addEventListener('change', (e) => fastenersGroup.visible = e.target.checked);
 document.getElementById('vis-edges').addEventListener('change', (e) => edgeLines.forEach(l => l.visible = e.target.checked));
+visBrepEdgesCb.addEventListener('change', (e) => setBrepEdges(e.target.checked));
 
 // Cross-Section Clip
 const clipRow = document.getElementById('clip-row'), clipSlider = document.getElementById('clip-pos'), clipVal = document.getElementById('clip-val');
