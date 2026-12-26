@@ -71,9 +71,9 @@
       "process": "SLM Metal 3D Printing",
       "material": "Titanium (Ti-6Al-4V)",
       "finish": "Polish all Dyneema contact paths",
-      "weight_g": 11.8,
+      "weight_g": 9.8,
       "include_in_zip": true,
-      "notes": "Open two-plate Ti V-splitter (11.8 g, FEA SF 2.15x @ 300 kgf / 1.29x @ 500 kgf). Polish saddle & safety bore before rigging."
+      "notes": "Open two-plate Ti V-splitter (9.84 g, 17-20 text mark, FEA SF 2.67x @ 300 kgf / 1.60x @ 500 kgf). Polish saddle & safety bore before rigging."
     },
     {
       "id": "swivel_housing_v4",
