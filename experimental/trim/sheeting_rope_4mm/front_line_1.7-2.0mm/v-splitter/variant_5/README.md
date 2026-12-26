@@ -27,7 +27,9 @@ Eliminates the last polymer component from the primary front-line load path (`Ti
 
 ## 3D FEA Validation Summary (SLM Ti-6Al-4V, `E = 110 GPa`, `ν = 0.34`, Yield `σ_y = 800 MPa`)
 
-Evaluated on a 40,899-tet 3D mesh under worst-case **`30°` full V-split spread (`±15°` each front line)** with the upper `4 mm` sheeting saddle arc constrained:
+![V-Splitter V5 3D FEA Von Mises Stress (300 kgf Peak, 30° V-Spread)](v-splitter_v5_4x20_slm_fea.png)
+
+Evaluated on a **40,899-tet 3D linear elasticity mesh** (`gmsh` + `scikit-fem`) under worst-case **`30°` full V-split spread (`±15°` each front line)** with the upper `4 mm` sheeting saddle bearing arc constrained:
 
 | Load Case | Total Load | Peak Skin Stress | 99.5th %ile | Max Disp. | Safety Factor (`800 MPa` Yield) | Target |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
@@ -48,4 +50,5 @@ Evaluated on a 40,899-tet 3D mesh under worst-case **`30°` full V-split spread 
 | [`v-splitter_v5_4x20_slm.stl`](v-splitter_v5_4x20_slm.stl) | High-detail STL mesh for FDM/SLA fit-check prototyping |
 | [`v-splitter_v5_4x20_slm.sc`](v-splitter_v5_4x20_slm.sc) | SolidCraft assembly/fillet history (mirrors Shapr3D half-body across `YZ` + applies all fillets) |
 | [`v-splitter_v5_4x17_slm_sharpr3d.step`](v-splitter_v5_4x17_slm_sharpr3d.step) | Editable Shapr3D half-body source (`-X` half) |
+| [`v-splitter_v5_4x20_slm_fea.png`](v-splitter_v5_4x20_slm_fea.png) | 3D FEA von Mises stress contour plot (`300 kgf` peak, `30°` V-spread) |
 | [`v-splitter_4x20_slm_sharpr3d.dxf`](v-splitter_4x20_slm_sharpr3d.dxf) | 2D profile DXF export from Shapr3D |
