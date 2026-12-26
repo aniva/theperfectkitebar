@@ -509,12 +509,12 @@ scene.environmentIntensity = 0.85;
 
 const camera = new THREE.PerspectiveCamera(35, 1, 0.5, 5000);
 camera.up.set(0, 0, 1);
-camera.position.set(190, -430, 185);
+camera.position.set(240, -560, 120);
 
 const controls = new OrbitControls(camera, renderer.domElement);
 controls.enableDamping = true;
 controls.dampingFactor = 0.065;
-controls.target.set(0, 0, 8);
+controls.target.set(0, 0, -25);
 
 function resizeViewport() {
   const w = viewportEl.clientWidth || window.innerWidth;
@@ -546,18 +546,18 @@ rimLight.position.set(0, 380, 140);
 scene.add(rimLight);
 scene.add(new THREE.HemisphereLight(0xdbeafe, 0x1e2430, 0.35));
 
-// Subtle studio floor shadow + CAD grid
+// Subtle studio floor shadow + CAD grid (below vertical QR -> Swivel -> Bar -> V-Splitter stack)
 const shadowPlane = new THREE.Mesh(
   new THREE.PlaneGeometry(1600, 1600),
   new THREE.ShadowMaterial({ opacity: 0.28 })
 );
-shadowPlane.position.z = -38;
+shadowPlane.position.z = -212;
 shadowPlane.receiveShadow = true;
 scene.add(shadowPlane);
 
 const grid = new THREE.GridHelper(900, 36, 0x334155, 0x1e2636);
 grid.rotation.x = Math.PI / 2;
-grid.position.z = -38.2;
+grid.position.z = -212.2;
 grid.material.opacity = 0.4;
 grid.material.transparent = true;
 scene.add(grid);
@@ -1187,20 +1187,21 @@ function updateLayout() {
   for (const m of rightKnobMeshes) m.position.x = knobExplode;
   for (const m of leftKnobMeshes)  m.position.x = knobExplode;
 
-  // Zero-Plastic Ti Load Path along Y axis (QR V6 -> Swivel V5 -> Bar Center -> V-Splitter V5)
-  swivelGroup.position.set(0, -78 - t * 35, 0);
-  swivelGroup.rotation.set(-Math.PI / 2, 0, 0);
-  swivelHousingSub.position.set(0, 0, -t * 28);
+  // Vertical Zero-Plastic Ti Load Path along +Z: QR V6 (bottom) -> Swivel V5 -> Bar (Z=0) -> V-Splitter V5 (top)
+  qrGroup.position.set(0, 0, -148 - t * 65);
+  qrGroup.rotation.set(0, 0, 0);
+  qrCaseSub.position.set(0, 0, t * 34); // push-away release motion along +Z
+
+  swivelGroup.position.set(0, 0, -90 - t * 22);
+  swivelGroup.rotation.set(0, 0, 0);
+  swivelHousingSub.position.set(0, 0, -t * 24);
   swivelShaftSub.position.set(0, 0, 0);
-  swivelRing1Sub.position.set(t * 20, 0, t * 14);
-  swivelRing2Sub.position.set(-t * 20, 0, t * 14);
-  swivelCapSub.position.set(0, 0, t * 44);
+  swivelRing1Sub.position.set(t * 18, 0, t * 12);
+  swivelRing2Sub.position.set(-t * 18, 0, t * 12);
+  swivelCapSub.position.set(0, 0, t * 38);
 
-  qrGroup.position.set(0, -165 - t * 85, 0);
-  qrCaseSub.position.set(0, -t * 32, 0);
-
-  vSplitterGroup.position.set(0, 115 + t * 55, 0);
-  vSplitterGroup.rotation.set(-Math.PI / 2, 0, Math.PI / 2);
+  vSplitterGroup.position.set(0, 0, 125 + t * 50);
+  vSplitterGroup.rotation.set(0, 0, Math.PI / 2); // top trim-guide bar parallel to kite bar (X)
 
   for (const item of fastenerItems) {
     if (item.kind === 'center-bolt') {
@@ -1608,7 +1609,8 @@ document.querySelectorAll('.clip-btn').forEach((btn) => {
   btn.addEventListener('click', () => {
     document.querySelectorAll('.clip-btn').forEach(b => b.classList.remove('active'));
     btn.classList.add('active'); activeClipAxis = btn.dataset.axis;
-    clipSlider.min = activeClipAxis === 'x' ? -300 : -40; clipSlider.max = activeClipAxis === 'x' ? 300 : 60;
+    clipSlider.min = activeClipAxis === 'x' ? -300 : activeClipAxis === 'z' ? -220 : -40;
+    clipSlider.max = activeClipAxis === 'x' ?  300 : activeClipAxis === 'z' ?  180 :  60;
     clipSlider.value = 0; applyClip();
   });
 });
@@ -1621,10 +1623,10 @@ function animateCamera(pos, target) {
 document.querySelectorAll('.cam-btn').forEach((btn) => {
   btn.addEventListener('click', () => {
     const v = btn.dataset.view;
-    if (v === 'iso')   animateCamera([190, -430, 185], [0, 0, 8]);
-    if (v === 'front') animateCamera([0, -540, 12], [0, 0, 12]);
-    if (v === 'top')   animateCamera([0, -1, 560], [0, 0, 0]);
-    if (v === 'side')  animateCamera([560, 0, 12], [0, 0, 12]);
+    if (v === 'iso')   animateCamera([240, -560, 120], [0, 0, -25]);
+    if (v === 'front') animateCamera([0, -640, -25], [0, 0, -25]);
+    if (v === 'top')   animateCamera([0, -1, 620], [0, 0, 0]);
+    if (v === 'side')  animateCamera([620, 0, -25], [0, 0, -25]);
   });
 });
 controls.addEventListener('start', () => { camAnim = null; });
