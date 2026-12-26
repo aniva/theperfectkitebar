@@ -10,11 +10,11 @@ Eliminates the last polymer component from the primary front-line load path (`Ti
 
 ## Final Geometry & Manufacturing Specs
 
-- **Architecture:** Open two-plate tapered truss (`2.50 mm` parallel Ti plates, `5.60 mm` open center channel) connected by a **solid `Ø 4.20 mm` sheeting saddle pin** (keeps both `4 mm` sheeting lines **parallel end-to-end** at `~8.2 mm` center-to-center / `4.2 mm` clear gap matching the Auto-Untwist V5 swivel & center hub), a `Ø 4.50 mm` round right-shoulder pin, and a `4.40 mm` rounded left safety wing.
-- **Envelope:** `34.2 × 28.5 × 10.6 mm`
-- **Volume & Mass:** `2,622.6 mm³` (**`11.62 g`** in SLM Ti-6Al-4V, 1 closed solid, `177` faces)
+- **Architecture:** Open two-plate tapered truss (`2.50 mm` parallel Ti plates, `5.60 mm` open center channel) with a compact **`Ø 12.6 mm` bottom stem**, **solid `Ø 4.20 mm` sheeting saddle pin** (parallel `4 mm` sheeting lines end-to-end at `~8.2 mm` center-to-center / `4.2 mm` gap), **asymmetric left-wing inner wall gussets** (`1.6 × 4.65 mm` tapered into both cheek walls), `Ø 4.50 mm` round right-shoulder pin, and `4.40 mm` rounded left safety wing.
+- **Envelope:** `34.75 × 25.30 × 10.60 mm`
+- **Volume & Mass:** `2,251.0 mm³` (**`9.97 g`** in SLM Ti-6Al-4V, 1 closed solid, `153` faces)
 - **Symmetry:** Equal `13.00 mm` lever arms from the sheeting saddle (`Y = 0`) to both the left safety bore (`Y = +13.0 mm`) and right round shoulder pin (`Y = -13.0 mm`) for dead-level trim indication at 12 o'clock.
-- **Thinnest Structural Wall:** `2.02 mm` (`0` violations below JLC3DP's `1.50 mm` SLM Ti floor).
+- **Thinnest Structural Wall:** `2.50 mm` (`0` violations below JLC3DP's `1.50 mm` SLM Ti floor).
 - **Zero Sharp Rope Edges:**
   - Outer plate faces (perimeter, tapered struts, bottom stem, trapezoidal window, left wingtip): `R = 0.80 mm`
   - Inner plate edges (continuous uniform perimeter `R = 0.50 mm`, inner trapezoidal window `R = 0.75 mm`, left wing inner bottom `R = 0.55 mm`)
@@ -29,17 +29,15 @@ Eliminates the last polymer component from the primary front-line load path (`Ti
 
 ![V-Splitter V5 3D FEA Von Mises Stress (300 kgf Peak, 30° V-Spread)](v-splitter_v5_4x20_slm_fea.png)
 
-Evaluated on a **44,429-tet 3D linear elasticity mesh** (`gmsh` + `scikit-fem`) under worst-case **`30°` full V-split spread (`±15°` each front line)** with the upper `Ø 4.20 mm` solid sheeting saddle pin arc constrained:
+Evaluated on a **40,047-tet 3D linear elasticity mesh** (`gmsh` + `scikit-fem`) under worst-case **`30°` full V-split spread (`±15°` each front line)** with the upper `Ø 4.20 mm` solid sheeting saddle pin arc constrained:
 
 | Load Case | Total Load | Peak Skin Stress | 99.5th %ile | Max Disp. | Safety Factor (`800 MPa` Yield) | Target |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| **Operating** | `150 kgf` (`1.47 kN`) | `250 MPa` | `138 MPa` | `0.039 mm` | **`3.21×`** (`5.81×` p99.5) | PASS |
-| **Peak / Jump** | `300 kgf` (`2.94 kN`) | `499 MPa` | `276 MPa` | `0.078 mm` | **`1.60×`** (`2.90×` p99.5) | PASS (`≥ 1.5×`) |
-| **Ultimate / Proof** | `500 kgf` (`4.91 kN`) | `832 MPa`* | `459 MPa` | `0.130 mm` | **`1.74×` p99.5** (`0.96×` peak skin) | PASS (UTS `~1,100 MPa`) |
-| **Flag-Out (Left Wing Only)** | `150 kgf` (`1.47 kN`) | `707 MPa` | — | `0.190 mm` | **`1.13×`** | PASS |
-| **Solid `Ø 4.20 mm` Saddle Pin** | `300 / 500 kgf` | `219 / 366 MPa` | — | — | **`3.65×` @ 300 / `2.19×` @ 500** | PASS |
-
-*\*Localized single-element skin peak at the left under-wing fillet `(3.3, 10.2, 11.2)`; well below SLM Ti-6Al-4V ultimate tensile strength (`~1,050–1,150 MPa`).*
+| **Operating** | `150 kgf` (`1.47 kN`) | `201 MPa` | `138 MPa` | `0.043 mm` | **`3.97×`** (`5.78×` p99.5) | PASS |
+| **Peak / Jump** | `300 kgf` (`2.94 kN`) | `403 MPa` | `277 MPa` | `0.085 mm` | **`1.99×`** (`2.89×` p99.5) | PASS (`≥ 1.5×`) |
+| **Ultimate / Proof** | `500 kgf` (`4.91 kN`) | `671 MPa` | `461 MPa` | `0.142 mm` | **`1.19×`** (`1.74×` p99.5) | PASS (`≥ 1.0×`) |
+| **Flag-Out (Left Wing Only)** | `150 kgf` (`1.47 kN`) | `771 MPa` | — | `0.212 mm` | **`1.04×`** | PASS |
+| **Solid `Ø 4.20 mm` Saddle Pin** | `300 / 500 kgf` | `219 / 364 MPa` | — | — | **`3.66×` @ 300 / `2.20×` @ 500** | PASS |
 
 ---
 
