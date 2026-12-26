@@ -840,8 +840,8 @@ function updateDownloadButtonState() {
 
 function generateOrderGuideMd(selectedParts) {
   const parts = selectedParts || getSelectedParts();
-  const shoulderCm = ((40 + 2 * tubeLenMm) / 10).toFixed(1);
-  const totalCm = ((40 + 2 * tubeLenMm + 2 * 45.5) / 10).toFixed(1);
+  const shoulderCm = ((HUB_LEN + 2 * tubeLenMm) / 10).toFixed(1);
+  const totalCm = ((HUB_LEN + 2 * tubeLenMm + 2 * 45.5) / 10).toFixed(1);
   const gapMm = Math.max(0, tubeLenMm - 155);
   const lines = [
     `# ${manifest?.name || 'The Perfect Kite Bar (TPKB)'} — Print & Material Guide`,
@@ -850,7 +850,7 @@ function generateOrderGuideMd(selectedParts) {
     '',
     '## 1. Configured Bar Dimensions & Colors',
     `- **Carbon Tubes (2×):** \`OD 22.0 mm / ID 20.0 mm\`, cut to **\`${tubeLenMm} mm\` (\`${(tubeLenMm/10).toFixed(1)} cm\`)** each`,
-    `- **Tube-End to Tube-End:** **\`${shoulderCm} cm\`** (\`40 mm\` hub + \`2 × ${tubeLenMm} mm\`)`,
+    `- **Tube-End to Tube-End:** **\`${shoulderCm} cm\`** (\`${HUB_LEN} mm\` hub + \`2 × ${tubeLenMm} mm\`)`,
     `- **Total Bar Width (tip-to-tip):** **\`${totalCm} cm\`** (internal sleeve clear gap: \`${gapMm} mm\`)`,
     `- **Left Side (−X):** Bar End **${capColor(buildColors['end-left'])}** • Knob **${capColor(buildColors['knob-left'])}** • Heat-Shrink Grip **${capColor(buildColors['grip-left'])}**`,
     `- **Right Side (+X):** Bar End **${capColor(buildColors['end-right'])}** • Knob **${capColor(buildColors['knob-right'])}** • Heat-Shrink Grip **${capColor(buildColors['grip-right'])}**`,
@@ -1092,13 +1092,14 @@ const rightKnobMeshes = [], leftKnobMeshes = [], rightEndBodyMeshes = [], leftEn
 let rightTubeMesh = null, leftTubeMesh = null, rightGripMesh = null, leftGripMesh = null;
 const fastenerItems = [];
 
+const HUB_LEN = 50, HUB_HALF = HUB_LEN / 2;
 const CENTER_HOLES = [
-  { side: +1, x:  34, dir: new THREE.Vector3(0,  0.0000,  1.0) },
-  { side: +1, x:  48, dir: new THREE.Vector3(0, -0.8660, -0.5) },
-  { side: +1, x:  62, dir: new THREE.Vector3(0,  0.8660, -0.5) },
-  { side: -1, x: -34, dir: new THREE.Vector3(0,  0.0000,  1.0) },
-  { side: -1, x: -48, dir: new THREE.Vector3(0,  0.8660, -0.5) },
-  { side: -1, x: -62, dir: new THREE.Vector3(0, -0.8660, -0.5) },
+  { side: +1, x:  HUB_HALF + 14, dir: new THREE.Vector3(0,  0.0000,  1.0) },
+  { side: +1, x:  HUB_HALF + 28, dir: new THREE.Vector3(0, -0.8660, -0.5) },
+  { side: +1, x:  HUB_HALF + 42, dir: new THREE.Vector3(0,  0.8660, -0.5) },
+  { side: -1, x: -(HUB_HALF + 14), dir: new THREE.Vector3(0,  0.0000,  1.0) },
+  { side: -1, x: -(HUB_HALF + 28), dir: new THREE.Vector3(0,  0.8660, -0.5) },
+  { side: -1, x: -(HUB_HALF + 42), dir: new THREE.Vector3(0, -0.8660, -0.5) },
 ];
 const END_HOLES = [
   { side: +1, d: 14, dir: new THREE.Vector3(0,  0.0000,  1.0) },
@@ -1129,8 +1130,8 @@ function buildFasteners() {
 let explodePct = 0, targetExplodePct = 0, tubeLenMm = 200, camAnim = null;
 
 function updateDimensionsUI() {
-  const shoulderCm = ((40 + 2 * tubeLenMm) / 10).toFixed(1);
-  const totalCm = ((40 + 2 * tubeLenMm + 2 * 45.5) / 10).toFixed(1);
+  const shoulderCm = ((HUB_LEN + 2 * tubeLenMm) / 10).toFixed(1);
+  const totalCm = ((HUB_LEN + 2 * tubeLenMm + 2 * 45.5) / 10).toFixed(1);
   const gapMm = Math.max(0, tubeLenMm - 155);
   document.getElementById('sum-shoulder').textContent = shoulderCm + ' cm';
   document.getElementById('sum-total').textContent = totalCm + ' cm';
@@ -1148,11 +1149,11 @@ function rebuildTubes() {
     old.parent?.remove(old); old.geometry.dispose();
   }
   const rightHoles = [
-    ...CENTER_HOLES.filter(h => h.side === +1).map(h => ({ localX: h.x - 20, dir: h.dir })),
+    ...CENTER_HOLES.filter(h => h.side === +1).map(h => ({ localX: h.x - HUB_HALF, dir: h.dir })),
     ...END_HOLES.filter(h => h.side === +1).map(h => ({ localX: tubeLenMm - h.d, dir: h.dir })),
   ];
   const leftHoles = [
-    ...CENTER_HOLES.filter(h => h.side === -1).map(h => ({ localX: h.x + 20, dir: h.dir })),
+    ...CENTER_HOLES.filter(h => h.side === -1).map(h => ({ localX: h.x + HUB_HALF, dir: h.dir })),
     ...END_HOLES.filter(h => h.side === -1).map(h => ({ localX: -(tubeLenMm - h.d), dir: h.dir })),
   ];
   rightTubeMesh = createDrilledCarbonTube(tubeLenMm, +1, rightHoles);
@@ -1174,12 +1175,12 @@ function updateLayout() {
   const tubeExplode = t * 90, gripExplode = t * 155, endExplode = t * 235;
   const boltRadial = t * 34, nutRadial = t * 30;
 
-  rightTubeGroup.position.x =  20 + tubeExplode;
-  leftTubeGroup.position.x  = -20 - tubeExplode;
-  rightGripGroup.position.x =  20 + gripExplode;
-  leftGripGroup.position.x  = -20 - gripExplode;
+  rightTubeGroup.position.x =  HUB_HALF + tubeExplode;
+  leftTubeGroup.position.x  = -HUB_HALF - tubeExplode;
+  rightGripGroup.position.x =  HUB_HALF + gripExplode;
+  leftGripGroup.position.x  = -HUB_HALF - gripExplode;
 
-  const endX = 20 + tubeLenMm;
+  const endX = HUB_HALF + tubeLenMm;
   rightEndGroup.position.x =  endX + endExplode;
   leftEndGroup.position.x  = -endX - endExplode;
 

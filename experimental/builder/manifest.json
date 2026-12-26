@@ -3,7 +3,7 @@
   "repo_raw_base": "https://raw.githubusercontent.com/aniva/theperfectkitebar/main/",
   "repo_media_base": "https://media.githubusercontent.com/media/aniva/theperfectkitebar/main/",
   "viewer_models": {
-    "center_piece": "experimental/bar_center_piece/bar-center-piece_22-20_3_holes_v3.step",
+    "center_piece": "experimental/bar_center_piece/bar-center-piece_22-20_3_holes_v4_split.step",
     "bar_end_body": "experimental/bar_end/bar-end-body_22-20_3_holes_v3_native.step",
     "bar_end_knob": "experimental/bar_end/bar-end-knob_22-20_3_holes_v3_native.step",
     "swivel_housing": "hardware/swivel/sheeting_rope_4mm/bearing_ZR51103/swivel_housing_and_shaft/variant_4/swivel-housing_4.5x36x17x3x9_slm.step",
@@ -17,18 +17,18 @@
   "parts": [
     {
       "id": "center_piece",
-      "label": "Bar Center Piece (v3)",
-      "step": "experimental/bar_center_piece/bar-center-piece_22-20_3_holes_v3.step",
-      "doc": "experimental/bar_center_piece/bar-center-piece_22-20_3_holes_v3.md",
+      "label": "Bar Center Piece (v4 Split — 50 mm)",
+      "step": "experimental/bar_center_piece/bar-center-piece_22-20_3_holes_v4_split.step",
+      "doc": "experimental/bar_center_piece/bar-center-piece_22-20_3_holes_v4_split.md",
       "zip_name": "01_bar-center-piece_x1.step",
       "qty": 1,
       "vendor": "JLC3DP",
       "process": "SLM Metal 3D Printing",
       "material": "Titanium (Ti-6Al-4V)",
       "finish": "Brushed / Sandblasted Smooth",
-      "weight_g": 75.4,
+      "weight_g": 82.4,
       "include_in_zip": true,
-      "notes": "Single closed solid (>1.24 mm walls, R 1.80 mm sheeting-line rim). Upload directly to JLC3DP."
+      "notes": "Single closed solid (50 mm hub, split 32.4 x 11.0 mm throat with Ø 5.0 mm R 3.8 mm hourglass pin, >1.24 mm walls, R 1.80 mm rim). Upload directly to JLC3DP."
     },
     {
       "id": "bar_end_body",
