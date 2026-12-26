@@ -291,6 +291,9 @@
       <label class="toggle"><span>Bar Ends</span><input type="checkbox" id="vis-ends" checked /></label>
       <label class="toggle"><span>End Knobs</span><input type="checkbox" id="vis-knobs" checked /></label>
       <label class="toggle"><span>M2 Bolts &amp; Hex Nuts</span><input type="checkbox" id="vis-bolts" checked /></label>
+      <label class="toggle"><span>Swivel V5 (Ti + MJF)</span><input type="checkbox" id="vis-swivel" checked /></label>
+      <label class="toggle"><span>Quick Release V6</span><input type="checkbox" id="vis-qr" checked /></label>
+      <label class="toggle"><span>V-Splitter V5 (Ti SLM)</span><input type="checkbox" id="vis-vsplitter" checked /></label>
     </div>
 
     <div class="divider"></div>
@@ -472,6 +475,7 @@ import { Brush, Evaluator, SUBTRACTION } from 'https://esm.sh/three-bvh-csg@0.0.
 
 let manifest = null;
 let REPO_RAW_BASE = 'https://raw.githubusercontent.com/aniva/theperfectkitebar/main/';
+let REPO_MEDIA_BASE = 'https://media.githubusercontent.com/media/aniva/theperfectkitebar/main/';
 const buildColors = {
   'end-left': 'black', 'end-right': 'white',
   'knob-left': 'black', 'knob-right': 'white',
@@ -640,12 +644,75 @@ function makeGripTextures(colorKey = 'black') {
 let gripTexLeft  = makeGripTextures('black');
 let gripTexRight = makeGripTextures('black');
 
+// --- Procedural Brushed Titanium (SLM) + Rough Dark Grey/Black MJF (SLS/ABS) Textures ---
+function makeBrushedTitaniumTextures() {
+  const size = 256;
+  const col = document.createElement('canvas'), bmp = document.createElement('canvas'), rgh = document.createElement('canvas');
+  col.width = bmp.width = rgh.width = size; col.height = bmp.height = rgh.height = size;
+  const cCtx = col.getContext('2d'), bCtx = bmp.getContext('2d'), rCtx = rgh.getContext('2d');
+  cCtx.fillStyle = '#aeb7c2'; cCtx.fillRect(0, 0, size, size);
+  bCtx.fillStyle = '#808080'; bCtx.fillRect(0, 0, size, size);
+  rCtx.fillStyle = '#5c5c5c'; rCtx.fillRect(0, 0, size, size);
+  let seed = 1337;
+  const rand = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
+  for (let y = 0; y < size; y++) {
+    const shade = Math.floor(158 + (rand() - 0.5) * 32);
+    cCtx.fillStyle = `rgb(${shade - 6},${shade},${shade + 9})`;
+    cCtx.fillRect(0, y, size, 1);
+    const bVal = Math.floor(128 + (rand() - 0.5) * 70);
+    bCtx.fillStyle = `rgb(${bVal},${bVal},${bVal})`;
+    bCtx.fillRect(0, y, size, 1);
+    const rVal = Math.floor(88 + (rand() - 0.5) * 36);
+    rCtx.fillStyle = `rgb(${rVal},${rVal},${rVal})`;
+    rCtx.fillRect(0, y, size, 1);
+  }
+  const map = new THREE.CanvasTexture(col), bump = new THREE.CanvasTexture(bmp), rough = new THREE.CanvasTexture(rgh);
+  map.colorSpace = THREE.SRGBColorSpace;
+  for (const t of [map, bump, rough]) {
+    t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(3, 3);
+    t.anisotropy = renderer.capabilities.getMaxAnisotropy();
+  }
+  return { map, bump, rough };
+}
+
+function makeRoughMjfTextures() {
+  const size = 256;
+  const col = document.createElement('canvas'), bmp = document.createElement('canvas'), rgh = document.createElement('canvas');
+  col.width = bmp.width = rgh.width = size; col.height = bmp.height = rgh.height = size;
+  const cCtx = col.getContext('2d'), bCtx = bmp.getContext('2d'), rCtx = rgh.getContext('2d');
+  const cImg = cCtx.createImageData(size, size), bImg = bCtx.createImageData(size, size), rImg = rCtx.createImageData(size, size);
+  let seed = 4242;
+  const rand = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
+  for (let i = 0; i < size * size; i++) {
+    const n = rand();
+    const base = Math.floor(28 + n * 16); // rough dark charcoal / almost-black MJF PA12/PA11
+    const idx = i * 4;
+    cImg.data[idx] = base; cImg.data[idx + 1] = base + 1; cImg.data[idx + 2] = base + 4; cImg.data[idx + 3] = 255;
+    const bv = Math.floor(90 + n * 115);
+    bImg.data[idx] = bImg.data[idx + 1] = bImg.data[idx + 2] = bv; bImg.data[idx + 3] = 255;
+    const rv = Math.floor(205 + n * 42); // high roughness (~0.85-0.96)
+    rImg.data[idx] = rImg.data[idx + 1] = rImg.data[idx + 2] = rv; rImg.data[idx + 3] = 255;
+  }
+  cCtx.putImageData(cImg, 0, 0); bCtx.putImageData(bImg, 0, 0); rCtx.putImageData(rImg, 0, 0);
+  const map = new THREE.CanvasTexture(col), bump = new THREE.CanvasTexture(bmp), rough = new THREE.CanvasTexture(rgh);
+  map.colorSpace = THREE.SRGBColorSpace;
+  for (const t of [map, bump, rough]) {
+    t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(4, 4);
+    t.anisotropy = renderer.capabilities.getMaxAnisotropy();
+  }
+  return { map, bump, rough };
+}
+
+const tiTex = makeBrushedTitaniumTextures();
+const mjfTex = makeRoughMjfTextures();
+
 // --- Materials ---
-const matTitanium    = new THREE.MeshPhysicalMaterial({ color: 0xc2cbd6, metalness: 0.88, roughness: 0.26, clearcoat: 0.12, clearcoatRoughness: 0.3, side: THREE.DoubleSide });
-const matBarEndLeft  = new THREE.MeshPhysicalMaterial({ color: PART_COLORS.black, metalness: 0.06, roughness: 0.56, sheen: 0.2, sheenColor: new THREE.Color(0x334155), side: THREE.DoubleSide });
-const matBarEndRight = new THREE.MeshPhysicalMaterial({ color: PART_COLORS.white, metalness: 0.04, roughness: 0.48, clearcoat: 0.15, clearcoatRoughness: 0.35, side: THREE.DoubleSide });
-const matKnobLeft    = new THREE.MeshPhysicalMaterial({ color: 0x111419, metalness: 0.08, roughness: 0.40, clearcoat: 0.28, clearcoatRoughness: 0.26, side: THREE.DoubleSide });
-const matKnobRight   = new THREE.MeshPhysicalMaterial({ color: 0xeef1f5, metalness: 0.05, roughness: 0.38, clearcoat: 0.28, clearcoatRoughness: 0.26, side: THREE.DoubleSide });
+const matTitanium    = new THREE.MeshPhysicalMaterial({ map: tiTex.map, bumpMap: tiTex.bump, bumpScale: 0.04, roughnessMap: tiTex.rough, color: 0xffffff, metalness: 0.88, roughness: 1.0, clearcoat: 0.08, clearcoatRoughness: 0.36, side: THREE.DoubleSide });
+const matMjfRough    = new THREE.MeshPhysicalMaterial({ map: mjfTex.map, bumpMap: mjfTex.bump, bumpScale: 0.14, roughnessMap: mjfTex.rough, color: 0xffffff, metalness: 0.02, roughness: 1.0, sheen: 0.12, sheenColor: new THREE.Color(0x2a2f38), side: THREE.DoubleSide });
+const matBarEndLeft  = new THREE.MeshPhysicalMaterial({ bumpMap: mjfTex.bump, bumpScale: 0.12, roughnessMap: mjfTex.rough, color: PART_COLORS.black, metalness: 0.03, roughness: 0.92, sheen: 0.14, sheenColor: new THREE.Color(0x334155), side: THREE.DoubleSide });
+const matBarEndRight = new THREE.MeshPhysicalMaterial({ bumpMap: mjfTex.bump, bumpScale: 0.10, color: PART_COLORS.white, metalness: 0.03, roughness: 0.72, side: THREE.DoubleSide });
+const matKnobLeft    = new THREE.MeshPhysicalMaterial({ bumpMap: mjfTex.bump, bumpScale: 0.10, color: 0x181b20, metalness: 0.04, roughness: 0.82, side: THREE.DoubleSide });
+const matKnobRight   = new THREE.MeshPhysicalMaterial({ bumpMap: mjfTex.bump, bumpScale: 0.08, color: 0xeef1f5, metalness: 0.03, roughness: 0.68, side: THREE.DoubleSide });
 const matCarbon      = new THREE.MeshPhysicalMaterial({ map: carbonTex.map, bumpMap: carbonTex.bump, bumpScale: 0.10, color: 0xffffff, metalness: 0.15, roughness: 0.30, clearcoat: 0.78, clearcoatRoughness: 0.16, transparent: true, opacity: 1.0, side: THREE.DoubleSide });
 const matGripLeft    = new THREE.MeshPhysicalMaterial({ map: gripTexLeft.map, bumpMap: gripTexLeft.bump, bumpScale: 0.28, roughnessMap: gripTexLeft.rough, color: 0xffffff, metalness: 0.02, roughness: 1.0, transparent: true, opacity: 1.0, side: THREE.DoubleSide });
 const matGripRight   = new THREE.MeshPhysicalMaterial({ map: gripTexRight.map, bumpMap: gripTexRight.bump, bumpScale: 0.28, roughnessMap: gripTexRight.rough, color: 0xffffff, metalness: 0.02, roughness: 1.0, transparent: true, opacity: 1.0, side: THREE.DoubleSide });
@@ -662,7 +729,7 @@ const matCadEndL   = new THREE.MeshPhysicalMaterial({ color: 0x94a3b8, metalness
 const matCadKnob   = new THREE.MeshPhysicalMaterial({ color: 0x38bdf8, metalness: 0.15, roughness: 0.40, side: THREE.DoubleSide });
 
 const allMaterials = [
-  matTitanium, matBarEndLeft, matBarEndRight, matKnobLeft, matKnobRight,
+  matTitanium, matMjfRough, matBarEndLeft, matBarEndRight, matKnobLeft, matKnobRight,
   matCarbon, matGripLeft, matGripRight, matStainless, matBrassNut, matEdge, matBrepEdge,
   matCadCenter, matCadTube, matCadGrip, matCadEndR, matCadEndL, matCadKnob
 ];
@@ -723,13 +790,25 @@ function registerSelectable(mesh, info) {
 
 // --- Fetch & Print Pack Helpers ---
 function repoUrlCandidates(repoPath) {
-  return ['../../' + repoPath, REPO_RAW_BASE + repoPath];
+  return ['../../' + repoPath, REPO_RAW_BASE + repoPath, REPO_MEDIA_BASE + repoPath];
+}
+function isGitLfsPointer(bytes) {
+  if (!bytes || bytes.length > 512) return false;
+  const head = new TextDecoder().decode(bytes.subarray(0, 48));
+  return head.startsWith('version https://git-lfs.github.com/spec/v1');
 }
 async function fetchRepoBytes(repoPath) {
   let lastErr;
   for (const url of repoUrlCandidates(repoPath)) {
-    try { const res = await fetch(url, { cache: 'no-store' }); if (res.ok) return new Uint8Array(await res.arrayBuffer()); lastErr = new Error(`${url} -> HTTP ${res.status}`); }
-    catch (e) { lastErr = e; }
+    try {
+      const res = await fetch(url, { cache: 'no-store' });
+      if (res.ok) {
+        const bytes = new Uint8Array(await res.arrayBuffer());
+        if (isGitLfsPointer(bytes)) { lastErr = new Error('Git LFS pointer at ' + url); continue; }
+        return bytes;
+      }
+      lastErr = new Error(`${url} -> HTTP ${res.status}`);
+    } catch (e) { lastErr = e; }
   }
   throw lastErr;
 }
@@ -1001,7 +1080,13 @@ const assembly = new THREE.Group(); scene.add(assembly);
 const centerGroup = new THREE.Group(), rightTubeGroup = new THREE.Group(), leftTubeGroup = new THREE.Group();
 const rightGripGroup = new THREE.Group(), leftGripGroup = new THREE.Group();
 const rightEndGroup = new THREE.Group(), leftEndGroup = new THREE.Group(), fastenersGroup = new THREE.Group();
-assembly.add(centerGroup, rightTubeGroup, leftTubeGroup, rightGripGroup, leftGripGroup, rightEndGroup, leftEndGroup, fastenersGroup);
+const swivelGroup = new THREE.Group(), qrGroup = new THREE.Group(), vSplitterGroup = new THREE.Group();
+const swivelHousingSub = new THREE.Group(), swivelShaftSub = new THREE.Group();
+const swivelRing1Sub = new THREE.Group(), swivelRing2Sub = new THREE.Group(), swivelCapSub = new THREE.Group();
+swivelGroup.add(swivelHousingSub, swivelShaftSub, swivelRing1Sub, swivelRing2Sub, swivelCapSub);
+const qrMechSub = new THREE.Group(), qrCaseSub = new THREE.Group();
+qrGroup.add(qrMechSub, qrCaseSub);
+assembly.add(centerGroup, rightTubeGroup, leftTubeGroup, rightGripGroup, leftGripGroup, rightEndGroup, leftEndGroup, fastenersGroup, swivelGroup, qrGroup, vSplitterGroup);
 
 const rightKnobMeshes = [], leftKnobMeshes = [], rightEndBodyMeshes = [], leftEndBodyMeshes = [];
 let rightTubeMesh = null, leftTubeMesh = null, rightGripMesh = null, leftGripMesh = null;
@@ -1102,6 +1187,21 @@ function updateLayout() {
   for (const m of rightKnobMeshes) m.position.x = knobExplode;
   for (const m of leftKnobMeshes)  m.position.x = knobExplode;
 
+  // Zero-Plastic Ti Load Path along Y axis (QR V6 -> Swivel V5 -> Bar Center -> V-Splitter V5)
+  swivelGroup.position.set(0, -78 - t * 35, 0);
+  swivelGroup.rotation.set(-Math.PI / 2, 0, 0);
+  swivelHousingSub.position.set(0, 0, -t * 28);
+  swivelShaftSub.position.set(0, 0, 0);
+  swivelRing1Sub.position.set(t * 20, 0, t * 14);
+  swivelRing2Sub.position.set(-t * 20, 0, t * 14);
+  swivelCapSub.position.set(0, 0, t * 44);
+
+  qrGroup.position.set(0, -165 - t * 85, 0);
+  qrCaseSub.position.set(0, -t * 32, 0);
+
+  vSplitterGroup.position.set(0, 115 + t * 55, 0);
+  vSplitterGroup.rotation.set(-Math.PI / 2, 0, Math.PI / 2);
+
   for (const item of fastenerItems) {
     if (item.kind === 'center-bolt') {
       const r = item.rBase + boltRadial;
@@ -1170,7 +1270,8 @@ function showAllParts() {
   centerGroup.visible = rightTubeGroup.visible = leftTubeGroup.visible = true;
   rightGripGroup.visible = leftGripGroup.visible = (+gripAlphaSlider.value > 0);
   rightEndGroup.visible = leftEndGroup.visible = fastenersGroup.visible = true;
-  ['vis-center', 'vis-grip', 'vis-tubes', 'vis-ends', 'vis-knobs', 'vis-bolts'].forEach(id => { document.getElementById(id).checked = true; });
+  swivelGroup.visible = qrGroup.visible = vSplitterGroup.visible = true;
+  ['vis-center', 'vis-grip', 'vis-tubes', 'vis-ends', 'vis-knobs', 'vis-bolts', 'vis-swivel', 'vis-qr', 'vis-vsplitter'].forEach(id => { document.getElementById(id).checked = true; });
   updateStencilVisibility(); updateSelectionBox();
 }
 function hideAllParts() {
@@ -1178,8 +1279,8 @@ function hideAllParts() {
   centerGroup.visible = rightTubeGroup.visible = leftTubeGroup.visible = false;
   rightGripGroup.visible = leftGripGroup.visible = false;
   for (const m of [...rightEndBodyMeshes, ...leftEndBodyMeshes, ...rightKnobMeshes, ...leftKnobMeshes]) m.visible = false;
-  fastenersGroup.visible = false;
-  ['vis-center', 'vis-grip', 'vis-tubes', 'vis-ends', 'vis-knobs', 'vis-bolts'].forEach(id => { document.getElementById(id).checked = false; });
+  fastenersGroup.visible = swivelGroup.visible = qrGroup.visible = vSplitterGroup.visible = false;
+  ['vis-center', 'vis-grip', 'vis-tubes', 'vis-ends', 'vis-knobs', 'vis-bolts', 'vis-swivel', 'vis-qr', 'vis-vsplitter'].forEach(id => { document.getElementById(id).checked = false; });
   clearSelection(); updateStencilVisibility();
 }
 
@@ -1229,6 +1330,7 @@ async function init() {
     if (!manRes.ok) throw new Error('Could not load manifest.json');
     manifest = await manRes.json();
     if (manifest.repo_raw_base) REPO_RAW_BASE = manifest.repo_raw_base;
+    if (manifest.repo_media_base) REPO_MEDIA_BASE = manifest.repo_media_base;
     renderDownloadList();
 
     setProgress(16, 'Initializing 3D engine…');
@@ -1261,6 +1363,35 @@ async function init() {
     const leftKnob = buildGroupFromOcct(endKnobRes, () => matKnobLeft, () => matCadKnob, () => ({ key: 'left-knob', label: 'Left End Knob', meta: 'Removable end cap' }));
     leftKnob.rotation.z = Math.PI; leftKnob.children.forEach(m => leftKnobMeshes.push(m));
     leftEndGroup.add(leftBody, leftKnob);
+
+    // Optional load-path components (Swivel V5, V-Splitter V5, Quick Release V6)
+    const vm = manifest.viewer_models || {};
+    async function loadOptionalStep(repoPath, targetGroup, realMat, cadMat, infoObj, postFn) {
+      if (!repoPath) return;
+      try {
+        const bytes = await fetchRepoBytes(repoPath);
+        const res = occt.ReadStepFile(bytes, { linearUnit: 'millimeter', linearDeflection: 0.08, angularDeflection: 0.18 });
+        const g = buildGroupFromOcct(res, () => realMat, () => cadMat, () => infoObj);
+        if (postFn) postFn(g);
+        targetGroup.add(g);
+      } catch (e) { console.warn('Skipped optional model:', repoPath, e.message); }
+    }
+
+    setProgress(82, 'Loading Swivel V5 (Ti + MJF)…');
+    await Promise.all([
+      loadOptionalStep(vm.swivel_housing, swivelHousingSub, matTitanium, matCadCenter, { key: 'swivel-housing', label: 'Swivel Housing 4.5x36', meta: 'SLM Ti-6Al-4V • 51103CE' }),
+      loadOptionalStep(vm.swivel_shaft, swivelShaftSub, matTitanium, matCadCenter, { key: 'swivel-shaft', label: 'Swivel Shaft V5', meta: 'SLM Ti-6Al-4V • 2x Ø 6.8 grommets' }),
+      loadOptionalStep(vm.swivel_halfring, swivelRing1Sub, matMjfRough, matCadEndL, { key: 'swivel-ring-1', label: 'Swivel Half-Ring V5 (A)', meta: 'MJF PA11-HP • Spherical knot seat' }),
+      loadOptionalStep(vm.swivel_halfring, swivelRing2Sub, matMjfRough, matCadEndL, { key: 'swivel-ring-2', label: 'Swivel Half-Ring V5 (B)', meta: 'MJF PA11-HP • Rotated 180°' }, (g) => { g.rotation.z = Math.PI; }),
+      loadOptionalStep(vm.swivel_bellcap, swivelCapSub, matMjfRough, matCadEndL, { key: 'swivel-cap', label: 'Swivel Bell Cap V5', meta: 'MJF PA11-HP • Knurled • 2x M3x14' }),
+    ]);
+
+    setProgress(89, 'Loading V-Splitter V5 & Quick Release V6…');
+    await Promise.all([
+      loadOptionalStep(vm.v_splitter, vSplitterGroup, matTitanium, matCadCenter, { key: 'v-splitter', label: 'V-Splitter V5', meta: 'SLM Ti-6Al-4V • 11.8 g • FEA SF 2.15×' }),
+      loadOptionalStep(vm.qr_mech, qrMechSub, matTitanium, matCadCenter, { key: 'qr-mech', label: 'Quick Release V6 Mech', meta: 'Grade 5 Ti • M4 assembly' }),
+      loadOptionalStep(vm.qr_case, qrCaseSub, matMjfRough, matCadEndL, { key: 'qr-case', label: 'Quick Release V6 Cuff', meta: 'MJF / SLS PA12 Nylon' }),
+    ]);
 
     setProgress(94, 'Assembling kite bar…');
     rebuildTubes();
@@ -1447,6 +1578,9 @@ document.getElementById('vis-tubes').addEventListener('change', (e) => { rightTu
 document.getElementById('vis-ends').addEventListener('change', (e) => { for (const m of [...rightEndBodyMeshes, ...leftEndBodyMeshes]) m.visible = e.target.checked; updateStencilVisibility(); });
 document.getElementById('vis-knobs').addEventListener('change', (e) => { for (const m of [...rightKnobMeshes, ...leftKnobMeshes]) m.visible = e.target.checked; updateStencilVisibility(); });
 document.getElementById('vis-bolts').addEventListener('change', (e) => fastenersGroup.visible = e.target.checked);
+document.getElementById('vis-swivel').addEventListener('change', (e) => { swivelGroup.visible = e.target.checked; updateStencilVisibility(); });
+document.getElementById('vis-qr').addEventListener('change', (e) => { qrGroup.visible = e.target.checked; updateStencilVisibility(); });
+document.getElementById('vis-vsplitter').addEventListener('change', (e) => { vSplitterGroup.visible = e.target.checked; updateStencilVisibility(); });
 document.getElementById('vis-edges').addEventListener('change', (e) => edgeLines.forEach(l => l.visible = e.target.checked));
 visBrepEdgesCb.addEventListener('change', (e) => setBrepEdges(e.target.checked));
 
