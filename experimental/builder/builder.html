@@ -1189,7 +1189,7 @@ function updateLayout() {
 
   // Vertical Zero-Plastic Ti Load Path along +Z: QR V6 (bottom) -> Swivel V5 -> Bar (Z=0) -> V-Splitter V5 (top)
   qrGroup.position.set(0, 0, -148 - t * 65);
-  qrGroup.rotation.set(0, 0, 0);
+  qrGroup.rotation.set(0, 0, Math.PI / 2);
   qrCaseSub.position.set(0, 0, t * 34); // push-away release motion along +Z
 
   swivelGroup.position.set(0, 0, -90 - t * 22);
