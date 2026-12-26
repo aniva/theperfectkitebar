@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Build Guides — TPKB</title>
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+  <header id="site-nav"></header>
+
+  <main class="container split-layout">
+    <aside class="sidebar">
+      <div class="sb-group">
+        <div class="sb-group-title">Guides</div>
+        <a class="sb-item active" href="#bom">Bill of Materials</a>
+        <a class="sb-item" href="#materials">Materials &amp; 3D Printing</a>
+        <a class="sb-item" href="#assembly">Assembly Overview</a>
+        <a class="sb-item" href="#polishing">Titanium Polishing</a>
+        <a class="sb-item" href="#safety">Proof Testing &amp; Safety</a>
+      </div>
+      <div class="sb-group">
+        <div class="sb-group-title">Tools</div>
+        <a class="sb-item" href="../builder/builder.html">3D Bar Builder ↗</a>
+        <a class="sb-item" href="../../docs/rope_calculator.html">Rope Calculator ↗</a>
+      </div>
+    </aside>
+
+    <section style="min-width:0;">
+      <div class="mobile-picker">
+        <label for="mobile-guide-select">Jump to Section</label>
+        <select id="mobile-guide-select">
+          <option value="#bom">Bill of Materials</option>
+          <option value="#materials">Materials &amp; 3D Printing</option>
+          <option value="#assembly">Assembly Overview</option>
+          <option value="#polishing">Titanium Polishing</option>
+          <option value="#safety">Proof Testing &amp; Safety</option>
+        </select>
+      </div>
+
+      <article class="md-body docs-article">
+        <h1>Build Guide</h1>
+        <p>
+          A concise, current-version guide to sourcing, printing, polishing, and assembling a complete
+          TPKB control bar (<code>OD 22 / ID 20 mm</code> inline titanium hub V8, Bar Ends V7,
+          Quick Release V6, Swivel V4, and V-Splitter V3/V4).
+        </p>
+
+        <h2 id="bom">1. Bill of Materials (Core Build)</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Component</th><th>Spec / Process</th><th>Qty</th><th>Typical Source</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Bar Center Piece (V8)</strong></td><td>SLM Titanium <code>Ti-6Al-4V</code> (OD 22/20)</td><td>1</td><td>JLC3DP</td></tr>
+              <tr><td><strong>Bar Ends + Knobs (V7)</strong></td><td>SLS <code>PA12</code> Nylon</td><td>2</td><td>JLC3DP</td></tr>
+              <tr><td><strong>Carbon Fiber Tube</strong></td><td>3K Twill <code>OD 22 / ID 20 mm</code></td><td>1–2</td><td>AliExpress / Carbon supplier</td></tr>
+              <tr><td><strong>Quick Release (V6)</strong></td><td>Laser-cut Grade 5 Ti + SLS/MJF Cuff (M4 or M6)</td><td>1</td><td>SendCutSend + JLC3DP</td></tr>
+              <tr><td><strong>Swivel (V4)</strong></td><td>SLM Ti / 316L Housing &amp; Shaft + SLS Cap + <code>51103CE</code> ceramic bearing</td><td>1</td><td>JLC3DP + Bearing supplier</td></tr>
+              <tr><td><strong>V-Splitter &amp; Cleat (V3/V4)</strong></td><td>MJF <code>PA12</code> + Clamcleat Racing Micro</td><td>1 set</td><td>JLC3DP + Marine shop</td></tr>
+              <tr><td><strong>Ropes &amp; Lines</strong></td><td>4 mm SK78 sheeting + chafe sleeve, 2.5 mm safety, 1.7 / 1.3 mm flying lines</td><td>1 set</td><td>Marlow / Robline</td></tr>
+              <tr><td><strong>Fasteners &amp; Grip</strong></td><td>M2 countersunk bolts &amp; nuts, NBR O-rings (OD 19 / CS 2 mm), 25 mm heat-shrink grip</td><td>1 set</td><td>Hardware / AliExpress</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="font-size:13.5px;color:var(--subtle);">
+          Need exact vendor links &amp; part numbers? See the full <a href="https://github.com/aniva/theperfectkitebar/blob/main/docs/bom.md" target="_blank" rel="noopener">BOM table on GitHub ↗</a>.
+        </p>
+
+        <h2 id="materials">2. Materials &amp; 3D Printing</h2>
+        <ul>
+          <li><strong>Load-bearing metal (Center Hub V8, Swivel V4):</strong> Print in <strong>SLM Titanium (Ti-6Al-4V)</strong> for best strength-to-weight and saltwater corrosion resistance, or <strong>SLM 316L Stainless</strong> for lower cost.</li>
+          <li><strong>Quick Release plates (V6):</strong> Laser-cut wrought <strong>Grade 5 Titanium</strong> (<code>0.125"</code> and <code>0.187"</code> plate via SendCutSend).</li>
+          <li><strong>Nylon parts (Bar Ends V7, QR Cuff, Swivel Cap, V-Splitter, Cleat):</strong> <strong>MJF PA12 / PA11-HP</strong> or <strong>SLS PA12</strong>. PA11-HP offers higher cold-water impact ductility.</li>
+          <li><strong>Drilling jigs &amp; sewing feet:</strong> Harden the drill guide in <strong>SLM 316L</strong> and print alignment adapters &amp; Singer 44xx presser feet in <strong>SLA resin</strong>.</li>
+        </ul>
+
+        <h2 id="assembly">3. Assembly Overview</h2>
+        <ol>
+          <li><strong>Cut &amp; drill carbon tubes:</strong> Cut tube halves to your target bar width (use the <a href="../builder/builder.html">3D Bar Builder</a> to check total span), then drill M2 bolt holes using the <a href="./hardware.html?subsystem=tools">SLM Drill Guide</a>.</li>
+          <li><strong>Polish titanium rope paths:</strong> Mirror-polish the inside of the V8 center slot before assembling the bar stick (see below).</li>
+          <li><strong>Assemble the bar stick:</strong> Seat NBR O-rings on the bar-end and center-hub sleeves, slide on heat-shrink grip, align bolt holes, and tighten M2 countersunk bolts into the internal hex-nut pockets.</li>
+          <li><strong>Assemble Swivel V4 &amp; Quick Release V6:</strong> Press the <code>51103CE</code> ceramic thrust bearing into the V4 swivel housing, fit the shaft and cap, and bolt the V6 Grade 5 Ti QR plates with the bungee return cord and release cuff.</li>
+          <li><strong>Splice &amp; rig lines:</strong> Use the <a href="../../docs/rope_calculator.html">Rope &amp; Splicing Calculator</a> to cut and lock-stitch the sheeting line (inside its chafe sleeve), safety line, leaders, and flying lines.</li>
+        </ol>
+        <p style="font-size:13.5px;color:var(--subtle);">
+          Full step-by-step photos: <a href="https://github.com/aniva/theperfectkitebar/blob/main/docs/assembly.md" target="_blank" rel="noopener">Detailed Assembly Guide on GitHub ↗</a>.
+        </p>
+
+        <h2 id="polishing">4. Mandatory Titanium Polishing</h2>
+        <blockquote>
+          Raw SLM-printed titanium has a rough, abrasive surface that will rapidly fray Dyneema. Polishing the exterior is optional, but <strong>mirror-polishing every internal rope contact surface is mandatory</strong>.
+        </blockquote>
+        <p>
+          Work through <code>80 → 200 → 600 → 1000</code> grit abrasive strips/rotary drums inside the center hub slot, then finish with felt bobs and <code>12 → 7 → 3 µm</code> diamond paste until smooth.
+        </p>
+        <img src="../../hardware/bar/carbon_tube_od22_id20mm/bar_center_piece/variant_8/bar-center-piece_22-20_slm_slot_04.jpg" alt="Mirror-polished SLM titanium center slot" />
+
+        <h2 id="safety">5. Proof Testing &amp; Safety</h2>
+        <ul>
+          <li>Always perform a static hang / pull proof test on the assembled load path (QR → Swivel → Sheeting Line → V-Splitter) before riding.</li>
+          <li>Verify smooth, one-handed push-away Quick Release activation under tension and confirm clean flag-out on the single front safety line.</li>
+          <li>Inspect M2 fasteners, chafe sleeve, and QR bungee periodically, especially after heavy sessions or saltwater exposure.</li>
+        </ul>
+      </article>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script type="module">
+    import { initChrome } from './js/nav.js';
+    import { loadSiteData } from './js/config.js';
+
+    loadSiteData().then(({ config }) => {
+      initChrome('docs', config);
+    });
+
+    const mobSel = document.getElementById('mobile-guide-select');
+    mobSel.addEventListener('change', e => {
+      location.hash = e.target.value;
+    });
+
+    document.querySelectorAll('.sidebar .sb-item[href^="#"]').forEach(link => {
+      link.addEventListener('click', () => {
+        document.querySelectorAll('.sidebar .sb-item').forEach(a => a.classList.remove('active'));
+        link.classList.add('active');
+      });
+    });
+  </script>
+</body>
+</html>

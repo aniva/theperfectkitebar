@@ -1,0 +1,23 @@
+{
+  "siteName": "TPKB",
+  "siteSubtitle": "The Perfect Kite Bar",
+  "repoBase": "../../",
+  "githubUrl": "https://github.com/aniva/theperfectkitebar",
+  "subsystems": {
+    "include": ["bar", "quick_release", "swivel", "trim", "tools"],
+    "exclude": []
+  },
+  "components": {
+    "include": [],
+    "exclude": []
+  },
+  "variants": {
+    "include": [],
+    "exclude": []
+  },
+  "tools": {
+    "builder": true,
+    "ropeCalculator": true,
+    "miniClPrototype": false
+  }
+}

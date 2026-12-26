@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Parts &amp; 3D Models — TPKB</title>
+  <link rel="stylesheet" href="./css/style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/occt-import-js@0.0.23/dist/occt-import-js.js"></script>
+</head>
+<body>
+  <header id="site-nav"></header>
+
+  <main class="container split-layout">
+    <aside class="sidebar">
+      <div id="hw-sidebar"></div>
+    </aside>
+
+    <section style="min-width:0;">
+      <div class="mobile-picker">
+        <label for="mobile-comp-select">Select Part</label>
+        <select id="mobile-comp-select"></select>
+      </div>
+      <div class="section-label" id="comp-subsystem">Parts</div>
+      <h1 id="comp-title" style="font-size:1.85rem;margin-bottom:6px;">Loading…</h1>
+      <p style="color:var(--muted);margin:0;" id="comp-summary"></p>
+
+      <div class="variant-bar" id="variant-bar"></div>
+
+      <div class="viewer-card">
+        <div class="viewer-toolbar">
+          <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;" id="file-bar"></div>
+          <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+            <label style="font-size:12.5px;color:var(--muted);display:inline-flex;align-items:center;gap:4px;cursor:pointer;">
+              <input type="checkbox" id="chk-edges" checked /> Edges
+            </label>
+            <button class="btn btn-sm" id="btn-reset">Reset</button>
+            <a class="btn btn-primary btn-sm" id="btn-download" href="#" download>Download STEP</a>
+          </div>
+        </div>
+        <div class="viewer-canvas-wrap" id="viewer-wrap">
+          <div class="viewer-status" id="viewer-status">Select a part to inspect in 3D…</div>
+        </div>
+      </div>
+
+      <!-- Clean Dedicated Spec Sheet -->
+      <div class="md-body" id="spec-sheet" style="padding:22px 26px;"></div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script type="module">
+    import { initChrome } from './js/nav.js';
+    import { loadSiteData } from './js/config.js';
+    import { PartViewer3D } from './js/part-viewer.js';
+
+    const viewer = new PartViewer3D(
+      document.getElementById('viewer-wrap'),
+      document.getElementById('viewer-status')
+    );
+
+    document.getElementById('chk-edges').addEventListener('change', e => viewer.setEdgesVisible(e.target.checked));
+    document.getElementById('btn-reset').addEventListener('click', () => viewer.resetCamera());
+
+    let catalog = null;
+    let siteConfig = null;
+    let currentComp = null;
+
+    function renderSidebar() {
+      const host = document.getElementById('hw-sidebar');
+      host.innerHTML = catalog.subsystems.map(sub => `
+        <div class="sb-group">
+          <div class="sb-group-title">${sub.name}</div>
+          ${sub.components.map(c => `
+            <button class="sb-item ${currentComp && currentComp.id === c.id ? 'active' : ''}" data-comp="${c.id}">
+              <span>${c.name}</span>
+            </button>
+          `).join('')}
+        </div>
+      `).join('');
+
+      host.querySelectorAll('.sb-item').forEach(btn => {
+        btn.addEventListener('click', () => selectComponentById(btn.dataset.comp));
+      });
+
+      const mobSel = document.getElementById('mobile-comp-select');
+      mobSel.innerHTML = catalog.subsystems.map(sub => `
+        <optgroup label="${sub.name}">
+          ${sub.components.map(c => `<option value="${c.id}" ${currentComp && currentComp.id === c.id ? 'selected' : ''}>${c.name}</option>`).join('')}
+        </optgroup>
+      `).join('');
+    }
+
+    document.getElementById('mobile-comp-select').addEventListener('change', e => {
+      selectComponentById(e.target.value);
+    });
+
+    function selectFile(fileObj) {
+      document.querySelectorAll('#file-bar .btn').forEach(b => b.classList.toggle('active', b.dataset.path === fileObj.path));
+      const dl = document.getElementById('btn-download');
+      dl.href = (siteConfig.repoBase || '../../') + fileObj.path;
+      dl.download = fileObj.path.split('/').pop();
+      viewer.loadStep(fileObj.path, (resolvedUrl) => {
+        dl.href = resolvedUrl;
+      });
+    }
+
+    function selectVariant(v) {
+      document.querySelectorAll('#variant-bar .variant-pill').forEach(p =>
+        p.classList.toggle('active', p.dataset.vid === v.id)
+      );
+
+      const fileBar = document.getElementById('file-bar');
+      fileBar.innerHTML = v.files.map(f =>
+        `<button class="btn btn-sm" data-path="${f.path}">${f.label}</button>`
+      ).join('');
+      fileBar.querySelectorAll('.btn').forEach((btn, idx) => {
+        btn.addEventListener('click', () => selectFile(v.files[idx]));
+      });
+
+      if (v.files.length) selectFile(v.files[0]);
+
+      const rows = [
+        v.process ? `<tr><th style="width:160px;">Process &amp; Material</th><td>${v.process}</td></tr>` : '',
+        v.tube ? `<tr><th>Tube Compatibility</th><td><code>${v.tube}</code></td></tr>` : '',
+        v.fasteners ? `<tr><th>Hardware / Fit</th><td>${v.fasteners}</td></tr>` : '',
+        v.notes ? `<tr><th>Build Notes</th><td>${v.notes}</td></tr>` : ''
+      ].filter(Boolean).join('');
+
+      const ghFolder = v.folder ? `${siteConfig.githubUrl || catalog.repo_github}/tree/main/${v.folder}` : (siteConfig.githubUrl || catalog.repo_github);
+      document.getElementById('spec-sheet').innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+          <h2 style="margin:0;border:none;padding:0;font-size:1.15rem;">${v.name}</h2>
+          <a href="${ghFolder}" target="_blank" rel="noopener" style="font-size:13px;">Browse folder on GitHub ↗</a>
+        </div>
+        <div class="table-wrap" style="margin:0;">
+          <table><tbody>${rows}</tbody></table>
+        </div>
+      `;
+    }
+
+    function selectComponentById(compId) {
+      let foundSub = null, foundComp = null;
+      for (const s of catalog.subsystems) {
+        const c = s.components.find(x => x.id === compId);
+        if (c) { foundSub = s; foundComp = c; break; }
+      }
+      if (!foundComp) return;
+      currentComp = foundComp;
+      renderSidebar();
+
+      document.getElementById('comp-subsystem').textContent = foundSub.name;
+      document.getElementById('comp-title').textContent = foundComp.name;
+      document.getElementById('comp-summary').textContent = foundComp.summary;
+
+      const vBar = document.getElementById('variant-bar');
+      vBar.innerHTML = foundComp.variants.map(v => `
+        <button class="variant-pill" data-vid="${v.id}">
+          <span>${v.name}</span>
+        </button>
+      `).join('');
+      vBar.querySelectorAll('.variant-pill').forEach((btn, idx) => {
+        btn.addEventListener('click', () => selectVariant(foundComp.variants[idx]));
+      });
+
+      if (foundComp.variants.length) selectVariant(foundComp.variants[0]);
+    }
+
+    loadSiteData().then(({ config, catalog: cat }) => {
+      siteConfig = config;
+      catalog = cat;
+      initChrome('hardware', config);
+
+      const params = new URLSearchParams(location.search);
+      const stepParam = params.get('step');
+      const subParam = params.get('subsystem');
+      const compParam = params.get('component');
+
+      let startCompId = catalog.subsystems[0]?.components[0]?.id;
+      if (compParam) startCompId = compParam;
+      else if (subParam) {
+        const sub = catalog.subsystems.find(s => s.id === subParam);
+        if (sub && sub.components.length) startCompId = sub.components[0].id;
+      }
+      if (startCompId) selectComponentById(startCompId);
+      if (stepParam) viewer.loadStep(stepParam);
+    });
+  </script>
+</body>
+</html>

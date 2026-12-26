@@ -1,0 +1,281 @@
+{
+  "version": "2.1",
+  "repo_base": "../../",
+  "repo_github": "https://github.com/aniva/theperfectkitebar",
+  "subsystems": [
+    {
+      "id": "bar",
+      "name": "Bar",
+      "tagline": "Carbon tube center hubs & bar ends (OD 22/20 mm & OD 24/22 mm)",
+      "components": [
+        {
+          "id": "bar-center-piece",
+          "name": "Bar Center Piece",
+          "summary": "Low-friction center hub joining the carbon bar tubes and guiding the sheeting and safety lines.",
+          "variants": [
+            {
+              "id": "center-v8-od22",
+              "name": "Variant 8 — Inline Ti Hub (OD 22/20)",
+              "process": "SLM Titanium (Ti-6Al-4V)",
+              "tube": "OD 22 / ID 20 mm (split 3K carbon)",
+              "fasteners": "M2 countersunk bolts + hex nuts",
+              "notes": "Inline metal center-hole hub. Polish the inside of the center slot (80 → 1000 grit + diamond paste) before rigging to protect the sheeting line.",
+              "folder": "hardware/bar/carbon_tube_od22_id20mm/bar_center_piece/variant_8",
+              "files": [
+                { "label": "Center Piece v8 (.step)", "path": "hardware/bar/carbon_tube_od22_id20mm/bar_center_piece/variant_8/bar-center-piece_22-20_slm.step" }
+              ]
+            },
+            {
+              "id": "center-v7-od24",
+              "name": "Variant 7 — Clamp Hub (OD 24/22)",
+              "process": "SLS PA12 Nylon",
+              "tube": "OD 24 / ID 22 mm (single-piece carbon)",
+              "fasteners": "2× M2.5×14 or M3×14 SHCS",
+              "notes": "Off-center clamp-on hub for single-piece 24 mm carbon tubes — no need to cut the tube in half.",
+              "folder": "hardware/bar/carbon_tube_od24_id22mm/bar_center_piece/variant_7",
+              "files": [
+                { "label": "M2.5×14 Clamp (.step)", "path": "hardware/bar/carbon_tube_od24_id22mm/bar_center_piece/variant_7/bar-center-piece_24_m2.5x14_sls.step" },
+                { "label": "M3×14 Clamp (.step)", "path": "hardware/bar/carbon_tube_od24_id22mm/bar_center_piece/variant_7/bar-center-piece_24_m3x14_sls.step" }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "bar-end",
+          "name": "Bar Ends & Knobs",
+          "summary": "SLS nylon bar ends with internal leader-line channels, captive bottom line spool, and removable bungee knob.",
+          "variants": [
+            {
+              "id": "barend-v7-od22",
+              "name": "Variant 7 — OD 22/20 (2.5 mm Leader)",
+              "process": "SLS PA12 Nylon",
+              "tube": "OD 22 / ID 20 mm",
+              "fasteners": "M2 countersunk bolts + NBR O-ring (OD 19 / CS 2 mm)",
+              "notes": "Order 2× (left & right are identical, rotated 180°). Routes 2.5 mm leader lines and 2.5 mm bungee cord through the removable end knob.",
+              "folder": "hardware/bar/carbon_tube_od22_id20mm/bar_end/leader_line_2.5mm/variant_7",
+              "files": [
+                { "label": "Bar End v7 OD 22 (.step)", "path": "hardware/bar/carbon_tube_od22_id20mm/bar_end/leader_line_2.5mm/variant_7/bar-end_22-20_sls.step" }
+              ]
+            },
+            {
+              "id": "barend-v7-od24",
+              "name": "Variant 7 — OD 24/22 (3 mm Leader)",
+              "process": "SLS PA12 Nylon",
+              "tube": "OD 24 / ID 22 mm",
+              "fasteners": "M2 countersunk bolts + NBR O-ring",
+              "notes": "Sized for 24 mm carbon tubes and 3.0 mm leader lines. Order 2× for a complete bar.",
+              "folder": "hardware/bar/carbon_tube_od24_id22mm/bar_end/leader_line_3mm/variant_7",
+              "files": [
+                { "label": "Bar End v7 OD 24 (.step)", "path": "hardware/bar/carbon_tube_od24_id22mm/bar_end/leader_line_3mm/variant_7/bar-end_24-22_sls.step" }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "quick_release",
+      "name": "Quick Release",
+      "tagline": "Grade 5 Titanium quick release mechanisms & rope slider wheels",
+      "components": [
+        {
+          "id": "qr-v6",
+          "name": "Quick Release (V6)",
+          "summary": "Laser-cut Grade 5 titanium rope-slider quick release with push-away SLS/MJF release cuff.",
+          "variants": [
+            {
+              "id": "qr-m4-v6",
+              "name": "M4 Ultralight (Variant 6)",
+              "process": "Laser-Cut Gr5 Ti (0.125\" / 0.187\") + SLS/MJF Cuff",
+              "fasteners": "M4 titanium bolts, spacers & bungee return cord",
+              "notes": "Recommended ultralight setup for foil, wave, and freeride. Assembly includes the titanium mechanism and push-away release cuff.",
+              "folder": "hardware/quick_release/4mm_bolt/titanium_gr5_0.125_0.187in/variant_6",
+              "files": [
+                { "label": "QR Assembly M4 (.step)", "path": "hardware/quick_release/4mm_bolt/titanium_gr5_0.125_0.187in/variant_6/qr-mech_assembly_m4.step" }
+              ]
+            },
+            {
+              "id": "qr-m6-v6",
+              "name": "M6 Heavy Duty (Variant 6)",
+              "process": "Laser-Cut Gr5 Ti (0.125\" / 0.187\") + SLS/MJF Cuff",
+              "fasteners": "M6 titanium bolts, spacers & bungee return cord",
+              "notes": "Larger M6 hardware for riders prioritizing maximum load margin over minimum weight. Assembly includes the titanium mechanism and release cuff.",
+              "folder": "hardware/quick_release/6mm_bolt/titanium_gr5_0.125_0.187in/variant_6",
+              "files": [
+                { "label": "QR Assembly M6 (.step)", "path": "hardware/quick_release/6mm_bolt/titanium_gr5_0.125_0.187in/variant_6/qr-mech_assembly_m6.step" }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "slider-wheel",
+          "name": "Slider Rope Wheel",
+          "summary": "Low-friction harness slider rope roller wheel that mounts inside the Quick Release shackle.",
+          "variants": [
+            {
+              "id": "wheel-m4",
+              "name": "7 × 12.5 mm (for M4 QR)",
+              "process": "CNC Delrin / SLS PA12 / Metal",
+              "fasteners": "Fits M4 QR slider pin / spacer",
+              "notes": "Glides smoothly along a rope-slider spreader bar, reducing harness rope wear.",
+              "folder": "hardware/quick_release/4mm_bolt/titanium_gr5_0.125_0.187in/variant_6",
+              "files": [
+                { "label": "Slider Wheel 7×12.5 (.step)", "path": "hardware/quick_release/4mm_bolt/titanium_gr5_0.125_0.187in/variant_6/slider-rope-wheel_7x12.5.step" }
+              ]
+            },
+            {
+              "id": "wheel-m6",
+              "name": "8.7 × 12.5 mm (for M6 QR)",
+              "process": "CNC Delrin / SLS PA12 / Metal",
+              "fasteners": "Fits M6 QR slider pin / spacer",
+              "notes": "Larger bore version sized for the M6 Quick Release hardware.",
+              "folder": "hardware/quick_release/6mm_bolt/titanium_gr5_0.125_0.187in/variant_5",
+              "files": [
+                { "label": "Slider Wheel 8.7×12.5 (.step)", "path": "hardware/quick_release/6mm_bolt/titanium_gr5_0.125_0.187in/variant_5/slider-rope-wheel_8.7x12.5.step" }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "swivel",
+      "name": "Swivel",
+      "tagline": "51103CE zirconia ceramic thrust-bearing swivel housing, shaft & cap",
+      "components": [
+        {
+          "id": "swivel-v4",
+          "name": "Ceramic Bearing Swivel (V4)",
+          "summary": "Low-friction below-the-bar swivel built around an off-the-shelf 51103CE ceramic thrust bearing.",
+          "variants": [
+            {
+              "id": "swivel-v4-stable",
+              "name": "Variant 4 — Housing, Shaft & Cap",
+              "process": "SLM Titanium / 316L Stainless + SLS PA12 Cap",
+              "fasteners": "51103CE ceramic thrust bearing (ID 17 / OD 30 / H 9 mm)",
+              "notes": "Hollow center shaft passes the 2.5 mm safety line straight down to the welded safety ring. Choose 4.5×36 mm housing for standard 4 mm sheeting rope.",
+              "folder": "hardware/swivel/sheeting_rope_4mm/bearing_ZR51103",
+              "files": [
+                { "label": "Swivel Assembly 4.5 mm (.step)", "path": "hardware/swivel/sheeting_rope_4mm/bearing_ZR51103/swivel_housing_and_shaft/variant_4/swivel_4.5x17x3x9_slm.step" },
+                { "label": "Swivel Cap (.step)", "path": "hardware/swivel/sheeting_rope_4mm/bearing_ZR51103/swivel-cap/variant_4/swivel-cap_sls.step" }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "trim",
+      "name": "Trim & Lines",
+      "tagline": "MJF V-splitters and Clamcleat mounting base",
+      "components": [
+        {
+          "id": "v-splitter",
+          "name": "V-Splitters",
+          "summary": "Splits the 4 mm main sheeting line into left and right front flying lines.",
+          "variants": [
+            {
+              "id": "vsplitter-v3-17",
+              "name": "4×17 mm Standard (Variant 3)",
+              "process": "MJF PA12 Nylon",
+              "fasteners": "None (spliced loop assembly)",
+              "notes": "Recommended standard build paired with 1.7 mm SK78 front lines and 1.3 mm SK99 steering lines.",
+              "folder": "hardware/trim/sheeting_rope_4mm/front_line_1.7mm/v-splitter/variant_3",
+              "files": [
+                { "label": "V-Splitter 4×17 MJF (.step)", "path": "hardware/trim/sheeting_rope_4mm/front_line_1.7mm/v-splitter/variant_3/v-splitter_4x17_mjf.step" }
+              ]
+            },
+            {
+              "id": "vsplitter-v4-i360",
+              "name": "4×17 mm + Insta360 X5 Mount (Variant 4)",
+              "process": "MJF PA12 Nylon",
+              "fasteners": "1/4\"-20 camera bolt",
+              "notes": "Integrated low-profile action camera mount directly on the V-splitter for 1.7 mm front lines.",
+              "folder": "hardware/trim/sheeting_rope_4mm/front_line_1.7mm/v-splitter/variant_4",
+              "files": [
+                { "label": "V-Splitter Insta360 X5 (.step)", "path": "hardware/trim/sheeting_rope_4mm/front_line_1.7mm/v-splitter/variant_4/v-splitter_I360X5_4x17_bolt_mjf.step" }
+              ]
+            },
+            {
+              "id": "vsplitter-v3-14",
+              "name": "4×14 mm Thin Line (Variant 3)",
+              "process": "MJF PA12 Nylon",
+              "fasteners": "None (spliced loop assembly)",
+              "notes": "Ultralight thin-line build paired with 1.4 mm SK99 front lines and 1.1 mm SK99 steering lines.",
+              "folder": "hardware/trim/sheeting_rope_4mm/front_line_1.4mm/v-splitter/variant_3",
+              "files": [
+                { "label": "V-Splitter 4×14 MJF (.step)", "path": "hardware/trim/sheeting_rope_4mm/front_line_1.4mm/v-splitter/variant_3/v-splitter_4x14_mjf.step" }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cleat-base",
+          "name": "Cleat Base",
+          "summary": "Clamcleat Racing Micro mounting base and depower trim stopper for 4 mm sheeting rope.",
+          "variants": [
+            {
+              "id": "cleat-v3",
+              "name": "4 mm Cleat Base + Stopper (Variant 3)",
+              "process": "MJF PA12 Nylon",
+              "fasteners": "2× M3×18 Ti countersunk bolts + Clamcleat Racing Micro",
+              "notes": "Mounts a standard Clamcleat Racing Micro (1–6 mm rope) above the bar.",
+              "folder": "hardware/trim/sheeting_rope_4mm/cleat/variant_3",
+              "files": [
+                { "label": "Cleat Base + Stopper 4 mm (.step)", "path": "hardware/trim/sheeting_rope_4mm/cleat/variant_3/cleat-base_stopper_4_mjf.step" }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tools",
+      "name": "Tools & Jigs",
+      "tagline": "Carbon-tube drilling jigs & Singer 44xx line-sewing presser feet",
+      "components": [
+        {
+          "id": "drill-jigs",
+          "name": "Carbon Tube Drilling Jigs",
+          "summary": "Precision drill guides for accurate M2 bolt hole alignment on OD 22 mm & OD 24 mm carbon tubes.",
+          "variants": [
+            {
+              "id": "jig-standard",
+              "name": "Alignment & Drill Guides (OD 22 / 24)",
+              "process": "SLM Metal Drill Guide + SLA Resin Adapters",
+              "notes": "Use the hardened SLM metal drill guide with the OD 22 or OD 24 adapter to prevent drill bit wander in carbon fiber.",
+              "folder": "hardware/tools/drilling/2mm_bolt",
+              "files": [
+                { "label": "Drill Guide OD 22–24 SLM (.step)", "path": "hardware/tools/drilling/2mm_bolt/drill-guide_od22-od24_slm.step" },
+                { "label": "Alignment Jig OD 22 (.step)", "path": "hardware/tools/drilling/2mm_bolt/alignment_jig_od22_sla.step" },
+                { "label": "Alignment Jig OD 24 (.step)", "path": "hardware/tools/drilling/2mm_bolt/alignment_jig_od24_sla.step" },
+                { "label": "Drill Adapter OD 22 (.step)", "path": "hardware/tools/drilling/2mm_bolt/drill-guide-adapter_od22_sla.step" },
+                { "label": "Drill Adapter OD 24 (.step)", "path": "hardware/tools/drilling/2mm_bolt/drill-guide-adapter_od24_sla.step" }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "sewing-feet",
+          "name": "Singer 44xx Presser Feet",
+          "summary": "Grooved sewing machine presser feet for clean lock-stitching of spliced kite lines.",
+          "variants": [
+            {
+              "id": "sewing-singer",
+              "name": "Presser Feet Set (1.1 / 1.4 / 1.7 / 3.0 mm)",
+              "process": "SLA Resin",
+              "notes": "Drops onto Singer Heavy Duty 44xx series machines to keep round Dyneema splices centered under the needle.",
+              "folder": "hardware/tools/sewing/SINGER_44xx",
+              "files": [
+                { "label": "1.1 mm Line Foot (.step)", "path": "hardware/tools/sewing/SINGER_44xx/presser_foot_1.1mm_line_sla.step" },
+                { "label": "1.4 mm Line Foot (.step)", "path": "hardware/tools/sewing/SINGER_44xx/presser_foot_1.4mm_line_sla.step" },
+                { "label": "1.7 mm Line Foot (.step)", "path": "hardware/tools/sewing/SINGER_44xx/presser_foot_1.7mm_line_sla.step" },
+                { "label": "3.0 mm Rope Foot (.step)", "path": "hardware/tools/sewing/SINGER_44xx/presser_foot_3mm_rope_sla.step" }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

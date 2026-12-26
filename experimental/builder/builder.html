@@ -6,16 +6,16 @@
 <title>The Perfect Kite Bar (TPKB) Builder</title>
 <style>
   :root {
-    --bg: #0f131a;
-    --surface: #151a24;
-    --surface-2: #1c2331;
-    --glass: rgba(21, 26, 36, 0.92);
-    --border: rgba(255, 255, 255, 0.09);
-    --border-strong: rgba(255, 255, 255, 0.16);
-    --text: #eef2f8;
-    --muted: #8b96a8;
-    --accent: #38bdf8;
-    --accent-dim: rgba(56, 189, 248, 0.16);
+    --bg: #f8f8f6;
+    --surface: #ffffff;
+    --surface-2: #f2f2ef;
+    --glass: rgba(255, 255, 255, 0.96);
+    --border: #e4e4e0;
+    --border-strong: #c8c8c2;
+    --text: #141414;
+    --muted: #575752;
+    --accent: #1d4ed8;
+    --accent-dim: #eff6ff;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body {
@@ -34,48 +34,53 @@
     display: flex; align-items: center; justify-content: space-between; gap: 12px;
     padding: 0 16px; background: var(--surface); border-bottom: 1px solid var(--border);
   }
-  .brand { display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 14px; letter-spacing: -0.01em; white-space: nowrap; }
-  .brand-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 10px rgba(56,189,248,0.65); }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 14px; letter-spacing: -0.01em; white-space: nowrap; }
+  .back-link {
+    font-size: 12.5px; font-weight: 500; color: var(--muted); text-decoration: none;
+    padding: 4px 8px; border-radius: 6px; border: 1px solid var(--border); background: var(--surface-2);
+  }
+  .back-link:hover { color: var(--text); border-color: var(--border-strong); }
 
   .top-center { display: flex; align-items: center; gap: 8px; position: relative; }
   .segmented {
-    display: inline-flex; background: rgba(255,255,255,0.04); border: 1px solid var(--border);
-    border-radius: 8px; padding: 2px;
+    display: inline-flex; background: var(--surface-2); border: 1px solid var(--border);
+    border-radius: 7px; padding: 2px;
   }
   .segmented button {
     border: none; background: transparent; color: var(--muted); font-size: 12px; font-weight: 500;
-    padding: 5px 11px; border-radius: 6px; cursor: pointer; transition: 0.15s;
+    padding: 5px 11px; border-radius: 5px; cursor: pointer; transition: 0.15s;
   }
   .segmented button:hover { color: var(--text); }
-  .segmented button.active { background: var(--accent-dim); color: #bae6fd; font-weight: 600; }
+  .segmented button.active { background: var(--surface); color: var(--text); font-weight: 600; box-shadow: 0 1px 2px rgba(0,0,0,0.08); }
 
   .top-right { display: flex; align-items: center; gap: 10px; }
   .spec-pill {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
     font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums;
-    color: #cbd5e1; background: rgba(255,255,255,0.05); border: 1px solid var(--border);
-    padding: 5px 10px; border-radius: 99px; white-space: nowrap;
+    color: var(--text); background: var(--surface-2); border: 1px solid var(--border);
+    padding: 4px 10px; border-radius: 6px; white-space: nowrap;
   }
 
   button {
-    background: rgba(255,255,255,0.05); color: var(--text); border: 1px solid var(--border);
-    border-radius: 8px; padding: 6px 11px; font-size: 12px; font-weight: 500;
-    cursor: pointer; transition: 0.15s; white-space: nowrap;
+    background: var(--surface); color: var(--text); border: 1px solid var(--border-strong);
+    border-radius: 6px; padding: 6px 11px; font-size: 12px; font-weight: 500;
+    cursor: pointer; transition: 0.14s; white-space: nowrap;
   }
-  button:hover { background: rgba(255,255,255,0.11); border-color: var(--border-strong); }
-  button.active { background: var(--accent-dim); border-color: rgba(56,189,248,0.55); color: #bae6fd; }
+  button:hover { background: var(--surface-2); border-color: #9e9e98; }
+  button.active { background: var(--text); border-color: var(--text); color: #fff; }
   button:disabled { opacity: 0.4; cursor: default; }
   .btn-primary {
-    background: linear-gradient(135deg, #0284c7, #2563eb); border-color: rgba(56,189,248,0.45);
+    background: var(--text); border-color: var(--text);
     color: #fff; font-weight: 600;
   }
-  .btn-primary:hover { filter: brightness(1.1); background: linear-gradient(135deg, #0284c7, #2563eb); }
+  .btn-primary:hover { background: #2b2b2b; border-color: #2b2b2b; }
 
   /* ================= INSPECT POPOVER (anchored under Top Bar) ================= */
   #inspect-popover {
     position: fixed; top: 58px; left: 50%; transform: translateX(-50%); z-index: 40;
     width: 310px; max-height: calc(100vh - 120px); overflow-y: auto;
-    background: var(--glass); border: 1px solid var(--border-strong); border-radius: 12px;
-    padding: 14px; backdrop-filter: blur(16px); box-shadow: 0 20px 48px rgba(0,0,0,0.55);
+    background: var(--glass); border: 1px solid var(--border-strong); border-radius: 10px;
+    padding: 14px; backdrop-filter: blur(12px); box-shadow: 0 12px 32px rgba(0,0,0,0.12);
     display: flex; flex-direction: column; gap: 12px;
     transition: opacity 0.18s ease, transform 0.18s ease;
   }
@@ -93,21 +98,21 @@
   /* Custom sleek thin range slider */
   input[type="range"] {
     -webkit-appearance: none; appearance: none; width: 100%; height: 4px;
-    background: rgba(255,255,255,0.14); border-radius: 99px; outline: none; cursor: pointer;
+    background: var(--border-strong); border-radius: 99px; outline: none; cursor: pointer;
   }
   input[type="range"]::-webkit-slider-thumb {
     -webkit-appearance: none; appearance: none; width: 14px; height: 14px; border-radius: 50%;
-    background: var(--accent); border: 2px solid #0f131a; box-shadow: 0 0 0 1px rgba(56,189,248,0.5);
+    background: var(--text); border: 2px solid #fff; box-shadow: 0 1px 3px rgba(0,0,0,0.25);
   }
   input[type="range"]::-moz-range-thumb {
     width: 14px; height: 14px; border-radius: 50%;
-    background: var(--accent); border: 2px solid #0f131a;
+    background: var(--text); border: 2px solid #fff;
   }
 
   /* ================= HERO 3D VIEWPORT ================= */
   #viewport {
     position: relative; flex: 1 1 auto; min-height: 0; overflow: hidden;
-    background: radial-gradient(ellipse at 50% 45%, #1d2534 0%, #111620 65%, #0b0e14 100%);
+    background: linear-gradient(180deg, #ecece8 0%, #f5f5f2 100%);
   }
   #canvas-wrap { position: absolute; inset: 0; }
   canvas { display: block; width: 100%; height: 100%; }
@@ -116,9 +121,9 @@
   #sel-pill {
     position: absolute; top: 14px; left: 50%; transform: translateX(-50%); z-index: 15;
     display: flex; align-items: center; gap: 10px;
-    background: var(--glass); border: 1px solid rgba(56,189,248,0.35); border-radius: 99px;
-    padding: 6px 8px 6px 14px; backdrop-filter: blur(12px);
-    box-shadow: 0 10px 28px rgba(0,0,0,0.4); transition: opacity 0.18s ease, transform 0.18s ease;
+    background: var(--glass); border: 1px solid var(--border-strong); border-radius: 99px;
+    padding: 6px 8px 6px 14px; backdrop-filter: blur(10px);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.1); transition: opacity 0.18s ease, transform 0.18s ease;
   }
   #sel-pill.hidden { opacity: 0; pointer-events: none; transform: translate(-50%, -8px); }
   #sel-pill-name { font-weight: 600; font-size: 12.5px; }
@@ -127,7 +132,7 @@
 
   .hint {
     position: absolute; bottom: 10px; left: 14px; z-index: 10;
-    font-size: 11px; color: rgba(139, 150, 168, 0.72); pointer-events: none;
+    font-size: 11px; color: var(--muted); pointer-events: none;
   }
 
   /* ================= DOCKED BOTTOM BUILD PANEL ================= */
@@ -169,11 +174,11 @@
   /* Swatches */
   .swatch-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
   .swatch {
-    width: 19px; height: 19px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.22);
+    width: 19px; height: 19px; border-radius: 50%; border: 2px solid rgba(0,0,0,0.18);
     cursor: pointer; padding: 0; transition: transform 0.12s, border-color 0.12s;
   }
   .swatch:hover { transform: scale(1.12); }
-  .swatch.active { border-color: var(--accent); transform: scale(1.14); box-shadow: 0 0 0 2px rgba(56,189,248,0.28); }
+  .swatch.active { border-color: var(--text); transform: scale(1.14); box-shadow: 0 0 0 2px rgba(20,20,20,0.2); }
 
   /* Files & Order Tab */
   .files-wrap { max-width: 1120px; margin: 0 auto; display: flex; flex-direction: column; gap: 10px; }
@@ -200,14 +205,14 @@
   #loader {
     position: fixed; inset: 0; z-index: 60;
     display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
-    background: rgba(11, 14, 20, 0.96); backdrop-filter: blur(10px);
+    background: rgba(248, 248, 246, 0.96); backdrop-filter: blur(8px);
     transition: opacity 0.35s ease;
   }
   #loader.hidden { opacity: 0; pointer-events: none; }
-  .loader-title { font-size: 16px; font-weight: 600; letter-spacing: 0.01em; }
+  .loader-title { font-size: 16px; font-weight: 600; letter-spacing: -0.01em; color: var(--text); }
   .loader-sub { color: var(--muted); font-size: 12px; max-width: 380px; text-align: center; }
-  .progress-track { width: 280px; height: 5px; background: rgba(255,255,255,0.08); border-radius: 99px; overflow: hidden; }
-  .progress-bar { width: 0%; height: 100%; background: linear-gradient(90deg, #38bdf8, #818cf8); border-radius: 99px; transition: width 0.25s ease; }
+  .progress-track { width: 280px; height: 4px; background: var(--border); border-radius: 99px; overflow: hidden; }
+  .progress-bar { width: 0%; height: 100%; background: var(--text); border-radius: 99px; transition: width 0.25s ease; }
 
   /* Mobile Responsive */
   @media (max-width: 760px) {
@@ -235,8 +240,8 @@
   <!-- ================= DOCKED TOP BAR ================= -->
   <header id="topbar">
     <div class="brand">
-      <div class="brand-dot"></div>
-      <span>The Perfect Kite Bar (TPKB) Builder</span>
+      <a class="back-link" href="../site/index.html">← Site</a>
+      <span>TPKB 3D Builder</span>
     </div>
 
     <div class="top-center">
@@ -244,86 +249,12 @@
         <button id="btn-assembled" class="active">Assembled</button>
         <button id="btn-exploded">Exploded</button>
       </div>
-      <button id="btn-inspect">Inspect ▾</button>
     </div>
 
     <div class="top-right">
       <div class="spec-pill" id="top-spec">53.1 cm</div>
     </div>
   </header>
-
-  <!-- ================= INSPECT DROPDOWN POPOVER ================= -->
-  <div id="inspect-popover" class="hidden">
-    <div class="sec">
-      <div class="row"><span class="sec-title">Explode</span><span class="val" id="explode-val">0%</span></div>
-      <input type="range" id="explode" min="0" max="100" value="0" />
-    </div>
-
-    <div class="divider"></div>
-
-    <div class="sec">
-      <div class="sec-title">Shading &amp; X-Ray</div>
-      <div class="grid-2">
-        <button id="btn-shade-real" class="active">Realistic</button>
-        <button id="btn-shade-cad">CAD Inspect</button>
-      </div>
-      <div class="row"><span>Heat-Shrink Opacity</span><span class="val" id="grip-alpha-val">100%</span></div>
-      <input type="range" id="grip-alpha" min="0" max="100" value="100" />
-      <div class="row"><span>Carbon Tube Opacity</span><span class="val" id="tube-alpha-val">100%</span></div>
-      <input type="range" id="tube-alpha" min="15" max="100" value="100" />
-      <label class="toggle"><span>CAD Crease Edges</span><input type="checkbox" id="vis-edges" checked /></label>
-      <label class="toggle"><span>B-Rep Face Edges</span><input type="checkbox" id="vis-brep-edges" /></label>
-    </div>
-
-    <div class="divider"></div>
-
-    <div class="sec">
-      <div class="row">
-        <span class="sec-title">Visible Parts</span>
-        <div style="display:flex; gap:4px;">
-          <button id="btn-show-all" style="padding:3px 7px; font-size:11px;">Show All</button>
-          <button id="btn-hide-all" style="padding:3px 7px; font-size:11px;">Hide All</button>
-        </div>
-      </div>
-      <label class="toggle"><span>Center Piece</span><input type="checkbox" id="vis-center" checked /></label>
-      <label class="toggle"><span>Heat-Shrink Grip</span><input type="checkbox" id="vis-grip" checked /></label>
-      <label class="toggle"><span>Carbon Tubes</span><input type="checkbox" id="vis-tubes" checked /></label>
-      <label class="toggle"><span>Bar Ends</span><input type="checkbox" id="vis-ends" checked /></label>
-      <label class="toggle"><span>End Knobs</span><input type="checkbox" id="vis-knobs" checked /></label>
-      <label class="toggle"><span>M2 Bolts &amp; Hex Nuts</span><input type="checkbox" id="vis-bolts" checked /></label>
-      <label class="toggle"><span>Swivel V5 (Ti + MJF)</span><input type="checkbox" id="vis-swivel" checked /></label>
-      <label class="toggle"><span>Quick Release V6</span><input type="checkbox" id="vis-qr" checked /></label>
-      <label class="toggle"><span>V-Splitter V5 (Ti SLM)</span><input type="checkbox" id="vis-vsplitter" checked /></label>
-    </div>
-
-    <div class="divider"></div>
-
-    <div class="sec">
-      <div class="sec-title">Cross-Section Clip</div>
-      <div class="grid-4">
-        <button class="clip-btn active" data-axis="none">Off</button>
-        <button class="clip-btn" data-axis="x">YZ</button>
-        <button class="clip-btn" data-axis="y">XZ</button>
-        <button class="clip-btn" data-axis="z">XY</button>
-      </div>
-      <div class="row" id="clip-row" style="display:none;">
-        <span>Slice Offset</span><span class="val" id="clip-val">0 mm</span>
-      </div>
-      <input type="range" id="clip-pos" min="-280" max="280" value="0" style="display:none;" />
-    </div>
-
-    <div class="divider"></div>
-
-    <div class="sec">
-      <div class="sec-title">Camera</div>
-      <div class="grid-4">
-        <button class="cam-btn" data-view="iso">Iso</button>
-        <button class="cam-btn" data-view="front">Front</button>
-        <button class="cam-btn" data-view="top">Top</button>
-        <button class="cam-btn" data-view="side">Side</button>
-      </div>
-    </div>
-  </div>
 
   <!-- ================= HERO 3D VIEWPORT ================= -->
   <main id="viewport">
@@ -349,6 +280,7 @@
       <div class="dock-tabs">
         <button class="dock-tab active" data-pane="bar">Bar</button>
         <button class="dock-tab" data-pane="files">Files &amp; Order</button>
+        <button class="dock-tab" data-pane="inspect">Inspect</button>
       </div>
       <button id="dock-toggle">▾ Hide Builder</button>
     </div>
@@ -444,7 +376,70 @@
         </div>
       </div>
 
-      <!-- TAB 2: FILES & ORDER -->
+      <!-- TAB 2: INSPECT -->
+      <div class="dock-pane" id="pane-inspect">
+        <div class="bar-grid">
+          <div class="bar-col">
+            <div class="row"><span class="sec-title">Explode</span><span class="val" id="explode-val">0%</span></div>
+            <input type="range" id="explode" min="0" max="100" value="0" />
+            <div class="grid-2" style="margin-top:4px;">
+              <button id="btn-shade-real" class="active">Realistic</button>
+              <button id="btn-shade-cad">CAD Inspect</button>
+            </div>
+            <div class="row"><span>Heat-Shrink Opacity</span><span class="val" id="grip-alpha-val">100%</span></div>
+            <input type="range" id="grip-alpha" min="0" max="100" value="100" />
+            <div class="row"><span>Carbon Tube Opacity</span><span class="val" id="tube-alpha-val">100%</span></div>
+            <input type="range" id="tube-alpha" min="15" max="100" value="100" />
+          </div>
+
+          <div class="bar-col">
+            <div class="row">
+              <span class="sec-title">Visible Parts</span>
+              <div style="display:flex; gap:4px;">
+                <button id="btn-show-all" style="padding:3px 7px; font-size:11px;">Show All</button>
+                <button id="btn-hide-all" style="padding:3px 7px; font-size:11px;">Hide All</button>
+              </div>
+            </div>
+            <div class="grid-2" style="gap:2px 14px;">
+              <label class="toggle"><span>Center Piece</span><input type="checkbox" id="vis-center" checked /></label>
+              <label class="toggle"><span>Heat-Shrink Grip</span><input type="checkbox" id="vis-grip" checked /></label>
+              <label class="toggle"><span>Carbon Tubes</span><input type="checkbox" id="vis-tubes" checked /></label>
+              <label class="toggle"><span>Bar Ends</span><input type="checkbox" id="vis-ends" checked /></label>
+              <label class="toggle"><span>End Knobs</span><input type="checkbox" id="vis-knobs" checked /></label>
+              <label class="toggle"><span>M2 Bolts &amp; Nuts</span><input type="checkbox" id="vis-bolts" checked /></label>
+              <label class="toggle"><span>Swivel V5</span><input type="checkbox" id="vis-swivel" checked /></label>
+              <label class="toggle"><span>Quick Release V6</span><input type="checkbox" id="vis-qr" checked /></label>
+              <label class="toggle"><span>V-Splitter V5</span><input type="checkbox" id="vis-vsplitter" checked /></label>
+            </div>
+          </div>
+
+          <div class="bar-col">
+            <div class="sec-title">Edges, Section &amp; Camera</div>
+            <div class="grid-2" style="gap:2px 14px;">
+              <label class="toggle"><span>Crease Edges</span><input type="checkbox" id="vis-edges" checked /></label>
+              <label class="toggle"><span>B-Rep Edges</span><input type="checkbox" id="vis-brep-edges" /></label>
+            </div>
+            <div class="grid-4">
+              <button class="clip-btn active" data-axis="none">Clip Off</button>
+              <button class="clip-btn" data-axis="x">YZ</button>
+              <button class="clip-btn" data-axis="y">XZ</button>
+              <button class="clip-btn" data-axis="z">XY</button>
+            </div>
+            <div class="row" id="clip-row" style="display:none;">
+              <span>Slice Offset</span><span class="val" id="clip-val">0 mm</span>
+            </div>
+            <input type="range" id="clip-pos" min="-280" max="280" value="0" style="display:none;" />
+            <div class="grid-4">
+              <button class="cam-btn" data-view="iso">Iso</button>
+              <button class="cam-btn" data-view="front">Front</button>
+              <button class="cam-btn" data-view="top">Top</button>
+              <button class="cam-btn" data-view="side">Side</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3: FILES & ORDER -->
       <div class="dock-pane" id="pane-files">
         <div class="files-wrap">
           <div class="files-bar">
@@ -546,20 +541,56 @@ rimLight.position.set(0, 380, 140);
 scene.add(rimLight);
 scene.add(new THREE.HemisphereLight(0xdbeafe, 0x1e2430, 0.35));
 
-// Subtle studio floor shadow + CAD grid (below vertical QR -> Swivel -> Bar -> V-Splitter stack)
+// Subtle studio floor shadow + radial-fading CAD grid (below vertical QR -> Swivel -> Bar -> V-Splitter stack)
 const shadowPlane = new THREE.Mesh(
   new THREE.PlaneGeometry(1600, 1600),
-  new THREE.ShadowMaterial({ opacity: 0.28 })
+  new THREE.ShadowMaterial({ opacity: 0.14 })
 );
 shadowPlane.position.z = -212;
 shadowPlane.receiveShadow = true;
 scene.add(shadowPlane);
 
-const grid = new THREE.GridHelper(900, 36, 0x334155, 0x1e2636);
-grid.rotation.x = Math.PI / 2;
+const gridMat = new THREE.ShaderMaterial({
+  transparent: true,
+  depthWrite: false,
+  side: THREE.DoubleSide,
+  uniforms: {
+    uMinorStep: { value: 25.0 },
+    uMajorStep: { value: 100.0 },
+    uMinorColor: { value: new THREE.Color(0x9a9a92) },
+    uMajorColor: { value: new THREE.Color(0x787870) },
+    uFadeInner: { value: 160.0 },
+    uFadeOuter: { value: 540.0 },
+  },
+  vertexShader: `
+    varying vec2 vPos;
+    void main() {
+      vPos = position.xy;
+      gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+    }
+  `,
+  fragmentShader: `
+    varying vec2 vPos;
+    uniform float uMinorStep, uMajorStep, uFadeInner, uFadeOuter;
+    uniform vec3 uMinorColor, uMajorColor;
+    float gridLine(vec2 p, float stepSize) {
+      vec2 coord = p / stepSize;
+      vec2 grid = abs(fract(coord - 0.5) - 0.5) / max(fwidth(coord), 1e-4);
+      return 1.0 - min(min(grid.x, grid.y), 1.0);
+    }
+    void main() {
+      float minor = gridLine(vPos, uMinorStep);
+      float major = gridLine(vPos, uMajorStep);
+      float fade = 1.0 - smoothstep(uFadeInner, uFadeOuter, length(vPos));
+      float alpha = max(minor * 0.24, major * 0.42) * fade;
+      if (alpha < 0.004) discard;
+      vec3 col = mix(uMinorColor, uMajorColor, clamp(major / max(minor, 0.001), 0.0, 1.0));
+      gl_FragColor = vec4(col, alpha);
+    }
+  `
+});
+const grid = new THREE.Mesh(new THREE.PlaneGeometry(1200, 1200), gridMat);
 grid.position.z = -212.2;
-grid.material.opacity = 0.4;
-grid.material.transparent = true;
 scene.add(grid);
 
 const clipPlane = new THREE.Plane(new THREE.Vector3(0, -1, 0), 0);
@@ -1409,24 +1440,7 @@ async function init() {
   }
 }
 
-// --- Top Bar & Dock UI Bindings ---
-const btnInspect = document.getElementById('btn-inspect');
-const inspectPopover = document.getElementById('inspect-popover');
-function setInspectOpen(open) {
-  inspectPopover.classList.toggle('hidden', !open);
-  btnInspect.classList.toggle('active', open);
-  btnInspect.textContent = open ? 'Inspect ▴' : 'Inspect ▾';
-}
-btnInspect.addEventListener('click', (e) => {
-  e.stopPropagation();
-  setInspectOpen(inspectPopover.classList.contains('hidden'));
-});
-document.addEventListener('click', (e) => {
-  if (!inspectPopover.classList.contains('hidden') && !inspectPopover.contains(e.target) && e.target !== btnInspect) {
-    setInspectOpen(false);
-  }
-});
-
+// --- Dock UI Bindings ---
 // Docked bottom panel collapse & tabs
 const bottomDock = document.getElementById('bottom-dock');
 const dockToggle = document.getElementById('dock-toggle');

@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Perfect Kite Bar (TPKB)</title>
+  <meta name="description" content="Open-hardware DIY kite control bar system optimized for kite-foiling — lightweight performance, parametric customization, and full field serviceability." />
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+  <header id="site-nav"></header>
+
+  <main>
+    <!-- 1. Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="section-label">Open-Hardware DIY Kite Control Bar</div>
+          <h1>The Perfect Kite Bar</h1>
+          <p class="lead">
+            An open-hardware DIY kite control bar system optimized for kite-foiling — built for riders
+            who want lightweight performance, parametric customization, and full field serviceability
+            using on-demand 3D printing (SLS, MJF, SLM), laser-cut titanium, carbon tubes, and off-the-shelf ropes.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="../builder/builder.html">Open 3D Bar Builder</a>
+            <a class="btn" href="./hardware.html">Browse Parts &amp; 3D Models</a>
+            <a class="btn" href="./docs.html#assembly">Assembly Guide</a>
+          </div>
+        </div>
+        <div class="hero-photo">
+          <img src="../../images/gallery/tpkb_foil-jump_insta360_bar-closeup.jpg" alt="TPKB kite bar in action" />
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. The System (Clean 5-row spec index populated from catalog.json) -->
+    <section class="section">
+      <div class="container">
+        <div class="section-label">01 — System &amp; Hardware</div>
+        <h2>Modular Subsystems</h2>
+        <p class="lead" style="margin-bottom:0;">
+          Every part and variant is inspectable in 3D alongside its engineering notes and download files.
+        </p>
+        <div class="spec-list" id="subsystem-list"></div>
+      </div>
+    </section>
+
+    <!-- 3. Interactive Tools -->
+    <section class="section" id="tools-section">
+      <div class="container">
+        <div class="section-label">02 — Tools</div>
+        <h2>Configure &amp; Size Before Ordering</h2>
+        <div class="spec-list" id="tools-list"></div>
+      </div>
+    </section>
+
+    <!-- 4. Field Photos -->
+    <section class="section">
+      <div class="container">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:12px;">
+          <div>
+            <div class="section-label">03 — Field Proven</div>
+            <h2>Built &amp; Ridden Worldwide</h2>
+          </div>
+          <a href="https://github.com/aniva/theperfectkitebar/blob/main/docs/in_action.md" target="_blank" rel="noopener" style="font-size:14px;">More photos on GitHub ↗</a>
+        </div>
+        <div class="photo-strip" id="photo-strip">
+          <figure class="photo-tile">
+            <img src="../../images/gallery/tpkb_weight_397g.jpg" alt="397g ultralight bar on scale" loading="lazy" />
+            <figcaption>397 g ultralight build on scale</figcaption>
+          </figure>
+          <figure class="photo-tile">
+            <img src="../../hardware/bar/carbon_tube_od22_id20mm/bar_center_piece/variant_8/bar-center-piece_22-20_slm_slot_04.jpg" alt="Polished SLM titanium center slot" loading="lazy" />
+            <figcaption>Mirror-polished SLM titanium slot</figcaption>
+          </figure>
+          <figure class="photo-tile">
+            <img src="../../images/gallery/tpkb_bar_tile_qr-v6.jpg" alt="Complete bar with QR V6" loading="lazy" />
+            <figcaption>Complete bar with Grade 5 Ti QR V6</figcaption>
+          </figure>
+          <figure class="photo-tile">
+            <img src="../../images/gallery/tpkb_five-bars_lineup.jpg" alt="Five TPKB bars lineup" loading="lazy" />
+            <figcaption>5-bar quiver across sizes &amp; variants</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <div class="lightbox" id="lightbox"><img id="lightbox-img" alt="Zoomed photo" /></div>
+
+  <script type="module">
+    import { initChrome } from './js/nav.js';
+    import { loadSiteData } from './js/config.js';
+
+    loadSiteData().then(({ config, catalog }) => {
+      initChrome('home', config);
+
+      // Subsystems list
+      const host = document.getElementById('subsystem-list');
+      host.innerHTML = catalog.subsystems.map(sub => {
+        const vCount = sub.components.reduce((a, c) => a + c.variants.length, 0);
+        const fCount = sub.components.reduce((a, c) => a + c.variants.reduce((b, v) => b + v.files.length, 0), 0);
+        return `
+          <a class="spec-row" href="./hardware.html?subsystem=${encodeURIComponent(sub.id)}">
+            <span class="spec-name">${sub.name}</span>
+            <span class="spec-desc">${sub.tagline}</span>
+            <span class="spec-meta">${vCount} variants · ${fCount} STEPs</span>
+            <span class="spec-arrow">→</span>
+          </a>
+        `;
+      }).join('');
+
+      // Tools list driven by site.config.json
+      const toolsCfg = config.tools || {};
+      const repoBase = config.repoBase || '../../';
+      const rows = [];
+      if (toolsCfg.builder) {
+        rows.push(`
+          <a class="spec-row" href="../builder/builder.html">
+            <span class="spec-name">3D Bar Builder</span>
+            <span class="spec-desc">Customize bar width, colors, exploded assembly, and download a single-body JLC3DP Print Pack (.zip).</span>
+            <span class="spec-meta">Interactive 3D</span>
+            <span class="spec-arrow">→</span>
+          </a>`);
+      }
+      if (toolsCfg.ropeCalculator) {
+        rows.push(`
+          <a class="spec-row" href="${repoBase}docs/rope_calculator.html">
+            <span class="spec-name">Rope &amp; Splicing Calculator</span>
+            <span class="spec-desc">Exact cut lengths, splice bury allowances, throw budgets, and bungee sizing for SK78/SK99 lines.</span>
+            <span class="spec-meta">Sizing Tool</span>
+            <span class="spec-arrow">→</span>
+          </a>`);
+      }
+      if (toolsCfg.miniClPrototype) {
+        rows.push(`
+          <a class="spec-row" href="${repoBase}docs/seatbelt_cl_prototype.html">
+            <span class="spec-name">Seatbelt Mini-CL Prototype</span>
+            <span class="spec-desc">Interactive mechanical concept for the click-in titanium mini chicken loop quick release.</span>
+            <span class="spec-meta">Concept</span>
+            <span class="spec-arrow">→</span>
+          </a>`);
+      }
+      if (rows.length) {
+        document.getElementById('tools-list').innerHTML = rows.join('');
+      } else {
+        document.getElementById('tools-section').style.display = 'none';
+      }
+    });
+
+    const lb = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lightbox-img');
+    document.querySelectorAll('#photo-strip img').forEach(img => {
+      img.addEventListener('click', () => { lbImg.src = img.src; lb.classList.add('open'); });
+    });
+    lb.addEventListener('click', () => lb.classList.remove('open'));
+  </script>
+</body>
+</html>
