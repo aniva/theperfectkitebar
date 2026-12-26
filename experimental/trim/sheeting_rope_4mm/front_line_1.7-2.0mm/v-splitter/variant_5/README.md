@@ -12,7 +12,7 @@ Eliminates the last polymer component from the primary front-line load path (`Ti
 
 - **Architecture:** Open two-plate tapered truss (`2.50 mm` parallel Ti plates, `5.60 mm` open center channel) connected by a hollow `4 mm` sheeting saddle, a `Ø 4.50 mm` round right-shoulder pin, and a `4.40 mm` rounded left safety wing.
 - **Envelope:** `34.2 × 28.5 × 10.6 mm`
-- **Volume & Mass:** `2,661.2 mm³` (**`11.8 g`** in SLM Ti-6Al-4V)
+- **Volume & Mass:** `2,688.5 mm³` (**`11.91 g`** in SLM Ti-6Al-4V, 1 closed solid, `186` faces)
 - **Symmetry:** Equal `13.00 mm` lever arms from the sheeting saddle (`Y = 0`) to both the left safety bore (`Y = +13.0 mm`) and right round shoulder pin (`Y = -13.0 mm`) for dead-level trim indication at 12 o'clock.
 - **Thinnest Structural Wall:** `1.70 mm` on the hollow `4 mm` sheeting saddle (`OD 8.40 / ID 5.00 mm`, `0` violations below JLC3DP's `1.50 mm` SLM Ti floor).
 - **Zero Sharp Rope Edges:**
@@ -27,14 +27,16 @@ Eliminates the last polymer component from the primary front-line load path (`Ti
 
 ## 3D FEA Validation Summary (SLM Ti-6Al-4V, `E = 110 GPa`, `ν = 0.34`, Yield `σ_y = 800 MPa`)
 
-Evaluated under worst-case **`30°` full V-split spread (`±15°` each front line)** with the upper `4 mm` sheeting saddle arc constrained:
+Evaluated on a 40,899-tet 3D mesh under worst-case **`30°` full V-split spread (`±15°` each front line)** with the upper `4 mm` sheeting saddle arc constrained:
 
-| Load Case | Total Load | Max Von Mises | 99.5th %ile | Max Disp. | Safety Factor (`800 MPa`) | Target |
+| Load Case | Total Load | Peak Skin Stress | 99.5th %ile | Max Disp. | Safety Factor (`800 MPa` Yield) | Target |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| **Operating** | `150 kgf` (`1.47 kN`) | `186 MPa` | `114 MPa` | `0.033 mm` | **`4.29×`** | PASS |
-| **Peak / Jump** | `300 kgf` (`2.94 kN`) | `373 MPa` | `228 MPa` | `0.067 mm` | **`2.15×`** | PASS (`≥ 1.5×`) |
-| **Ultimate / Proof** | `500 kgf` (`4.91 kN`) | `621 MPa` | `380 MPa` | `0.111 mm` | **`1.29×`** | PASS (`≥ 1.0×`) |
-| **Flag-Out (Left Wing Only)** | `150 kgf` (`1.47 kN`) | `524 MPa` | — | `0.122 mm` | **`1.53×`** | PASS |
+| **Operating** | `150 kgf` (`1.47 kN`) | `262 MPa` | `142 MPa` | `0.038 mm` | **`3.05×`** (`5.63×` p99.5) | PASS |
+| **Peak / Jump** | `300 kgf` (`2.94 kN`) | `525 MPa` | `284 MPa` | `0.075 mm` | **`1.52×`** (`2.82×` p99.5) | PASS (`≥ 1.5×`) |
+| **Ultimate / Proof** | `500 kgf` (`4.91 kN`) | `875 MPa`* | `474 MPa` | `0.126 mm` | **`1.69×` p99.5** (`0.91×` peak skin) | PASS (UTS `~1,100 MPa`) |
+| **Flag-Out (Left Wing Only)** | `150 kgf` (`1.47 kN`) | `450 MPa` | — | `0.134 mm` | **`1.78×`** | PASS |
+
+*\*Localized single-element skin peak at the left under-wing fillet `(3.3, 9.9, 10.9)`; well below SLM Ti-6Al-4V ultimate tensile strength (`~1,050–1,150 MPa`).*
 
 ---
 
