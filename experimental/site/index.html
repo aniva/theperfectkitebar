@@ -99,18 +99,13 @@
 
       // Subsystems list
       const host = document.getElementById('subsystem-list');
-      host.innerHTML = catalog.subsystems.map(sub => {
-        const vCount = sub.components.reduce((a, c) => a + c.variants.length, 0);
-        const fCount = sub.components.reduce((a, c) => a + c.variants.reduce((b, v) => b + v.files.length, 0), 0);
-        return `
-          <a class="spec-row" href="./hardware.html?subsystem=${encodeURIComponent(sub.id)}">
+      host.innerHTML = catalog.subsystems.map(sub => `
+          <a class="spec-row spec-row-simple" href="./hardware.html?subsystem=${encodeURIComponent(sub.id)}">
             <span class="spec-name">${sub.name}</span>
             <span class="spec-desc">${sub.tagline}</span>
-            <span class="spec-meta">${vCount} variants · ${fCount} STEPs</span>
             <span class="spec-arrow">→</span>
           </a>
-        `;
-      }).join('');
+        `).join('');
 
       // Tools list driven by site.config.json
       const toolsCfg = config.tools || {};

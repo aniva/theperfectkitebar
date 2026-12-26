@@ -159,6 +159,7 @@ h3 { font-size: 1.05rem; margin: 0 0 6px; font-weight: 600; }
   padding: 16px 4px; border-bottom: 1px solid var(--border);
   color: inherit; text-decoration: none !important; transition: background 0.12s;
 }
+.spec-row.spec-row-simple { grid-template-columns: 200px 1fr auto; }
 .spec-row:hover { background: rgba(0, 0, 0, 0.022); }
 .spec-name { font-weight: 600; color: var(--ink); font-size: 14.5px; }
 .spec-desc { color: var(--muted); font-size: 14px; }
@@ -296,7 +297,7 @@ h3 { font-size: 1.05rem; margin: 0 0 6px; font-weight: 600; }
   .split-layout { padding: 20px 0 56px; }
   .sidebar { display: none; }
   .mobile-picker { display: block; }
-  .spec-row { grid-template-columns: 1fr auto; gap: 6px 12px; }
+  .spec-row, .spec-row.spec-row-simple { grid-template-columns: 1fr auto; gap: 6px 12px; }
   .spec-desc, .spec-meta { grid-column: 1 / -1; }
   .photo-strip { grid-template-columns: repeat(2, 1fr); }
   .brand-sub { display: none; }
