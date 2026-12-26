@@ -6,6 +6,8 @@
 
 Eliminates the last polymer component from the primary front-line load path (`Ti QR → Dyneema → Ti Swivel → Dyneema → Ti V-Splitter → Dyneema → Kite`).
 
+![V-Splitter V5 — SLM Titanium (9.84 g, 17-20 Mark)](v-splitter_v5_4x20_slm.png)
+
 ---
 
 ## Final Geometry & Manufacturing Specs
@@ -50,5 +52,6 @@ Evaluated on a **44,600-tet 3D linear elasticity mesh** (`gmsh` + `scikit-fem`) 
 | [`v-splitter_v5_4x20_slm.stl`](v-splitter_v5_4x20_slm.stl) | High-detail STL mesh for FDM/SLA fit-check prototyping |
 | [`v-splitter_v5_4x20_slm.sc`](v-splitter_v5_4x20_slm.sc) | SolidCraft assembly/fillet history (mirrors Shapr3D half-body across `YZ` + applies all fillets) |
 | [`v-splitter_v5_4x17_slm_sharpr3d.step`](v-splitter_v5_4x17_slm_sharpr3d.step) | Editable Shapr3D half-body source (`-X` half) |
+| [`v-splitter_v5_4x20_slm.png`](v-splitter_v5_4x20_slm.png) | Rendered preview of final `9.84 g` SLM Ti V-Splitter V5 |
 | [`v-splitter_v5_4x20_slm_fea.png`](v-splitter_v5_4x20_slm_fea.png) | 3D FEA von Mises stress contour plot (`300 kgf` peak, `30°` V-spread) |
 | [`v-splitter_4x20_slm_sharpr3d.dxf`](v-splitter_4x20_slm_sharpr3d.dxf) | 2D profile DXF export from Shapr3D |
