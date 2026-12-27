@@ -58,7 +58,7 @@ Development began in **2023**, driven by the lack of suitable off-the-shelf bars
   </tr>
 </table>
 
-👉 See more riding, close-up bar control, and winter session photos in **[TPKB in Action — Field Gallery](docs/in_action.md)**.
+👉 See more riding, close-up bar control, and winter session photos in **[TPKB in Action — Field Gallery](docs/in_action.md)**, or watch builds, splicing demos, and sessions in the **[YouTube Playlist — ThePerfectKiteBar (TPKB)](https://www.youtube.com/playlist?list=PLNTHopnIpcJU)**.
 
 ### Indicative Total Material Pricing
 
