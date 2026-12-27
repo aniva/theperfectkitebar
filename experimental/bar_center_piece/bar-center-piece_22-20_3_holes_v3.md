@@ -15,8 +15,8 @@
 - **Sleeve length:** **`55.0 mm`** per side (`|X| = 20.0 to 75.0 mm`)
 - **O-ring end groove:** Centered at `|X| = 72.0 mm` (`R = 8.465 mm` groove floor over `R = 7.20 mm` inner bore → **`1.265 mm` groove-floor wall**, `4.88 mm` clear from Hole 3's outer hex chamfer)
 - **Minimum wall thickness:** **`1.240 mm`** (`> 1.20 mm` everywhere)
-- **Volume:** `17,021.64 mm³` (`17.02 cm³`)
-- **Estimated mass (Ti-6Al-4V, `4.43 g/cm³`):** **`~75.4 g`**
+- **Volume:** `16,835.34 mm³` (`16.84 cm³`)
+- **Estimated mass (Ti-6Al-4V, `4.43 g/cm³`):** **`~74.6 g`**
 
 ## Bolt Hole Placement (3 Holes per Side, 6 Total)
 - **Pattern:** 3 evenly spaced holes per sleeve, **`120°` apart** around the tube, **`14.0 mm` pitch** along `X`.
@@ -40,12 +40,23 @@
 - **Hex-nut pocket (opposite side):** Regular hex, `3.70 mm` across flats at the internal seat (`2.035 mm` past centerline), drafted outward at `2.5°` with a `45°` outer opening chamfer
 - **Internal structure:** Individual hex titanium pillars (`1.25 mm` wall thickness, `1.25 mm` nut seat, `Ø 4.70 mm` bolt boss) spanning across the hollow sleeve
 
-## Improved Center Sheeting-Line Hole
-- **Throat at `Z = 0`:** `22.4 × 10.4 mm` (`X: ±11.2`, `Y: ±5.2`)
-- **Continuous barrel/toroidal funnel:** Smooth continuous circular-arc loft through `Z = 0` (`R_x = 18.0 mm`, `R_y = 47.6 mm`) — no centerline `Z = 0` kink.
-- **Outer rim roll-over:** Generous **`R = 1.80 mm` constant rolling-ball fillet** (`type: "constant"`) around both top and bottom outer slot lips (verified **`>= 2.0 mm`** wall thickness to the interior hub bore/cheek fillets and **`1.80 mm`** at the funnel throat).
+## Improved Center Sheeting-Line Hole (Wide Bell-Mouth)
+- **Throat at `Z = 0`:** `28.0 × 10.4 mm` (`X: ±14.0`, `Y: ±5.2`) — `+25%` wider than the initial `22.4 mm` slot for clean `45°` hard-steering clearance on dual lines / PU tubing inside the same `40.0 mm` hub.
+- **Continuous barrel/toroidal funnel:** Smooth continuous symmetric loft through `Z = 0` opening to **`31.8 mm`** at `Z = ±7.5 mm` and **`34.5 mm`** at the `Z = ±12.4 mm` loft rim (`≥ 1.80 mm` wall thickness throughout, staying cleanly inside the `±20.0 mm` hub shoulder).
+- **Outer rim roll-over:** Generous **`R = 1.80 mm` constant rolling-ball fillet** (`type: "constant"`) around both top and bottom outer slot lips.
 - **SLM powder drainage & interior fillets:** Hollow `±Y` hub cheeks remain open to both hollow sleeves, with **`R = 0.50 mm` interior stress-relief fillets** on all 4 crescent corners where the funnel walls meet the `R = 9.50 mm` internal hub bore.
 
+### Funnel Loft Parameter Reference
+
+Exact SolidCraft sketch slot straight-half-lengths (`±X` of `p1..p4`):
+
+| Parameter | Current (Wide Mouth) | Initial `v3` Profile |
+| :--- | :---: | :---: |
+| **`FI_3` / `FO_3` (`Z = 0.0 mm`)** | `X = ±8.80 mm` (`Y = ±5.20 / ±7.00`) → `28.0 mm` throat | `X = ±6.00 mm` (`Y = ±5.20 / ±7.00`) → `22.4 mm` throat |
+| **`FI_2, FI_4` / `FO_2, FO_4` (`Z = ±7.5 mm`)** | `X = ±10.10 mm` (`Y = ±5.795 / ±7.795`) → `31.8 mm` mid | `X = ±7.042 mm` (`Y = ±5.795 / ±7.795`) → `25.7 mm` mid |
+| **`FI_1, FI_5` / `FO_1, FO_5` (`Z = ±12.4 mm`)** | `X = ±10.40 mm` (`Y = ±6.845 / ±9.245`) → `34.5 mm` rim | `X = ±9.307 mm` (`Y = ±6.845 / ±9.245`) → `32.3 mm` rim |
+| **Volume / Ti Mass** | `16,835.34 mm³` / `~74.6 g` | `16,945.32 mm³` / `~75.1 g` |
+
 ## Verification & Files
-- **Companion editable file:** `bar-center-piece_22-20_3_holes_v3.sc`
-- **Kernel validation:** Passed strict `each_feature` SMLib validation (`0` warnings, `0` errors, `0` sliver faces `< 1.5 mm²`) and `finalize_part` fresh-session STEP round-trip (`1` closed solid, `197` faces).
+- **Companion editable file:** [`bar-center-piece_22-20_3_holes_v3.sc`](bar-center-piece_22-20_3_holes_v3.sc)
+- **Kernel validation:** Passed `finalize_part` fresh-session STEP round-trip (`all_closed: true`, `205` faces, `0` missing outer bounds, `16,835.34 mm³`, exact bbox `150.0 × 23.7 × 23.7 mm`), `inspect.holes` (`0.000°` deviation on all 6 M2 holes), and `0` timeline errors.
