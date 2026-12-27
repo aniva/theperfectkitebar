@@ -6,6 +6,9 @@ Summary of notable hardware additions, CAD updates, and field-validation milesto
 
 ## 2026
 
+### Dec 2026 — Experimental 3-Hole 120° Single-Jig Hardware (`experimental/`)
+- **Experimental Redesign (22mm OD / 20mm ID):** Added self-contained **[`experimental/`](../experimental/README.md)** folder unifying the Ti SLM center piece, PA12 SLS bar end, `200 mm` carbon tube, and FDM/SLM triangular drill jigs on a single 3-hole `120°` M2 pattern (`14 / 28 / 42 mm` axial pitch), plus an interactive **[3D STEP Assembly Viewer](https://aniva.github.io/theperfectkitebar/experimental/viewer.html)** (Three.js + `occt-import-js`).
+
 ### Dec 2026 — V-Splitter Variant 4 (Integrated Insta360 X5 Mount)
 - **Trim (4mm / 1.7mm V-Splitter Variant 4):** Added a bolt-clamped, no-tangle **Insta360 X5 line-mount V-splitter** (`v-splitter_I360X5_4x17_bolt_mjf.*`, MJF) under [Trim](../hardware/trim/README.md) ([Test Flight Video](https://youtu.be/Sfsh_cYUHtU)).
 

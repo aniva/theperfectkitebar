@@ -72,6 +72,7 @@ Based on the [Bill of Materials (BOM)](docs/bom.md) *(prices are indicative and 
 
 ### What's New (Hardware Highlights)
 
+- **Experimental — 3-Hole 120° Single-Jig Redesign (22mm OD):** New self-contained **[`experimental/`](experimental/README.md)** redesign unifying the center piece, bar ends, 200mm tubes, and FDM/SLM triangular drill jigs on one 3-hole `120°` M2 pattern — **[Live 3D STEP Assembly Viewer](https://aniva.github.io/theperfectkitebar/experimental/viewer.html)**.
 - **V-Splitter Variant 4 (Insta360 X5 Mount):** Integrated, no-tangle **[Insta360 X5 Line-Mount V-Splitter](hardware/trim/README.md#variant-4--integrated-insta360-x5-mount-in-action)** (4mm / 1.7mm, bolt-clamped, MJF) — field-tested ([Test Flight Video](https://youtu.be/Sfsh_cYUHtU)).
 - **Bar Center Piece Variant 8 (22mm OD):** New inline **[SLM Titanium Center-Hole Hub](hardware/bar/carbon_tube_od22_id20mm/bar_center_piece/README.md#variant-8-inline-slm-titanium-center-hole-hub)** for split carbon tubes — now field-validated.
 - **Quick Release Variant 5 & 6:** **[Pin-release QR mechanism](hardware/quick_release/README.md)** fully validated in multi-season field testing, with `.dxf` laser-cutting exports for all titanium parts.
