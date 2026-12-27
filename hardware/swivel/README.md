@@ -12,8 +12,8 @@ This swivel is optimized for:
     <td align="center"><strong>Swivel Cap & Retainer (SLS)</strong></td>
   </tr>
   <tr>
-    <td><img src="sheeting_rope_4mm/bearing_ZR51103/swivel_housing_and_shaft/variant_4/swivel_4.5x17x3x9_slm.png" width="400"></td>
-    <td><img src="sheeting_rope_4mm/bearing_ZR51103/swivel-cap/variant_4/swivel-cap_sls.png" width="400"></td>
+    <td><img src="sheeting_rope_4mm/bearing_ZR51103/swivel_housing_and_shaft/variant_standard/swivel_4.5x17x3x9_slm.png" width="400"></td>
+    <td><img src="sheeting_rope_4mm/bearing_ZR51103/swivel_cap/variant_standard/swivel-cap_sls.png" width="400"></td>
   </tr>
 </table>
 
@@ -42,13 +42,13 @@ Available from:
 
 ## Housing Size Variants
 
-Three housing lengths and loop diameters are available in [`variant_4`](sheeting_rope_4mm/bearing_ZR51103/swivel_housing_and_shaft/variant_4):
+Three housing lengths and loop diameters are available in [`variant_standard`](sheeting_rope_4mm/bearing_ZR51103/swivel_housing_and_shaft/variant_standard):
 
 | Housing Variant | Length | Loop Diameter | Notes & Recommendation | Files |
 | :--- | :--- | :--- | :--- | :--- |
-| **Compact (Recommended)** | **36 mm** | **4.5 mm** | **Recommended for most riders** — SLM print in **Titanium (`TC4`)** for minimal weight and compact throw. | [STEP](sheeting_rope_4mm/bearing_ZR51103/swivel_housing_and_shaft/variant_4/swivel-housing_4.5x36x17x3x9_slm.step) \| [STL](sheeting_rope_4mm/bearing_ZR51103/swivel_housing_and_shaft/variant_4/swivel-housing_4.5x36x17x3x9_slm.stl) |
-| **Standard** | **42 mm** | **4.5 mm** | Extra length clearance above the bearing. | [STL](sheeting_rope_4mm/bearing_ZR51103/swivel_housing_and_shaft/variant_4/swivel-housing_4.5x42x17x3x9_slm.stl) |
-| **Heavy-Duty** | **45 mm** | **5.0 mm** | Thicker 5 mm loop for **heavier riders** or higher load setups. | [STL](sheeting_rope_4mm/bearing_ZR51103/swivel_housing_and_shaft/variant_4/swivel-housing_5x45x17x3x9_slm.stl) |
+| **Compact (Recommended)** | **36 mm** | **4.5 mm** | **Recommended for most riders** — SLM print in **Titanium (`TC4`)** for minimal weight and compact throw. | [STEP](sheeting_rope_4mm/bearing_ZR51103/swivel_housing_and_shaft/variant_standard/swivel-housing_4.5x36x17x3x9_slm.step) \| [STL](sheeting_rope_4mm/bearing_ZR51103/swivel_housing_and_shaft/variant_standard/swivel-housing_4.5x36x17x3x9_slm.stl) |
+| **Standard** | **42 mm** | **4.5 mm** | Extra length clearance above the bearing. | [STL](sheeting_rope_4mm/bearing_ZR51103/swivel_housing_and_shaft/variant_standard/swivel-housing_4.5x42x17x3x9_slm.stl) |
+| **Heavy-Duty** | **45 mm** | **5.0 mm** | Thicker 5 mm loop for **heavier riders** or higher load setups. | [STL](sheeting_rope_4mm/bearing_ZR51103/swivel_housing_and_shaft/variant_standard/swivel-housing_5x45x17x3x9_slm.stl) |
 
 ---
 
@@ -86,9 +86,9 @@ Learn more: [https://jlc3dp.com/3d-printing/selective-laser-melting](https://jlc
 ## Summary of Components
 | Part | Material | Manufacturing Method | Files |
 |------|----------|----------------------|-------|
-| Swivel Housing | 316L Stainless Steel or Titanium TC4 | SLM Metal 3D Printing | [`swivel_housing_and_shaft/variant_4`](sheeting_rope_4mm/bearing_ZR51103/swivel_housing_and_shaft/variant_4) |
-| Swivel Shaft | 316L Stainless Steel or Titanium TC4 | SLM Metal 3D Printing | [`swivel_housing_and_shaft/variant_4`](sheeting_rope_4mm/bearing_ZR51103/swivel_housing_and_shaft/variant_4) |
-| Swivel Cap & Retainer | PA12 Nylon | SLS 3D Printing | [`swivel-cap/variant_4`](sheeting_rope_4mm/bearing_ZR51103/swivel-cap/variant_4) |
+| Swivel Housing | 316L Stainless Steel or Titanium TC4 | SLM Metal 3D Printing | [`swivel_housing_and_shaft/variant_standard`](sheeting_rope_4mm/bearing_ZR51103/swivel_housing_and_shaft/variant_standard) |
+| Swivel Shaft | 316L Stainless Steel or Titanium TC4 | SLM Metal 3D Printing | [`swivel_housing_and_shaft/variant_standard`](sheeting_rope_4mm/bearing_ZR51103/swivel_housing_and_shaft/variant_standard) |
+| Swivel Cap & Retainer | PA12 Nylon | SLS 3D Printing | [`swivel_cap/variant_standard`](sheeting_rope_4mm/bearing_ZR51103/swivel_cap/variant_standard) |
 | Bearing | Zirconia Ceramic | Purchased (`51103` model) | — |
 
 ## Native Shapr3D Design Files
@@ -99,7 +99,7 @@ The following `.shapr` files are the editable source models created in Shapr3D. 
 <!-- Auto-generated Shapr3D download table. Do not edit manually. -->
 | File | MD5 | Last Modified | Download URL |
 |------|-----|---------------|--------------|
-| `swivel-cap_sls.shapr` | `1715559d852b7dfd9414abf99c1e8d5d` | 2025-06-07 20:08:35 | [Download](https://storage.googleapis.com/theperfectkitebar-cad-assets/swivel/sheeting_rope_4mm/bearing_ZR51103/swivel-cap/variant_4/swivel-cap_sls.shapr) |
-| `swivel_4.5x17x3x9_slm.shapr` | `8903e0fc5c8f5b3c1035ddb2334a7ffc` | 2025-05-02 03:57:08 | [Download](https://storage.googleapis.com/theperfectkitebar-cad-assets/swivel/sheeting_rope_4mm/bearing_ZR51103/swivel_housing_and_shaft/variant_4/swivel_4.5x17x3x9_slm.shapr) |
-| `swivel_5x17x3x9_slm.shapr` | `5beec6918e9ec438ad74d79805c2baa0` | 2025-06-07 20:08:34 | [Download](https://storage.googleapis.com/theperfectkitebar-cad-assets/swivel/sheeting_rope_4mm/bearing_ZR51103/swivel_housing_and_shaft/variant_4/swivel_5x17x3x9_slm.shapr) |
+| `swivel-cap_sls.shapr` | `1715559d852b7dfd9414abf99c1e8d5d` | 2026-12-27 17:10:31 | [Download](https://storage.googleapis.com/theperfectkitebar-cad-assets/swivel/sheeting_rope_4mm/bearing_ZR51103/swivel_cap/variant_standard/swivel-cap_sls.shapr) |
+| `swivel_4.5x17x3x9_slm.shapr` | `8903e0fc5c8f5b3c1035ddb2334a7ffc` | 2026-12-27 17:10:33 | [Download](https://storage.googleapis.com/theperfectkitebar-cad-assets/swivel/sheeting_rope_4mm/bearing_ZR51103/swivel_housing_and_shaft/variant_standard/swivel_4.5x17x3x9_slm.shapr) |
+| `swivel_5x17x3x9_slm.shapr` | `5beec6918e9ec438ad74d79805c2baa0` | 2026-12-27 17:10:35 | [Download](https://storage.googleapis.com/theperfectkitebar-cad-assets/swivel/sheeting_rope_4mm/bearing_ZR51103/swivel_housing_and_shaft/variant_standard/swivel_5x17x3x9_slm.shapr) |
 <!-- END_SHAPR_TABLE -->

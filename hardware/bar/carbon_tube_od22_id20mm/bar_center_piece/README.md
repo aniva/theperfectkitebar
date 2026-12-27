@@ -19,8 +19,8 @@ The central piece guides the sheeting and safety lines through the center of the
 
 | Version | Securing Bolt | Description | Image Preview |
 |---------|---------------|-------------|---------------|
-| **2.5mm Bolt** | M2.5 x 12mm | Most compact, lightweight profile. Recommended for short or joystick-style bars. | <img src="variant_7/bar-center-piece_22_m2.5x12_sls.png" width="30%"> |
-| **3mm Bolt** | M3 x 12mm | Slightly bulkier but highly robust version for maximum durability under heavy load. | <img src="variant_7/bar-center-piece_22_m3x12_sls.png" width="30%"> |
+| **2.5mm Bolt** | M2.5 x 12mm | Most compact, lightweight profile. Recommended for short or joystick-style bars. | <img src="variant_offcenter_clamp/bar-center-piece_22_m2.5x12_sls.png" width="30%"> |
+| **3mm Bolt** | M3 x 12mm | Slightly bulkier but highly robust version for maximum durability under heavy load. | <img src="variant_offcenter_clamp/bar-center-piece_22_m3x12_sls.png" width="30%"> |
 
 Choose the version that fits your priority: **lightweight minimalism (2.5mm)** or **maximum durability (3mm)**.
 
@@ -28,13 +28,13 @@ Choose the version that fits your priority: **lightweight minimalism (2.5mm)** o
 
 ## Variant 8 (Inline SLM Titanium Center-Hole Hub)
 
-Unlike the off-center plastic clamp of Variant 7, [`Variant 8`](variant_8) follows a mainstream inline center-hole kite bar layout. The central structural joiner is 3D printed in **Titanium (SLM)** (orderable from the same JLC3DP print shop) with a smooth, low-friction center aperture for the sheeting and safety lines.
+Unlike the off-center plastic clamp of Variant 7, [`Variant 8`](variant_inline_hub) follows a mainstream inline center-hole kite bar layout. The central structural joiner is 3D printed in **Titanium (SLM)** (orderable from the same JLC3DP print shop) with a smooth, low-friction center aperture for the sheeting and safety lines.
 
 To build the bar to your target length, two **OD 22mm / ID 20mm** carbon fiber tubes slide onto the opposing sleeve ends of the titanium centerpiece and are bolted securely through the integrated recessed hex-nut pockets.
 
 > **Hardware & Drilling Note:** Variant 8 uses the exact same bolt pattern as the [Bar Ends](../bar_end/README.md), meaning it is assembled using the same **2mm countersunk bolts and nuts** and the same **[2mm Bolt Drilling Jig](../../../tools/README.md)**. Because the two carbon tubes must be drilled at both their inner ends (for the center piece) and outer ends (for the bar ends), assembling a bar with Variant 8 requires **twice as much drilling** as a Variant 7 bar (see the [Assembly Guide](../../../../docs/assembly.md)).
 
-<img src="variant_8/bar-center-piece_22-20_slm.png" width="55%">
+<img src="variant_inline_hub/bar-center-piece_22-20_slm.png" width="55%">
 
 <p>
   <img src="../../../../images/tpkb_part2_explosion_kiteloop.webp" alt="Variant 8 Inline SLM Titanium Hub 3D Exploded Assembly and Kiteloop" width="760"><br>
@@ -47,15 +47,15 @@ To build the bar to your target length, two **OD 22mm / ID 20mm** carbon fiber t
 
 <table>
   <tr>
-    <td><img src="variant_8/bar-center-piece_22-20_slm_installed_01.jpeg" alt="Variant 8 Titanium Hub Installed Side 1" width="320"></td>
-    <td><img src="variant_8/bar-center-piece_22-20_slm_installed_02.jpeg" alt="Variant 8 Titanium Hub Installed Side 2" width="320"></td>
+    <td><img src="variant_inline_hub/bar-center-piece_22-20_slm_installed_01.jpeg" alt="Variant 8 Titanium Hub Installed Side 1" width="320"></td>
+    <td><img src="variant_inline_hub/bar-center-piece_22-20_slm_installed_02.jpeg" alt="Variant 8 Titanium Hub Installed Side 2" width="320"></td>
   </tr>
   <tr>
-    <td><img src="variant_8/bar-center-piece_22-20_slm_slot_03.jpeg" alt="Variant 8 Titanium Hub Center Slot" width="320"></td>
-    <td><img src="variant_8/bar_22-20_v8_leaders-assembly_01.jpg" alt="Variant 8 Assembled Bar with Leader Lines" width="320"></td>
+    <td><img src="variant_inline_hub/bar-center-piece_22-20_slm_slot_03.jpeg" alt="Variant 8 Titanium Hub Center Slot" width="320"></td>
+    <td><img src="variant_inline_hub/bar_22-20_v8_leaders-assembly_01.jpg" alt="Variant 8 Assembled Bar with Leader Lines" width="320"></td>
   </tr>
   <tr>
-    <td colspan="2" align="center"><img src="variant_8/bar-center-piece_22-20_slm_slot_04.jpg" alt="Variant 8 Polished Titanium Center Slot with Sheeting and Safety Lines" width="480"></td>
+    <td colspan="2" align="center"><img src="variant_inline_hub/bar-center-piece_22-20_slm_slot_04.jpg" alt="Variant 8 Polished Titanium Center Slot with Sheeting and Safety Lines" width="480"></td>
   </tr>
 </table>
 
@@ -69,7 +69,7 @@ To build the bar to your target length, two **OD 22mm / ID 20mm** carbon fiber t
 | **Manufacturing Technology** | **SLS** (Selective Laser Sintering) | **SLM** (Selective Laser Melting) |
 | **Material** | **PA12 Nylon** | **Titanium (TC4 / Ti-6Al-4V)** (via JLC3DP) |
 | **Mounting Style** | Snap-on clamp with single M2.5 or M3 bolt | Dual internal sleeves bolted to each carbon tube |
-| **Model Files** | [`variant_7`](variant_7) (`.step`, `.stl`, `.shapr`) | [`variant_8`](variant_8) (`.step`, `.stl`, `.3mf`, `.shapr`) |
+| **Model Files** | [`variant_offcenter_clamp`](variant_offcenter_clamp) (`.step`, `.stl`, `.shapr`) | [`variant_inline_hub`](variant_inline_hub) (`.step`, `.stl`, `.3mf`, `.shapr`) |
 
 ---
 

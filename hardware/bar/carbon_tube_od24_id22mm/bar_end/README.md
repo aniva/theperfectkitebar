@@ -15,8 +15,8 @@ We support two variants depending on your preferred bar-end sweep, line attachme
 
 | Variant | Description | Image Preview |
 |---------|-------------|---------------|
-| **Variant 5** | Traditional sweep-back angle with optimized weight saving and standard leader line channel routing. Fits the standard bar-end knob. | <img src="leader_line_3mm/variant_5/bar-end_24-22_sls.png" width="30%"> |
-| **Variant 7** | Refined geometry featuring an updated sweep profile, smoother line entry contours, and a more robust connection socket to prevent stress-fractures under high steering forces. | <img src="leader_line_3mm/variant_7/bar-end_24-22_sls.png" width="30%"> |
+| **Variant 5** | Traditional sweep-back angle with optimized weight saving and standard leader line channel routing. Fits the standard bar-end knob. | <img src="leader_line_3mm/variant_j_horn/bar-end_24-22_sls.png" width="30%"> |
+| **Variant 7** | Refined geometry featuring an updated sweep profile, smoother line entry contours, and a more robust connection socket to prevent stress-fractures under high steering forces. | <img src="leader_line_3mm/variant_j_horn_hex_nut/bar-end_24-22_sls.png" width="30%"> |
 
 Both variants require matching **Bar End Knobs** (`bar-end-knob_24-22_sls.stl`) to plug the outer opening and secure the internal knots.
 
@@ -30,8 +30,8 @@ Both variants require matching **Bar End Knobs** (`bar-end-knob_24-22_sls.stl`) 
 - **Material**: **PA12 Nylon**
 - **Insertion Depth inside Tube**: 100mm (ensures rigidity and prevents bending moments from cracking the carbon tube)
 - **Files**:
-  - Variant 5 files: [`leader_line_3mm/variant_5`](leader_line_3mm/variant_5)
-  - Variant 7 files: [`leader_line_3mm/variant_7`](leader_line_3mm/variant_7)
+  - Variant 5 files: [`leader_line_3mm/variant_j_horn`](leader_line_3mm/variant_j_horn)
+  - Variant 7 files: [`leader_line_3mm/variant_j_horn_hex_nut`](leader_line_3mm/variant_j_horn_hex_nut)
 
 ---
 

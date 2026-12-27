@@ -80,9 +80,9 @@ List of parts to 3D print, we recommend using [https://jlc3dp.com](https://jlc3d
 
 | Item | Quantity | Details | Link |
 | --- | --- | --- | --- |
-| Bar End | 2 | 1x [SLS 3201PA-F Nylon](https://jlc3dp.com/help/article/3201PA-F-Nylon) (black) AND then duplicate and choose: 1x [SLS 1172Pro Nylon](https://jlc3dp.com/help/article/Precimid-1172-Pro) (white) so you have two different colours for the bar ends | [STL](https://github.com/aniva/theperfectkitebar/blob/main/hardware/bar/carbon_tube_od22_id20mm/bar_end/leader_line_2.5mm/variant_7/bar-end_22-20_sls.stl) |
-| Bar End Knob | 2 | 1x [3SLS 3201PA-F Nylon](https://jlc3dp.com/help/article/3201PA-F-Nylon) (black) AND then duplicate and choose: 1x [SLS 1172Pro Nylon](https://jlc3dp.com/help/article/Precimid-1172-Pro) (white) so you have two different colours for the bar ends | [STL](https://github.com/aniva/theperfectkitebar/blob/main/hardware/bar/carbon_tube_od22_id20mm/bar_end/leader_line_2.5mm/variant_7/bar-end-knob_22-20_sls.stl) |
-| Centre Piece (m2.5x12) | 1 | [SLS 3201PA-F Nylon](https://jlc3dp.com/help/article/3201PA-F-Nylon) | [STL](https://github.com/aniva/theperfectkitebar/blob/main/hardware/bar/carbon_tube_od22_id20mm/bar_center_piece/variant_7/bar-center-piece_22_m2.5x12_sls.stl) |
+| Bar End | 2 | 1x [SLS 3201PA-F Nylon](https://jlc3dp.com/help/article/3201PA-F-Nylon) (black) AND then duplicate and choose: 1x [SLS 1172Pro Nylon](https://jlc3dp.com/help/article/Precimid-1172-Pro) (white) so you have two different colours for the bar ends | [STL](https://github.com/aniva/theperfectkitebar/blob/main/hardware/bar/carbon_tube_od22_id20mm/bar_end/leader_line_2.5mm/variant_j_horn_hex_nut/bar-end_22-20_sls.stl) |
+| Bar End Knob | 2 | 1x [3SLS 3201PA-F Nylon](https://jlc3dp.com/help/article/3201PA-F-Nylon) (black) AND then duplicate and choose: 1x [SLS 1172Pro Nylon](https://jlc3dp.com/help/article/Precimid-1172-Pro) (white) so you have two different colours for the bar ends | [STL](https://github.com/aniva/theperfectkitebar/blob/main/hardware/bar/carbon_tube_od22_id20mm/bar_end/leader_line_2.5mm/variant_j_horn_hex_nut/bar-end-knob_22-20_sls.stl) |
+| Centre Piece (m2.5x12) | 1 | [SLS 3201PA-F Nylon](https://jlc3dp.com/help/article/3201PA-F-Nylon) | [STL](https://github.com/aniva/theperfectkitebar/blob/main/hardware/bar/carbon_tube_od22_id20mm/bar_center_piece/variant_offcenter_clamp/bar-center-piece_22_m2.5x12_sls.stl) |
 
 #### Tools
 
@@ -240,8 +240,8 @@ List of parts to 3D print, we recommend using [https://jlc3dp.com](https://jlc3d
 
 | Item | Quantity | Details | Link |
 | --- | --- | --- | --- |
-| QR Case | 1 | [SLS 3201PA-F Nylon](https://jlc3dp.com/help/article/3201PA-F-Nylon) (black) | [STL](https://github.com/aniva/theperfectkitebar/blob/749f86c8f5551f4d8672b70101d38b576acc4239/hardware/quick_release/4mm_bolt/titanium_gr5_0.125_0.187in/variant_6/qr-case_m4_sls.stl) |
-| Wheel | 1 | [MJF PA12-HP-Nylon](https://jlc3dp.com/help/article/PA12-HP-Nylon) | [STL](https://github.com/aniva/theperfectkitebar/blob/749f86c8f5551f4d8672b70101d38b576acc4239/hardware/quick_release/4mm_bolt/titanium_gr5_0.125_0.187in/variant_6/slider-rope-wheel_7x12.5.stl) |
+| QR Case | 1 | [SLS 3201PA-F Nylon](https://jlc3dp.com/help/article/3201PA-F-Nylon) (black) | [STL](https://github.com/aniva/theperfectkitebar/blob/749f86c8f5551f4d8672b70101d38b576acc4239/hardware/quick_release/4mm_bolt/titanium_gr5_0.125_0.187in/variant_pin_m4_case/qr-case_m4_sls.stl) |
+| Wheel | 1 | [MJF PA12-HP-Nylon](https://jlc3dp.com/help/article/PA12-HP-Nylon) | [STL](https://github.com/aniva/theperfectkitebar/blob/749f86c8f5551f4d8672b70101d38b576acc4239/hardware/quick_release/4mm_bolt/titanium_gr5_0.125_0.187in/variant_pin_m4_case/slider-rope-wheel_7x12.5.stl) |
 
 #### Other parts
 
@@ -259,10 +259,10 @@ List of parts to 3D print, we recommend using [https://jlc3dp.com](https://jlc3d
 
 | Item | Quantity | Details | Link |
 | --- | --- | --- | --- |
-| Swivel Cap | 1 | [SLS 3201PA-F Nylon](https://jlc3dp.com/help/article/3201PA-F-Nylon) | [STL](https://github.com/aniva/theperfectkitebar/blob/c854ea01d97799a941306836fb42b6cf8d601892/hardware/swivel/sheeting_rope_4mm/bearing_ZR51103/swivel-cap/variant_4/swivel-cap_sls.stl) |
-| Swivel Cap retainer | 1 | [SLS 3201PA-F Nylon](https://jlc3dp.com/help/article/3201PA-F-Nylon) | [STL](https://github.com/aniva/theperfectkitebar/blob/c854ea01d97799a941306836fb42b6cf8d601892/hardware/swivel/sheeting_rope_4mm/bearing_ZR51103/swivel-cap/variant_4/swivel-cap-retainer_sls.stl) |
-| Swivel Housing | 1 | SLM [316L Stainless Steel](https://jlc3dp.com/help/article/316L-Stainless-Steel) | [STL](https://github.com/aniva/theperfectkitebar/blob/c854ea01d97799a941306836fb42b6cf8d601892/hardware/swivel/sheeting_rope_4mm/bearing_ZR51103/swivel_housing_and_shaft/variant_4/swivel-housing_4.5x42x17x3x9_slm.stl) |
-| Swivel Shaft | 1 | SLM [316L Stainless Steel](https://jlc3dp.com/help/article/316L-Stainless-Steel) | [STL](https://github.com/aniva/theperfectkitebar/blob/c854ea01d97799a941306836fb42b6cf8d601892/hardware/swivel/sheeting_rope_4mm/bearing_ZR51103/swivel_housing_and_shaft/variant_4/swivel-shaft_17x3x9_slm.stl) |
+| Swivel Cap | 1 | [SLS 3201PA-F Nylon](https://jlc3dp.com/help/article/3201PA-F-Nylon) | [STL](https://github.com/aniva/theperfectkitebar/blob/c854ea01d97799a941306836fb42b6cf8d601892/hardware/swivel/sheeting_rope_4mm/bearing_ZR51103/swivel_cap/variant_standard/swivel-cap_sls.stl) |
+| Swivel Cap retainer | 1 | [SLS 3201PA-F Nylon](https://jlc3dp.com/help/article/3201PA-F-Nylon) | [STL](https://github.com/aniva/theperfectkitebar/blob/c854ea01d97799a941306836fb42b6cf8d601892/hardware/swivel/sheeting_rope_4mm/bearing_ZR51103/swivel_cap/variant_standard/swivel-cap-retainer_sls.stl) |
+| Swivel Housing | 1 | SLM [316L Stainless Steel](https://jlc3dp.com/help/article/316L-Stainless-Steel) | [STL](https://github.com/aniva/theperfectkitebar/blob/c854ea01d97799a941306836fb42b6cf8d601892/hardware/swivel/sheeting_rope_4mm/bearing_ZR51103/swivel_housing_and_shaft/variant_standard/swivel-housing_4.5x42x17x3x9_slm.stl) |
+| Swivel Shaft | 1 | SLM [316L Stainless Steel](https://jlc3dp.com/help/article/316L-Stainless-Steel) | [STL](https://github.com/aniva/theperfectkitebar/blob/c854ea01d97799a941306836fb42b6cf8d601892/hardware/swivel/sheeting_rope_4mm/bearing_ZR51103/swivel_housing_and_shaft/variant_standard/swivel-shaft_17x3x9_slm.stl) |
 
 #### Other parts
 
@@ -344,9 +344,9 @@ List of parts to 3D print, we recommend using [https://jlc3dp.com](https://jlc3d
 
 | Item | Quantity | Details | Link |
 | --- | --- | --- | --- |
-| Cleat Base | 1 | [MJF PA12-HP-Nylon](https://jlc3dp.com/help/article/PA12-HP-Nylon) | [STL](https://github.com/aniva/theperfectkitebar/blob/749f86c8f5551f4d8672b70101d38b576acc4239/hardware/trim/sheeting_rope_4mm/cleat/variant_3/cleat-base_4_mjf.stl) |
-| Trim Stopper | 1 | [3201PA-F Nylon](https://jlc3dp.com/help/article/3201PA-F-Nylon) | [STL](https://github.com/aniva/theperfectkitebar/blob/749f86c8f5551f4d8672b70101d38b576acc4239/hardware/trim/sheeting_rope_4mm/cleat/variant_3/trim_stopper_4_mjf.stl) |
-| V-Spliter 1.4mm | 1 | [MJF PA12-HP-Nylon](https://jlc3dp.com/help/article/PA12-HP-Nylon) | [STL](https://github.com/aniva/theperfectkitebar/blob/749f86c8f5551f4d8672b70101d38b576acc4239/hardware/trim/sheeting_rope_4mm/front_line_1.4mm/v-splitter/variant_3/v-splitter_4x14_mjf.step) |
+| Cleat Base | 1 | [MJF PA12-HP-Nylon](https://jlc3dp.com/help/article/PA12-HP-Nylon) | [STL](https://github.com/aniva/theperfectkitebar/blob/749f86c8f5551f4d8672b70101d38b576acc4239/hardware/trim/sheeting_rope_4mm/cleat/variant_cl268/cleat-base_4_mjf.stl) |
+| Trim Stopper | 1 | [3201PA-F Nylon](https://jlc3dp.com/help/article/3201PA-F-Nylon) | [STL](https://github.com/aniva/theperfectkitebar/blob/749f86c8f5551f4d8672b70101d38b576acc4239/hardware/trim/sheeting_rope_4mm/cleat/variant_cl268/trim_stopper_4_mjf.stl) |
+| V-Spliter 1.4mm | 1 | [MJF PA12-HP-Nylon](https://jlc3dp.com/help/article/PA12-HP-Nylon) | [STL](https://github.com/aniva/theperfectkitebar/blob/749f86c8f5551f4d8672b70101d38b576acc4239/hardware/trim/sheeting_rope_4mm/front_line_1.4mm/v_splitter/variant_standard/v-splitter_4x14_mjf.step) |
 
 ## Final Line Check & Trimming
 

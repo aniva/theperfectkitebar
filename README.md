@@ -145,7 +145,7 @@ Hardware components are organized under `/hardware/`, where the folder hierarchy
 **Example Filename Breakdown:**
 
 ```text
-bar/carbon_tube_od24_id22mm/bar_end/leader_line_3mm/variant_7/bar-end_24-22_sls.*
+bar/carbon_tube_od24_id22mm/bar_end/leader_line_3mm/variant_j_horn_hex_nut/bar-end_24-22_sls.*
 ```
 
 - `bar` folder = part of the bar (vs QR etc.)
@@ -153,3 +153,5 @@ bar/carbon_tube_od24_id22mm/bar_end/leader_line_3mm/variant_7/bar-end_24-22_sls.
 - `leader_line_3mm` = must use 3mm leader (steering) lines
 - `variant` = 7
 - `version` = _git commit id_
+
+> For the full old → new folder mapping (`variant_N` → descriptive slugs) and agent naming rules, see **[Variant Naming Migration](docs/naming_migration.md)**.

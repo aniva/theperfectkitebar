@@ -27,3 +27,7 @@ bash -n scripts/hooks/install_hooks.sh scripts/hooks/pre-commit.sh
 The pre-commit hook can stage entire READMEs when their generated download tables change. Review the staged diff before committing. Cloud asset synchronization is a separate manual operation described in [Scripts](scripts/README.md).
 
 Contributions must be compatible with the repository's [CC BY-NC 4.0 license](LICENSE.md).
+
+## Variant Naming & Migration Map
+
+New hardware variants must use descriptive `snake_case` slugs (`variant_<concept_slug>`). See **[docs/naming_migration.md](docs/naming_migration.md)** for the complete old (`variant_N`) → new folder mapping table and GCS `.shapr` notes.

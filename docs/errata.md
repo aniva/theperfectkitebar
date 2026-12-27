@@ -42,7 +42,7 @@ Real-world component failures, wear incidents, and lessons learned during multi-
 
 ## 4. Safety Stopper (Variant 3) Failure
 
-- **Component**: [Trim — Safety Stopper Variant 3 (1.4mm front line)](../hardware/trim/sheeting_rope_4mm/front_line_1.4mm/safety_stopper/variant_3/README.md) (`line_stopper_14_mjf`)
+- **Component**: [Trim — Safety Stopper Variant 3 (1.4mm front line)](../hardware/trim/sheeting_rope_4mm/front_line_1.4mm/safety_stopper/variant_plug/README.md) (`line_stopper_14_mjf`)
 - **What Happened**: Field testing of this safety stopper design was **not successful**—the stopper failed on the line during testing.
 - **Recommendation & Next Steps**: **Avoid building or using Variant 3** until a revised version is available. Contributors are welcome to iterate on the design.
 

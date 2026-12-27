@@ -14,8 +14,8 @@ The Bar Ends insert 100mm inside the carbon tube to reinforce it against bending
 
 | Carbon Tube Size | Leader Line | Variant 5 (Standard Sweep) | Variant 7 (Contoured / Reinforced) | Subfolder |
 |------------------|-------------|----------------------------|----------------------------|-----------|
-| **OD 22mm / ID 20mm** | 2.5mm max | <img src="carbon_tube_od22_id20mm/bar_end/leader_line_2.5mm/variant_5/bar-end_22-20_sls.png" width="80px"> | <img src="carbon_tube_od22_id20mm/bar_end/leader_line_2.5mm/variant_7/bar-end_22-20_sls.png" width="80px"> | [`22mm Bar Ends`](carbon_tube_od22_id20mm/bar_end) |
-| **OD 24mm / ID 22mm** | 3.0mm max | <img src="carbon_tube_od24_id22mm/bar_end/leader_line_3mm/variant_5/bar-end_24-22_sls.png" width="80px"> | <img src="carbon_tube_od24_id22mm/bar_end/leader_line_3mm/variant_7/bar-end_24-22_sls.png" width="80px"> | [`24mm Bar Ends`](carbon_tube_od24_id22mm/bar_end) |
+| **OD 22mm / ID 20mm** | 2.5mm max | <img src="carbon_tube_od22_id20mm/bar_end/leader_line_2.5mm/variant_j_horn/bar-end_22-20_sls.png" width="80px"> | <img src="carbon_tube_od22_id20mm/bar_end/leader_line_2.5mm/variant_j_horn_hex_nut/bar-end_22-20_sls.png" width="80px"> | [`22mm Bar Ends`](carbon_tube_od22_id20mm/bar_end) |
+| **OD 24mm / ID 22mm** | 3.0mm max | <img src="carbon_tube_od24_id22mm/bar_end/leader_line_3mm/variant_j_horn/bar-end_24-22_sls.png" width="80px"> | <img src="carbon_tube_od24_id22mm/bar_end/leader_line_3mm/variant_j_horn_hex_nut/bar-end_24-22_sls.png" width="80px"> | [`24mm Bar Ends`](carbon_tube_od24_id22mm/bar_end) |
 
 ---
 
@@ -32,16 +32,16 @@ The Central Piece provides the low-friction entry/exit guide for the sheeting an
 
 | Carbon Tube Size | 2.5mm Bolt Version (Compact) | 3mm Bolt Version (Robust) | Subfolder |
 |------------------|-----------------------------|---------------------------|-----------|
-| **OD 22mm / ID 20mm** | <img src="carbon_tube_od22_id20mm/bar_center_piece/variant_7/bar-center-piece_22_m2.5x12_sls.png" width="80px"> | <img src="carbon_tube_od22_id20mm/bar_center_piece/variant_7/bar-center-piece_22_m3x12_sls.png" width="80px"> | [`22mm Center Piece`](carbon_tube_od22_id20mm/bar_center_piece) |
-| **OD 24mm / ID 22mm** | <img src="carbon_tube_od24_id22mm/bar_center_piece/variant_7/bar-center-piece_24_m2.5x14_sls.png" width="80px"> | <img src="carbon_tube_od24_id22mm/bar_center_piece/variant_7/bar-center-piece_24_m3x14_sls.png" width="80px"> | [`24mm Center Piece`](carbon_tube_od24_id22mm/bar_center_piece) |
+| **OD 22mm / ID 20mm** | <img src="carbon_tube_od22_id20mm/bar_center_piece/variant_offcenter_clamp/bar-center-piece_22_m2.5x12_sls.png" width="80px"> | <img src="carbon_tube_od22_id20mm/bar_center_piece/variant_offcenter_clamp/bar-center-piece_22_m3x12_sls.png" width="80px"> | [`22mm Center Piece`](carbon_tube_od22_id20mm/bar_center_piece) |
+| **OD 24mm / ID 22mm** | <img src="carbon_tube_od24_id22mm/bar_center_piece/variant_offcenter_clamp/bar-center-piece_24_m2.5x14_sls.png" width="80px"> | <img src="carbon_tube_od24_id22mm/bar_center_piece/variant_offcenter_clamp/bar-center-piece_24_m3x14_sls.png" width="80px"> | [`24mm Center Piece`](carbon_tube_od24_id22mm/bar_center_piece) |
 
 ### Variant 8 (Inline SLM Titanium Center-Hole Hub)
 
-Unlike the off-center plastic clamp of Variant 7, **[Variant 8](carbon_tube_od22_id20mm/bar_center_piece/README.md#variant-8-inline-slm-titanium-center-hole-hub)** ([CAD files](carbon_tube_od22_id20mm/bar_center_piece/variant_8)) uses a mainstream inline center-hole kite bar layout. The central hub is 3D printed in **Titanium via SLM** (available through the same JLC3DP print shop) and features a smooth central aperture for the sheeting and safety lines. Two **OD 22mm / ID 20mm** carbon tube segments slide over each end of the titanium insert and bolt in place to achieve the desired overall bar length.
+Unlike the off-center plastic clamp of Variant 7, **[Variant 8](carbon_tube_od22_id20mm/bar_center_piece/README.md#variant-8-inline-slm-titanium-center-hole-hub)** ([CAD files](carbon_tube_od22_id20mm/bar_center_piece/variant_inline_hub)) uses a mainstream inline center-hole kite bar layout. The central hub is 3D printed in **Titanium via SLM** (available through the same JLC3DP print shop) and features a smooth central aperture for the sheeting and safety lines. Two **OD 22mm / ID 20mm** carbon tube segments slide over each end of the titanium insert and bolt in place to achieve the desired overall bar length.
 
 > **Polishing & Hardware Note:** See the **[22mm Center Piece README](carbon_tube_od22_id20mm/bar_center_piece/README.md#installed-on-assembled-bar-titanium-slm)** for installed photos and the mandatory inside-hole polishing guide. Variant 8 shares the exact same bolt pattern as the Bar Ends, allowing assembly with the same **2mm countersunk bolts and nuts** and the same **[2mm Bolt Drilling Jig](../tools/README.md)**. Because drilling is required on both carbon tubes where they attach to the center piece (in addition to the bar ends), assembling a bar with the Variant 8 center piece requires **twice as much drilling** as a Variant 7 bar (see the [Assembly Guide](../../docs/assembly.md)).
 
-<img src="carbon_tube_od22_id20mm/bar_center_piece/variant_8/bar-center-piece_22-20_slm.png" width="300px">
+<img src="carbon_tube_od22_id20mm/bar_center_piece/variant_inline_hub/bar-center-piece_22-20_slm.png" width="300px">
 
 ---
 
@@ -70,13 +70,13 @@ The following `.shapr` files are the editable source models created in Shapr3D. 
 <!-- Auto-generated Shapr3D download table. Do not edit manually. -->
 | File | MD5 | Last Modified | Download URL |
 |------|-----|---------------|--------------|
-| `bar-center-piece_22_m2.5x12_sls.shapr` | `dbb2e7d7f3a93d92e606cccd7b349d44` | 2025-05-02 03:57:23 | [Download](https://storage.googleapis.com/theperfectkitebar-cad-assets/bar/carbon_tube_od22_id20mm/bar_center_piece/variant_7/bar-center-piece_22_m2.5x12_sls.shapr) |
-| `bar-center-piece_22_m3x12_sls.shapr` | `90e041ad71556d7bbd5cdc6f9af44f42` | 2025-06-07 20:08:35 | [Download](https://storage.googleapis.com/theperfectkitebar-cad-assets/bar/carbon_tube_od22_id20mm/bar_center_piece/variant_7/bar-center-piece_22_m3x12_sls.shapr) |
-| `bar-center-piece_22-20_slm.shapr` | `1c611c87ed7504e121b9893638499c22` | 2026-12-15 00:33:31 | [Download](https://storage.googleapis.com/theperfectkitebar-cad-assets/bar/carbon_tube_od22_id20mm/bar_center_piece/variant_8/bar-center-piece_22-20_slm.shapr) |
-| `bar-end_22-20_sls.shapr` | `1b0e33c67c1ef51686e6ca508431f07c` | 2025-05-02 03:57:32 | [Download](https://storage.googleapis.com/theperfectkitebar-cad-assets/bar/carbon_tube_od22_id20mm/bar_end/leader_line_2.5mm/variant_5/bar-end_22-20_sls.shapr) |
-| `bar-end_22-20_sls.shapr` | `8385ef305bdfa2b8d48de34e286412dc` | 2025-05-02 03:57:29 | [Download](https://storage.googleapis.com/theperfectkitebar-cad-assets/bar/carbon_tube_od22_id20mm/bar_end/leader_line_2.5mm/variant_7/bar-end_22-20_sls.shapr) |
-| `bar-center-piece_24_m2.5x14_sls.shapr` | `3e2a95272948cef865253b36069fbe39` | 2025-05-02 03:57:11 | [Download](https://storage.googleapis.com/theperfectkitebar-cad-assets/bar/carbon_tube_od24_id22mm/bar_center_piece/variant_7/bar-center-piece_24_m2.5x14_sls.shapr) |
-| `bar-center-piece_24_m3x14_sls.shapr` | `8e1177d5e58f46734cf1eaa8ca534c95` | 2025-06-07 20:08:34 | [Download](https://storage.googleapis.com/theperfectkitebar-cad-assets/bar/carbon_tube_od24_id22mm/bar_center_piece/variant_7/bar-center-piece_24_m3x14_sls.shapr) |
-| `bar-end_24-22_sls.shapr` | `fcee6fbcd4184e35ccb0ba590740c003` | 2025-06-07 20:08:35 | [Download](https://storage.googleapis.com/theperfectkitebar-cad-assets/bar/carbon_tube_od24_id22mm/bar_end/leader_line_3mm/variant_5/bar-end_24-22_sls.shapr) |
-| `bar-end_24-22_sls.shapr` | `7ca763e76f91d14a8032e5b38f5cebf3` | 2025-06-07 20:08:35 | [Download](https://storage.googleapis.com/theperfectkitebar-cad-assets/bar/carbon_tube_od24_id22mm/bar_end/leader_line_3mm/variant_7/bar-end_24-22_sls.shapr) |
+| `bar-center-piece_22-20_slm.shapr` | `1c611c87ed7504e121b9893638499c22` | 2026-12-27 17:10:06 | [Download](https://storage.googleapis.com/theperfectkitebar-cad-assets/bar/carbon_tube_od22_id20mm/bar_center_piece/variant_inline_hub/bar-center-piece_22-20_slm.shapr) |
+| `bar-center-piece_22_m2.5x12_sls.shapr` | `dbb2e7d7f3a93d92e606cccd7b349d44` | 2026-12-27 17:10:08 | [Download](https://storage.googleapis.com/theperfectkitebar-cad-assets/bar/carbon_tube_od22_id20mm/bar_center_piece/variant_offcenter_clamp/bar-center-piece_22_m2.5x12_sls.shapr) |
+| `bar-center-piece_22_m3x12_sls.shapr` | `90e041ad71556d7bbd5cdc6f9af44f42` | 2026-12-27 17:10:10 | [Download](https://storage.googleapis.com/theperfectkitebar-cad-assets/bar/carbon_tube_od22_id20mm/bar_center_piece/variant_offcenter_clamp/bar-center-piece_22_m3x12_sls.shapr) |
+| `bar-end_22-20_sls.shapr` | `1b0e33c67c1ef51686e6ca508431f07c` | 2026-12-27 17:10:12 | [Download](https://storage.googleapis.com/theperfectkitebar-cad-assets/bar/carbon_tube_od22_id20mm/bar_end/leader_line_2.5mm/variant_j_horn/bar-end_22-20_sls.shapr) |
+| `bar-end_22-20_sls.shapr` | `8385ef305bdfa2b8d48de34e286412dc` | 2026-12-27 17:10:13 | [Download](https://storage.googleapis.com/theperfectkitebar-cad-assets/bar/carbon_tube_od22_id20mm/bar_end/leader_line_2.5mm/variant_j_horn_hex_nut/bar-end_22-20_sls.shapr) |
+| `bar-center-piece_24_m2.5x14_sls.shapr` | `3e2a95272948cef865253b36069fbe39` | 2026-12-27 17:10:15 | [Download](https://storage.googleapis.com/theperfectkitebar-cad-assets/bar/carbon_tube_od24_id22mm/bar_center_piece/variant_offcenter_clamp/bar-center-piece_24_m2.5x14_sls.shapr) |
+| `bar-center-piece_24_m3x14_sls.shapr` | `8e1177d5e58f46734cf1eaa8ca534c95` | 2026-12-27 17:10:17 | [Download](https://storage.googleapis.com/theperfectkitebar-cad-assets/bar/carbon_tube_od24_id22mm/bar_center_piece/variant_offcenter_clamp/bar-center-piece_24_m3x14_sls.shapr) |
+| `bar-end_24-22_sls.shapr` | `fcee6fbcd4184e35ccb0ba590740c003` | 2026-12-27 17:10:19 | [Download](https://storage.googleapis.com/theperfectkitebar-cad-assets/bar/carbon_tube_od24_id22mm/bar_end/leader_line_3mm/variant_j_horn/bar-end_24-22_sls.shapr) |
+| `bar-end_24-22_sls.shapr` | `7ca763e76f91d14a8032e5b38f5cebf3` | 2026-12-27 17:10:21 | [Download](https://storage.googleapis.com/theperfectkitebar-cad-assets/bar/carbon_tube_od24_id22mm/bar_end/leader_line_3mm/variant_j_horn_hex_nut/bar-end_24-22_sls.shapr) |
 <!-- END_SHAPR_TABLE -->
