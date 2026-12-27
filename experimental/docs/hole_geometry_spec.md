@@ -29,3 +29,20 @@ Complete geometric specification measured directly from the original upstream `v
 - **Sleeve wall:** `OD 19.930 mm` / `ID 17.530 mm` (`1.20 mm` nominal wall).
 - **Hex pillar outer walls:** Matching **`2.50°`-drafted regular hex prism** with **`1.20 mm` constant wall thickness** around the hex pocket (`F3:face:79, 80, 82, 83, 85, 86` — e.g., at `Z = -2.54 mm`, inner flat `±2.05 mm`, outer flat `±3.25 mm`).
 - **Integration:** The `Ø 4.60 mm` bolt boss (`1.20 mm` wall) and the `2.50°`-drafted hex pillar (`1.20 mm` wall) meet at the `1.20 mm`-thick nut-seat deck (`r = +2.035..+3.235 mm`), spanning cleanly across the hollow sleeve.
+
+---
+
+## 5. Updated SLM Titanium Design Requirements (`M2 × 20 mm` Bolts — Short Nut Saddle & Extended Bolt Column)
+
+For all new **SLM Titanium (`Ti-6Al-4V`)** hollow-sleeve parts (`v3` / `v4_split` and future variants), replace the legacy `12.0 mm`-deep hex pillar with the **extended bolt column + minimal nut saddle** architecture:
+
+### Target Fasteners (McMaster-Carr)
+- **Bolt (`91801A540`):** DIN 965 **M2 × 20.0 mm** 316 SS Phillips Flat Head (`90°` CSK, `dk_max = 3.80 mm`, `k_max = 1.20 mm`, fully threaded). Seated flush at `OD 22.00 mm` carbon tube (`r = +11.00 mm`), tip reaches **`r = -9.00 mm`** (`0.965 mm` inside sleeve OD).
+- **Nut (`94150A305`):** DIN 934 **M2** 316 SS Hex Nut (**`s = 3.82–4.00 mm` AF**, **`m = 1.35–1.60 mm`** thick).
+
+### Mandatory SLM Ti Rules
+1. **Maximize bolt-column height:** Extend the slim **`Ø 4.70 mm`** (`Ø 2.20 mm` bore, `1.25 mm` wall) bolt column across the sleeve bore (e.g., to `r = -4.00 mm` → `13.965 mm` bore from sleeve OD, or further to `r = -5.50 mm` for `M2 × 20 mm` bolts).
+2. **Minimize nut-saddle height:** Keep the wide hex nut saddle as short as practical (`~4.5–6.0 mm` total pocket depth from sleeve OD, e.g. seat at `r = -4.00` to `-5.50 mm`), leaving room for the `1.60 mm` nut + bolt tip protrusion while staying strictly inside `r = -9.965 mm` sleeve OD.
+3. **Snug light-tap press fit in SLM Ti:** The hex pocket must retain the M2 nut snugly with light hammer/punch taps so it cannot fall out while pushing the center piece into the `ID 20 mm` carbon tube.
+   - *Draft / AF caution in Ti-6Al-4V:* SLM Ti is much harder than 316 SS. A `3.70 mm` AF seat with `3.0°` outward draft (`→ 4.24 mm` mouth, as in `8855a38`) wedges a `3.82–4.00 mm` nut `~1.5–2.8 mm` above the floor; if tightening pulls the nut deeper into the Ti taper, watch for 316 SS corner galling or Phillips #1 cam-out. For a dead-flat floor seat with light-tap retention in Ti, target **`3.95–4.00 mm` AF at the seat** with **`1.0°–1.5°` gentle outward draft** (`→ ~4.10–4.15 mm` mouth).
+4. **Maximize internal open bore space (JLC3DP SLM support removal):** A slim `Ø 4.70 mm` bolt column occupies far less cross-section than a `~7.5 mm` hex pillar. Maximizing empty bore volume around the 3 pillars is required so JLC3DP can cleanly remove internal SLM Ti supports without manufacturing holds/rejections.
