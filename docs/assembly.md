@@ -168,6 +168,18 @@ The new loops need to be secured. For that we will use the Robline Whipping Twin
 
 ![Assembly step 17](../images/assembly/step_17.jpg)
 
+#### Machine Stitching Settings (Optional — SINGER 44xx Heavy Duty)
+
+For spliced leaders, pigtails, and flying lines (`1.1–3.0 mm`), you can lock the bury using a **SINGER 44xx Heavy Duty** sewing machine and the custom [3D-printed presser feet](../hardware/tools/README.md#2-sewing-presser-feet):
+
+- **Stitch Pattern:** Zig-Zag
+- **Stitch Width:** `4`
+- **Stitch Length:** `3`
+
+| 3D-Printed 3mm Presser Foot in Use | Stitch Width: `4` | Stitch Length: `3` + Zig-Zag |
+| :---: | :---: | :---: |
+| <img src="../images/assembly/singer_44xx_presser-foot_3mm_01.jpg" width="260" alt="3D-printed 3mm presser foot mounted on SINGER 44xx sewing machine with red braided line"> | <img src="../images/assembly/singer_44xx_stitch-width_4.jpg" width="260" alt="SINGER Heavy Duty stitch width dial set to 4"> | <img src="../images/assembly/singer_44xx_stitch-length_3_zigzag.jpg" width="260" alt="SINGER Heavy Duty stitch length dial set to 3 and pattern dial set to zig-zag"> |
+
 ### Final assembly with grip
 
 For both bar ends, make sure to place the O-Ring and secure the nuts tightly. To secure them in place, screw them with the bolt which you then remove. Then install one bar end only, in our case the red leader will be used for the left side.

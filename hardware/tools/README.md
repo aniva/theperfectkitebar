@@ -44,6 +44,8 @@ All sewing tools are located in [`sewing/SINGER_44xx/`](sewing/SINGER_44xx):
 | **1.7mm lines** (heavy front lines) | [presser_foot_1.7mm_line_sla.step](sewing/SINGER_44xx/presser_foot_1.7mm_line_sla.step) | [presser_foot_1.7mm_line_sla.stl](sewing/SINGER_44xx/presser_foot_1.7mm_line_sla.stl) | For splicing thicker front flight lines. |
 | **3mm ropes** (leaders & pigtails) | [presser_foot_3mm_rope_sla.step](sewing/SINGER_44xx/presser_foot_3mm_rope_sla.step) | [presser_foot_3mm_rope_sla.stl](sewing/SINGER_44xx/presser_foot_3mm_rope_sla.stl) | For splicing steering leader lines. |
 
-<img src="sewing/SINGER_44xx/presser_foot_3mm_rope_sla.png" width="40%">
+| CAD Render | Mounted on SINGER 44xx (3mm Line) |
+| :---: | :---: |
+| <img src="sewing/SINGER_44xx/presser_foot_3mm_rope_sla.png" width="280" alt="3D-printed 3mm rope presser foot CAD render"> | <img src="../../images/assembly/singer_44xx_presser-foot_3mm_01.jpg" width="280" alt="3D-printed 3mm rope presser foot mounted on SINGER 44xx with red braided line"> |
 
 *Note: The main 4mm sheeting/depower line is too thick for mechanical sewing and must be whipped/sewn manually using whipping twine.*
