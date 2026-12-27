@@ -15,8 +15,8 @@
 - **Sleeve length:** **`55.0 mm`** per side (`|X| = 20.0 to 75.0 mm`)
 - **O-ring end groove:** Centered at `|X| = 72.0 mm` (`R = 8.465 mm` groove floor over `R = 7.20 mm` inner bore → **`1.265 mm` groove-floor wall**, `4.88 mm` clear from Hole 3's outer hex chamfer)
 - **Minimum wall thickness:** **`1.240 mm`** (`> 1.20 mm` everywhere)
-- **Volume:** `16,835.34 mm³` (`16.84 cm³`)
-- **Estimated mass (Ti-6Al-4V, `4.43 g/cm³`):** **`~74.6 g`**
+- **Volume:** `16,478.10 mm³` (`16.48 cm³`)
+- **Estimated mass (Ti-6Al-4V, `4.43 g/cm³`):** **`~73.0 g`**
 
 ## Bolt Hole Placement (3 Holes per Side, 6 Total)
 - **Pattern:** 3 evenly spaced holes per sleeve, **`120°` apart** around the tube, **`14.0 mm` pitch** along `X`.
@@ -34,11 +34,11 @@
 | **Right (`+X`)** | `+62.0` | `42.0` | `240°` | `(+62.0, +8.63, -4.98)` |
 
 ## Hole & Hardware Geometry
-- **Fastener:** M2 countersunk bolts + M2 hex nuts (6× total)
-- **Clearance bore:** `Ø 2.20 mm` (`7.13 mm` cylindrical depth; `7.93 mm` total from sleeve OD to nut seat)
+- **Fastener:** M2 × 20 mm countersunk bolts + M2 hex nuts (6× total)
+- **Clearance bore:** `Ø 2.20 mm` (`13.165 mm` cylindrical depth; `13.965 mm` total from sleeve OD to nut seat at `Z = -4.00 mm`, `11.48 mm` outer `Ø 4.70 mm` cylinder boss from sleeve ID for wide-open SLM powder removal)
 - **Countersink (bolt-entry side):** `Ø 3.80 mm`, `90°` (`0.80 mm` deep)
-- **Hex-nut pocket (opposite side):** Regular hex, `3.70 mm` across flats at the internal seat (`2.035 mm` past centerline), drafted outward at `2.5°` with a `45°` outer opening chamfer
-- **Internal structure:** Individual hex titanium pillars (`1.25 mm` wall thickness, `1.25 mm` nut seat, `Ø 4.70 mm` bolt boss) spanning across the hollow sleeve
+- **Hex-nut pocket (opposite side):** Regular hex, `3.70 mm` across flats at the internal seat (`4.00 mm` toward the nut-entry side from centerline, `5.98 mm` outer hex pillar from sleeve ID / `5.97 mm` total pocket depth from OD), drafted outward at `3.0°` per wall (`→ 4.24 mm` AF at mouth) with a `45°` outer opening chamfer
+- **Internal structure:** Shortened hex titanium pillars (`1.25 mm` wall thickness, `1.25 mm` nut seat) paired with slim `Ø 4.70 mm` bolt bosses spanning across the hollow sleeve
 
 ## Improved Center Sheeting-Line Hole (Wide Bell-Mouth)
 - **Throat at `Z = 0`:** `28.0 × 10.4 mm` (`X: ±14.0`, `Y: ±5.2`) — `+25%` wider than the initial `22.4 mm` slot for clean `45°` hard-steering clearance on dual lines / PU tubing inside the same `40.0 mm` hub.
@@ -55,8 +55,8 @@ Exact SolidCraft sketch slot straight-half-lengths (`±X` of `p1..p4`):
 | **`FI_3` / `FO_3` (`Z = 0.0 mm`)** | `X = ±8.80 mm` (`Y = ±5.20 / ±7.00`) → `28.0 mm` throat | `X = ±6.00 mm` (`Y = ±5.20 / ±7.00`) → `22.4 mm` throat |
 | **`FI_2, FI_4` / `FO_2, FO_4` (`Z = ±7.5 mm`)** | `X = ±10.10 mm` (`Y = ±5.795 / ±7.795`) → `31.8 mm` mid | `X = ±7.042 mm` (`Y = ±5.795 / ±7.795`) → `25.7 mm` mid |
 | **`FI_1, FI_5` / `FO_1, FO_5` (`Z = ±12.4 mm`)** | `X = ±10.40 mm` (`Y = ±6.845 / ±9.245`) → `34.5 mm` rim | `X = ±9.307 mm` (`Y = ±6.845 / ±9.245`) → `32.3 mm` rim |
-| **Volume / Ti Mass** | `16,835.34 mm³` / `~74.6 g` | `16,945.32 mm³` / `~75.1 g` |
+| **Volume / Ti Mass** | `16,478.10 mm³` / `~73.0 g` | `16,945.32 mm³` / `~75.1 g` |
 
 ## Verification & Files
 - **Companion editable file:** [`bar-center-piece_22-20_3_holes_v3.sc`](bar-center-piece_22-20_3_holes_v3.sc)
-- **Kernel validation:** Passed `finalize_part` fresh-session STEP round-trip (`all_closed: true`, `205` faces, `0` missing outer bounds, `16,835.34 mm³`, exact bbox `150.0 × 23.7 × 23.7 mm`), `inspect.holes` (`0.000°` deviation on all 6 M2 holes), and `0` timeline errors.
+- **Kernel validation:** Passed `finalize_part` fresh-session STEP round-trip (`all_closed: true`, `211` faces, `0` missing outer bounds, `16,478.10 mm³`, exact bbox `150.0 × 23.7 × 23.7 mm`), `inspect.holes` (`0.000°` deviation on all 6 M2 holes, `13.165 mm` straight bore), and `0` timeline errors.
