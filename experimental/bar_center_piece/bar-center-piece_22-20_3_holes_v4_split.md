@@ -15,8 +15,8 @@
 - **Sleeve length:** **`55.0 mm`** per side (`|X| = 25.0 to 80.0 mm`)
 - **O-ring end grooves:** Gold-standard dovetail groove (`experimental/docs/oring_groove_spec.md`) centered at `|X| = 76.80 mm` (`R = 8.465 mm` groove floor over `R = 7.20 mm` inner bore → **`1.265 mm` groove-floor wall**, `R = 0.32 mm` lip & floor fillets)
 - **Minimum structural wall thickness:** **`1.240 mm`** (`> 1.20 mm` everywhere)
-- **Volume:** `17,921.87 mm³` (`17.92 cm³`)
-- **Estimated mass (Ti-6Al-4V, `4.43 g/cm³`):** **`~79.4 g`**
+- **Volume:** `17,900.68 mm³` (`17.90 cm³`)
+- **Estimated mass (Ti-6Al-4V, `4.43 g/cm³`):** **`~79.3 g`**
 
 ## Bolt Hole Placement (3 Holes per Side, 6 Total)
 - **Pattern:** 3 evenly spaced holes per sleeve, **`120°` apart** around the tube, **`14.0 mm` pitch** along `X`.
@@ -59,8 +59,8 @@ Exact SolidCraft sketch slot straight-half-lengths (`±X` of `p1..p4`) and divid
 | **`FI_1, FI_5` / `FO_1, FO_5` (`Z = ±12.4 mm`)** | `X = ±15.10 mm` (`Y = ±7.145 / ±9.545`) → `44.5 mm` rim | `X = ±14.007 mm` (`Y = ±7.145 / ±9.545`) → `42.3 mm` rim |
 | **`SplitPinCyl` radius (`Ø`)** | `2.00 mm` (`Ø 4.00 mm`) | `2.50 mm` (`Ø 5.00 mm`) |
 | **`SplitPinRootFillets` radius** | `3.00 mm` (`10.0 mm` at walls) | `3.80 mm` (`12.6 mm` at walls) |
-| **Volume / Ti Mass** | `17,921.87 mm³` / `~79.4 g` | `18,598.15 mm³` / `~82.4 g` |
+| **Volume / Ti Mass** | `17,900.68 mm³` / `~79.3 g` | `18,598.15 mm³` / `~82.4 g` |
 
 ## Verification & Files
 - **Companion editable file:** [`bar-center-piece_22-20_3_holes_v4_split.sc`](bar-center-piece_22-20_3_holes_v4_split.sc)
-- **Kernel validation:** Passed fresh-session `.sc` reload & STEP export (`closed: true`, `210` faces, `17,921.87 mm³`, exact bbox `160.0 × 23.7 × 23.7 mm`), `inspect.holes` (`0.000°` deviation on all 6 M2 holes, `13.565 mm` straight bore / `14.365 mm` total from OD), and `0` timeline errors.
+- **Kernel validation:** Passed fresh-session `.sc` reload & STEP export (`closed: true`, `212` faces, `17,900.68 mm³`, exact bbox `160.0 × 23.7 × 23.7 mm`), `inspect.holes` (`0.000°` deviation on all 6 M2 holes, `13.565 mm` straight bore / `14.365 mm` total from OD), `inspect.thickness` (`0` violations `< 1.20 mm`, min `1.240 mm`), symmetric `±76.80 mm` flat-bottom dovetail O-ring grooves, and `0` timeline errors.

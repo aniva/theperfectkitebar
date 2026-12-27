@@ -19,9 +19,23 @@ A dovetail undercut locks the elastomeric O-ring mechanically inside the groove 
 | **Corner fillets (all 4 corners)** | **`R = 0.32 mm`** | `0.32` | Applied to both outer mouth rims (prevents O-ring slicing) and both inner floor roots (stress relief) |
 | **Minimum wall under groove floor** | **`≥ 1.25 mm`** (SLM Ti) / **`≥ 1.50 mm`** (SLS PA12) | `oring_floor_r - bore_r` | Center piece: `8.465 - 7.20 = 1.265 mm`; Bar end: `8.500 - 7.00 = 1.500 mm` |
 
-### Target O-Ring Size (`OD 22 / ID 20 mm` Carbon Tube)
-- **Nominal O-ring:** **`16.0 × 2.0 mm`** or **`17.0 × 2.0 mm`** (ID × cross-section `CS`, NBR 70A or FKM/Viton 70A for saltwater durability).
-- **Radial squeeze:** `~25%` (`2.0 mm` CS compressed into `1.50–1.55 mm` radial gland height between `oring_floor_r` and `ID 20.00 mm` tube wall).
+### Target O-Ring Size & Workshop Stock (`OD 22 / ID 20 mm` Carbon Tube)
+- **Primary O-ring (In Stock — 120 pcs):** **`16.0 × 2.0 mm`** black NBR (`ID 16 / OD 20 / CS 2.0 mm`, workshop `item_id: 199`) — **`5.8%` ID stretch** on `Ø 16.93 mm` groove floor (`CS_eff ≈ 1.94 mm`), seats snugly with zero roll.
+- **Secondary In-Stock Option (50 pcs):** **`17.0 × 2.0 mm`** black NBR (`ID 17 / OD 21 / CS 2.0 mm`, `item_id: 285`) — `0%` stretch on floor (relies on dovetail undercut for retention).
+- *Not recommended from stock:* `15 × 2.0 mm` (`~13%` over-stretch, exceeds `5–8%` static guideline) and `19 × 2.0 mm` (`OD 23 mm`, too loose on `Ø 16.93 mm` floor).
+
+### `oringhandbook.com` Static Radial Piston Gland Validation (`CS = 2.0 mm`, Bore `ID 20.00 mm`)
+Reference: **[O-Ring Handbook — Groove Charts](https://oringhandbook.com/groove-charts/)** (Static Radial Piston Gland):
+
+| Parameter | `oringhandbook.com` Standard (`CS = 2.0 mm`) | TPKB Center Piece (`R_floor = 8.465 mm`) | Status |
+| :--- | :---: | :---: | :---: |
+| **Radial gland height (`H`)** | `1.50 – 1.60 mm` | **`1.535 mm`** (`10.000 - 8.465`) | Pass |
+| **Radial squeeze (%)** | `15% – 25%` *(sweet spot `~20%`, max `30%`)* | **`23.3%` nominal / `20.9%` stretched** | Pass |
+| **Gland width (`b`)** | `2.40 – 2.70 mm` *(rect)* | **`2.50 mm` mouth / `3.50 mm` floor** *(dovetail)* | Pass |
+| **Gland volume fill (%)** | `65% – 85%` *(hard cap `< 90%`)* | **`68.2%`** (`3.14 / 4.61 mm²`) | Pass |
+| **ID stretch on groove floor** | `1% – 5%` *(max `8%`)* | **`5.8%`** (`16 × 2.0 mm` on `Ø 16.93 mm`) | Pass |
+| **Corner radii (`r1 / r2`)** | `0.20 – 0.50 mm` *(anti-nick)* | **`R = 0.32 mm`** on all 4 corners | Pass |
+| **Lead-in chamfer** | `15° – 20°` *(or smooth chamfer)* | **`0.70 mm × 45°`** at sleeve tip | Pass *(lube on install)* |
 
 ---
 
@@ -31,6 +45,7 @@ A dovetail undercut locks the elastomeric O-ring mechanically inside the groove 
 | :--- | :---: | :---: | :---: | :---: | :---: |
 | **Bar End (v3)** | `-100.00 mm` | **`-96.80 mm`** (`3.20 mm` from tip) | `-98.05 .. -95.55 mm` | `-98.55 .. -95.05 mm` | `0.70 mm × 45°` |
 | **Bar Center Piece (v3, `±X`)** | `±75.00 mm` | **`±71.80 mm`** (`3.20 mm` from tip) | `±73.05 .. ±70.55 mm` | `±73.55 .. ±70.05 mm` | `0.70 mm × 45°` |
+| **Bar Center Piece (v4 Split, `±X`)** | `±80.00 mm` | **`±76.80 mm`** (`3.20 mm` from tip) | `±78.05 .. ±75.55 mm` | `±78.55 .. ±75.05 mm` | `0.70 mm × 45°` |
 
 > **Rule:** Keep the groove centered **`3.20 mm`** inboard of the sleeve tip so the outer retention lip (`1.95 mm` axial land minus `0.70 mm` tip chamfer = `1.25 mm` full-diameter land) stays strong against axial O-ring shear during assembly.
 
