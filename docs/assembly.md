@@ -175,6 +175,7 @@ For spliced leaders, pigtails, and flying lines (`1.1–3.0 mm`), you can lock t
 - **Stitch Pattern:** Zig-Zag
 - **Stitch Width:** `4`
 - **Stitch Length:** `3`
+- **Video Demo (YouTube Short):** [Watch TPKB line stitching with the 3D-printed presser foot](https://youtube.com/shorts/27Kx3h99Nlk)
 
 | 3D-Printed 3mm Presser Foot in Use | Stitch Width: `4` | Stitch Length: `3` + Zig-Zag |
 | :---: | :---: | :---: |

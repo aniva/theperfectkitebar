@@ -48,4 +48,6 @@ All sewing tools are located in [`sewing/SINGER_44xx/`](sewing/SINGER_44xx):
 | :---: | :---: |
 | <img src="sewing/SINGER_44xx/presser_foot_3mm_rope_sla.png" width="280" alt="3D-printed 3mm rope presser foot CAD render"> | <img src="../../images/assembly/singer_44xx_presser-foot_3mm_01.jpg" width="280" alt="3D-printed 3mm rope presser foot mounted on SINGER 44xx with red braided line"> |
 
+**Video Demo:** [Watch stitching with the 3D-printed 3mm presser foot on YouTube Shorts](https://youtube.com/shorts/27Kx3h99Nlk)
+
 *Note: The main 4mm sheeting/depower line is too thick for mechanical sewing and must be whipped/sewn manually using whipping twine.*
