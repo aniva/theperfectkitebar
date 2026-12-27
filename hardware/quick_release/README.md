@@ -40,7 +40,7 @@ See [Validation Status](../../docs/validation.md) for recorded evidence and outs
 
 Variants 1 through 4 have been omitted, as they represent early design iterations that did not proceed to field testing.
 
-### Variant 5 M4
+### Pin-Release Base — M4 (`variant_pin_m4_base`)
 
 <img src="./4mm_bolt/titanium_gr5_0.125_0.187in/variant_pin_m4_base/qr-mech_assembly_m4.png">
 
@@ -69,7 +69,7 @@ Additional parts can be procured from hardware suppliers such as aliexpress.com,
 - Titanium tube for two 13mm spacers with an outer diameter (OD) of 6mm and an inner diameter (ID) of 4mm.
 - 2.5mm Elastic Nylon Bungee Cord. A length of ~35cm (approx. 1 ft 2 in) is needed per QR. (Example: Paracord Planet Elastic Nylon Bungee and Shock Cord)
 
-### Variant 5 M6
+### Pin-Release Base — M6 (`variant_pin_m6_base`)
 
 <img src="./6mm_bolt/titanium_gr5_0.125_0.187in/variant_pin_m6_base/qr-mech-assembly_m6.png">
 
@@ -100,19 +100,19 @@ Additional parts procured from hardware suppliers, e.g. aliexpress.com, amazon.c
 - 2.5mm Elastic Nylon Bungee Cord. A length of ~35cm (approx. 1 ft 2 in) is needed per QR. (Example: Paracord Planet Elastic Nylon Bungee and Shock Cord)
 
 
-### Variant 6
+### Pin-Release Case (`variant_pin_m4_case` / `variant_pin_m6_case`)
 
 This variant uses a quick release pin, allowing for easy removal of the QR from a harness hook or sliding rope in the field.
 
 To support QR structure an additional spacer with M4 bolt and nut used that must be instaled permanently (e.g.,using Loctite Threadlocker Red).
 
-Note that all the claws are the same as for Variant 5 with correspoing M4 or M6 bolt and nut.
+Note that all the claws are the same as for `variant_pin_*_base` with correspoing M4 or M6 bolt and nut.
 
 QR cases are also the same and rope wheel is of M4 version (because quick release pin diameter is M6, the M4 version of the wheel have hole diameter of 7mmm)
 
-**Field Validation:** Both the M4 and M6 versions of Variant 6 have been validated in active field use. No accidental pin release or pin-retention issues occurred during field testing.
+**Field Validation:** Both the M4 and M6 versions of `variant_pin_*_case` have been validated in active field use. No accidental pin release or pin-retention issues occurred during field testing.
 
-### Variant 6 M4
+### Pin-Release Case — M4 (`variant_pin_m4_case`)
 
 <img src="./4mm_bolt/titanium_gr5_0.125_0.187in/variant_pin_m4_case/qr-mech_assembly_m4.png">
 
@@ -140,7 +140,7 @@ Additional parts procured from hardware suppliers, e.g. aliexpress.com, amazon.c
 - Quick release pin, spring loaded, diameter 1/4" (or 6.35mm), usable length approx 1"
 - 2.5mm Elastic Nylon Bungee Cord. A length of ~35cm (approx. 1 ft 2 in) is needed per QR. (Example: Paracord Planet Elastic Nylon Bungee and Shock Cord)
 
-### Variant 6 M6
+### Pin-Release Case — M6 (`variant_pin_m6_case`)
 
 <img src="./6mm_bolt/titanium_gr5_0.125_0.187in/variant_pin_m6_case/qr-mech-assembly_m6.png">
 

@@ -10,7 +10,7 @@ An open-hardware **DIY kite control bar system** optimized for **kite-foiling**,
     </td>
     <td align="center" width="50%">
       <img src="images/gallery/tpkb_bar_tile_qr-v6.jpg" alt="Assembled TPKB bar with white QR v6 case and swivel" width="440"><br>
-      <sub>Complete bar with Variant 6 Quick Release &amp; ceramic swivel</sub>
+      <sub>Complete bar with Pin-Release Quick Release (`variant_pin_m4_case`) &amp; ceramic swivel</sub>
     </td>
   </tr>
 </table>
@@ -19,17 +19,17 @@ An open-hardware **DIY kite control bar system** optimized for **kite-foiling**,
   <tr>
     <td align="center" width="50%">
       <img src="images/tpkb_explosion_kiteloop.webp" alt="TPKB Part 1: Off-center SLS nylon clamp 3D exploded assembly and kiteloop animation" width="440"><br>
-      <sub><b>Part 1 — Variant 7 (Off-Center SLS Nylon Clamp):</b> Ultralight continuous carbon tube + ceramic swivel untwist</sub>
+      <sub><b>Part 1 — Off-Center SLS Nylon Clamp:</b> Ultralight continuous carbon tube + ceramic swivel untwist</sub>
     </td>
     <td align="center" width="50%">
       <img src="images/tpkb_part2_explosion_kiteloop.webp" alt="TPKB Part 2: Inline SLM titanium hub 3D exploded assembly and kiteloop animation" width="440"><br>
-      <sub><b>Part 2 — Variant 8 (Inline SLM Titanium Hub):</b> Classic center-hole titanium joiner + split tubes &amp; ceramic swivel</sub>
+      <sub><b>Part 2 — Inline SLM Titanium Hub:</b> Classic center-hole titanium joiner + split tubes &amp; ceramic swivel</sub>
     </td>
   </tr>
   <tr>
     <td align="center" colspan="2">
-      <img src="images/tpkb_part3_explosion_kiteloop.webp" alt="TPKB Part 3: Variant 4 V-splitter with Insta360 X5 mount 3D exploded assembly and kiteloop animation" width="460"><br>
-      <sub><b>Part 3 — Variant 4 (V-Splitter + Insta360 X5 Mount):</b> Integrated no-tangle MJF camera cage, clean safety routing &amp; ceramic swivel</sub>
+      <img src="images/tpkb_part3_explosion_kiteloop.webp" alt="TPKB Part 3: Insta360 X5 V-splitter mount 3D exploded assembly and kiteloop animation" width="460"><br>
+      <sub><b>Part 3 — V-Splitter + Insta360 X5 Mount:</b> Integrated no-tangle MJF camera cage, clean safety routing &amp; ceramic swivel</sub>
     </td>
   </tr>
 </table>
@@ -73,10 +73,10 @@ Based on the [Bill of Materials (BOM)](docs/bom.md) *(prices are indicative and 
 ### What's New (Hardware Highlights)
 
 - **Experimental — 3-Hole 120° Single-Jig Redesign (22mm OD):** New self-contained **[`experimental/`](experimental/README.md)** redesign unifying the center piece, bar ends, 200mm tubes, and FDM/SLM triangular drill jigs on one 3-hole `120°` M2 pattern — **[Live 3D STEP Assembly Viewer](https://aniva.github.io/theperfectkitebar/experimental/viewer.html)**.
-- **V-Splitter Variant 4 (Insta360 X5 Mount):** Integrated, no-tangle **[Insta360 X5 Line-Mount V-Splitter](hardware/trim/README.md#variant-4--integrated-insta360-x5-mount-in-action)** (4mm / 1.7mm, bolt-clamped, MJF) — field-tested ([Test Flight Video](https://youtu.be/Sfsh_cYUHtU)).
-- **Bar Center Piece Variant 8 (22mm OD):** New inline **[SLM Titanium Center-Hole Hub](hardware/bar/carbon_tube_od22_id20mm/bar_center_piece/README.md#variant-8-inline-slm-titanium-center-hole-hub)** for split carbon tubes — now field-validated.
-- **Quick Release Variant 5 & 6:** **[Pin-release QR mechanism](hardware/quick_release/README.md)** fully validated in multi-season field testing, with `.dxf` laser-cutting exports for all titanium parts.
-- **8mm V-Splitter & Material Updates:** Updated **[8mm V-Splitter Variant 3](hardware/trim/README.md)** CAD exports and recommended **3301PA / PA11-HP** print materials ([Materials Guide](docs/materials.md)).
+- **V-Splitter — Insta360 X5 Mount:** Integrated, no-tangle **[Insta360 X5 Line-Mount V-Splitter](hardware/trim/README.md#insta360-x5-line-mount-v-splitter-in-action)** (4mm / 1.7mm, bolt-clamped, MJF) — field-tested ([Test Flight Video](https://youtu.be/Sfsh_cYUHtU)).
+- **Bar Center Piece — Inline SLM Titanium Hub (22mm OD):** New inline **[SLM Titanium Center-Hole Hub](hardware/bar/carbon_tube_od22_id20mm/bar_center_piece/README.md#inline-slm-titanium-center-hole-hub)** for split carbon tubes — now field-validated.
+- **Quick Release — Pin-Release (`M4` / `M6`):** **[Pin-release QR mechanism](hardware/quick_release/README.md)** fully validated in multi-season field testing, with `.dxf` laser-cutting exports for all titanium parts.
+- **8mm V-Splitter & Material Updates:** Updated **[8mm V-Splitter (`variant_standard`)](hardware/trim/README.md)** CAD exports and recommended **3301PA / PA11-HP** print materials ([Materials Guide](docs/materials.md)).
 - **36mm Swivel & DIY Tools:** Added compact **[36mm Swivel Housing](hardware/swivel/README.md)** and **[2mm Drilling Jig & Presser Foot](hardware/tools/README.md)**.
 
 👉 See the **[Full Hardware Changelog](docs/changelog.md)** for the complete timeline.

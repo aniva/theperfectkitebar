@@ -30,9 +30,9 @@ flowchart TD
 
     subgraph P2["2. Receive & Prep"]
         C1 & C2 & C3 & C4 & C5 --> D["Receive & Inspect Parts<br/>Test-fit bearing, tube, print materials"]
-        D --> E{"Variant 8 SLM<br/>Titanium Hub?"}
+        D --> E{"`variant_inline_hub` SLM<br/>Titanium Hub?"}
         E -- Yes --> F["Cut Tube in 2 Halves (Ends +5cm, V8 +40mm)<br/>Polish Inside Center Hole (Mandatory)<br/>Drill inner & outer ends w/ 2mm jig"]
-        E -- No (Variant 7) --> G["Cut Single Tube (Ends +5cm)<br/>Drill outer ends w/ 2mm jig"]
+        E -- No (`variant_offcenter_clamp`) --> G["Cut Single Tube (Ends +5cm)<br/>Drill outer ends w/ 2mm jig"]
     end
 
     subgraph P3["3. Build & Rigging"]
@@ -60,13 +60,13 @@ flowchart TD
 | **1. Plan & Order** | Order 3D prints + drilling jig | [3D Print Material Guide](materials.md) · [JLC3DP Annex](#annex---jlc3dp) · [Tools](../hardware/tools/README.md) |
 | **1. Plan & Order** | Order SendCutSend Ti parts | [SendCutSend Annex](#annex---sendcutsend) |
 | **1. Plan & Order** | Order AliExpress / Amazon & Fogh Marine | [AliExpress Annex](#annex---aliexpress) · [Fogh Marine Annex](#annex---fogmarine) |
-| **2. Prep** | Cut tubes & polish Variant 8 SLM hub | [Variant 8 Section](#variant-8--slm-titanium-central-piece) · [Variant 8 Hardware Page](../hardware/bar/carbon_tube_od22_id20mm/bar_center_piece/README.md#installed-on-assembled-bar-titanium-slm) |
+| **2. Prep** | Cut tubes & polish `variant_inline_hub` SLM hub | [Inline Titanium Hub Section](#inline-slm-titanium-central-piece) · [Inline Titanium Hub Hardware Page](../hardware/bar/carbon_tube_od22_id20mm/bar_center_piece/README.md#installed-on-assembled-bar-titanium-slm) |
 | **3. Build** | Bar, leaders, swivel, QR & trim | [Bar & Grip](#final-assembly-with-grip) · [QR](#qr-assembly-instructions) · [Swivel & Lines](#assembly) · [Trim](#trim-assembly-instructions) |
 | **4. Trim & Test** | Final 4-line equalization & field check | [Final Line Check & Trimming](#final-line-check--trimming) |
 
 ## Bar assembly instructions
 
-### Tube OD22mm - Variant 7
+### Tube OD22mm — Off-Center Clamp (`variant_offcenter_clamp`)
 
 ![Assembly step 1](../images/assembly/step_01.jpg)
 
@@ -201,26 +201,26 @@ Et voila
 
 ![Assembly step 22](../images/assembly/step_22.jpg)
 
-### Variant 7 — Replacing / Installing the Snap-On Clamp
+### Off-Center Clamp (`variant_offcenter_clamp`) — Replacing / Installing
 
-Thanks to the elasticity of SLS PA12 Nylon, the **Variant 7** plastic center piece can be snapped over a single continuous carbon tube without disassembling the bar ends or removing grips:
+Thanks to the elasticity of SLS PA12 Nylon, the **`variant_offcenter_clamp`** plastic center piece can be snapped over a single continuous carbon tube without disassembling the bar ends or removing grips:
 
 - **Tools Required:** Hex Allen key (M2.5 or M3), awl or small hook (to undo trim knots), long-nose pliers.
 - **Steps:**
   1. Wind your control lines neatly up to the V-splitter.
   2. Remove the trim system, then unthread the sheeting and safety lines.
-  3. Unbolt and remove the old/broken Variant 7 clamp.
-  4. Gently expand the new Variant 7 clamp and snap it directly over the middle of the carbon tube.
+  3. Unbolt and remove the old/broken `variant_offcenter_clamp` clamp.
+  4. Gently expand the new `variant_offcenter_clamp` clamp and snap it directly over the middle of the carbon tube.
   5. Align it, insert and tighten the securing bolt (do not overtighten).
   6. Re-thread the sheeting/safety lines and reinstall the trim system.
 
-### Variant 8 — SLM Titanium Central Piece
+### Inline SLM Titanium Central Piece (`variant_inline_hub`)
 
-If you are building with the [Variant 8 Inline SLM Titanium Center-Hole Hub](../hardware/bar/carbon_tube_od22_id20mm/bar_center_piece/README.md#variant-8-inline-slm-titanium-center-hole-hub) (split 22mm OD / 20mm ID carbon tubes) instead of the Variant 7 snap-on clamp:
+If you are building with the [`variant_inline_hub` Inline SLM Titanium Center-Hole Hub](../hardware/bar/carbon_tube_od22_id20mm/bar_center_piece/README.md#inline-slm-titanium-center-hole-hub) (split 22mm OD / 20mm ID carbon tubes) instead of the `variant_offcenter_clamp` snap-on clamp:
 
-- **Carbon Tube Length Calculation:** Cut the carbon tube into **two equal halves**. Remember that both bar ends combined add **~5 cm** to the total bar length, and the Variant 8 central piece adds **~40 mm (4 cm)** — so for a target bar width $W$, cut two halves totaling $W - 9\text{ cm}$ (e.g., for a 50 cm bar, cut two ~20.5 cm tube halves).
+- **Carbon Tube Length Calculation:** Cut the carbon tube into **two equal halves**. Remember that both bar ends combined add **~5 cm** to the total bar length, and the `variant_inline_hub` central piece adds **~40 mm (4 cm)** — so for a target bar width $W$, cut two halves totaling $W - 9\text{ cm}$ (e.g., for a 50 cm bar, cut two ~20.5 cm tube halves).
 - Drill both inner ends of the two carbon tube halves using the same 2mm bolt drilling jig used for the bar ends, and bolt them onto the titanium hub sleeves.
-- **Polishing (Important):** Straight out of the SLM printer, the titanium part has a rough, matte finish and does **not** look polished—the photos in the Variant 8 hardware page show user-polished parts. Polishing the outside is optional for visual appeal, **but polishing the inside of the center hole is mandatory** to reduce friction and wear on the sheeting line (inside its chafe sleeve).
+- **Polishing (Important):** Straight out of the SLM printer, the titanium part has a rough, matte finish and does **not** look polished—the photos in the `variant_inline_hub` hardware page show user-polished parts. Polishing the outside is optional for visual appeal, **but polishing the inside of the center hole is mandatory** to reduce friction and wear on the sheeting line (inside its chafe sleeve).
   1. **Use a rotary tool (~30 min)** — much easier than hand-sanding inside the slot, e.g. [Rotary Tool Polishing Kit](https://www.amazon.ca/dp/B0C1B6P63X).
   2. **Progressive abrasive heads:** Step through **`80 → 200 → 600 → 1000` grit** rotary heads.
   3. **Diamond lapping paste:** Finish with **`12 → 7 → 3` micron** diamond compound, e.g. [Diamond Lapping Compound Kit](https://www.amazon.ca/CHENTEC-Diamond-Lapping-Polishing-Compound/dp/B0948BCXHG) (or similar).
@@ -228,7 +228,7 @@ If you are building with the [Variant 8 Inline SLM Titanium Center-Hole Hub](../
 
 ## QR assembly instructions
 
-### 4mm bolt - Variant 6
+### 4mm bolt — Pin-Release Case (`variant_pin_m4_case`)
 
 ## Parts
 
@@ -332,7 +332,7 @@ Then insert the trim bits like so, the distance from the end of the rope to the 
 
 ## Trim assembly instructions
 
-**Sheeting Rope 4mm - Front line 1.4 - Variant 3**
+**Sheeting Rope 4mm — Front line 1.4 (`variant_standard` / `variant_cl268`)**
 
 ## Parts
 

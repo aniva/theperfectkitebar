@@ -1,8 +1,8 @@
 # Central Piece installed on carbon tube (od 24, 22mm ...) 
 
-Central piece for a **24mm** carbon tube — Variant 7.
+Central piece for a **24mm** carbon tube — Off-Center Clamp (`variant_offcenter_clamp`).
 
-Variant 7 is the result of many design iterations focused on:
+Off-Center Clamp (`variant_offcenter_clamp`) is the result of many design iterations focused on:
 - Robustness
 - Aesthetics
 - Minimal offset from the bar center

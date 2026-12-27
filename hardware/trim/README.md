@@ -16,20 +16,20 @@ Different variants are optimized for specific sheeting rope and front flying lin
 
 | Sheeting Rope | Front Line | Variant | Description | CAD/3D Files | Preview Image |
 |---------------|------------|---------|-------------|--------------|---------------|
-| **4mm** | 1.4mm | **Variant 3** | **TPKB Standard.** Features smooth-radius safety line routing and reinforced structure. | [STEP](sheeting_rope_4mm/front_line_1.4mm/v_splitter/variant_standard/v-splitter_4x14_mjf.step) \| [STL](sheeting_rope_4mm/front_line_1.4mm/v_splitter/variant_standard/v-splitter_4x14_mjf.stl) | <img src="sheeting_rope_4mm/front_line_1.4mm/v_splitter/variant_standard/v-splitter_4x14_mjf.png" width="80px"> |
-| **4mm** | 1.7mm | **Variant 3** | **TPKB Heavy Duty.** Similar to the 1.4mm variant but optimized for thicker 1.7mm front lines. | [STEP](sheeting_rope_4mm/front_line_1.7mm/v_splitter/variant_standard/v-splitter_4x17_mjf.step) \| [STL](sheeting_rope_4mm/front_line_1.7mm/v_splitter/variant_standard/v-splitter_4x17_mjf.stl) | <img src="sheeting_rope_4mm/front_line_1.7mm/v_splitter/variant_standard/v-splitter_4x17_mjf.png" width="80px"> |
-| **4mm** | 1.7mm | **Variant 4 (Insta360 X5)** | **Integrated 360 Camera Mount.** Minimalistic, no-tangle Insta360 X5 mount built directly into the V-splitter (bolt-clamped, MJF). Still works as a normal bar without the camera installed. ([Test Flight Video](https://youtu.be/Sfsh_cYUHtU)) | [STEP](sheeting_rope_4mm/front_line_1.7mm/v_splitter/variant_insta360_x5/v-splitter_I360X5_4x17_bolt_mjf.step) \| [STL](sheeting_rope_4mm/front_line_1.7mm/v_splitter/variant_insta360_x5/v-splitter_I360X5_4x17_bolt_mjf.stl) | <img src="sheeting_rope_4mm/front_line_1.7mm/v_splitter/variant_insta360_x5/v-splitter_I360X5_4x17_bolt_mjf.png" width="80px"> |
-| **6mm** | 2.0mm | **Variant 1** | Standard geometry designed for heavier 6mm depower lines and 2.0mm front lines. | [STEP](sheeting_rope_6mm/front_line_2mm/v_splitter/variant_standard/v-splitter_6x20_mjf.step) \| [STL](sheeting_rope_6mm/front_line_2mm/v_splitter/variant_standard/v-splitter_6x20_mjf.stl) | <img src="sheeting_rope_6mm/front_line_2mm/v_splitter/variant_standard/v-splitter_6x20_mjf.png" width="80px"> |
-| **8mm (Legacy)** | 2.0mm | **Variant 3** | Legacy compatibility part for thick 8mm depower lines on standard off-the-shelf bars. *Not used in standard TPKB.* | [STEP](sheeting_rope_8mm/front_line_2mm/v_splitter/variant_standard/v-splitter_8x2_mjf.step) \| [STL](sheeting_rope_8mm/front_line_2mm/v_splitter/variant_standard/v-splitter_8x2_mjf.stl) | <img src="sheeting_rope_8mm/front_line_2mm/v_splitter/variant_standard/v-splitter_8x2_mjf.png" width="80px"> |
+| **4mm** | 1.4mm | **`variant_standard`** | **TPKB Standard.** Features smooth-radius safety line routing and reinforced structure. | [STEP](sheeting_rope_4mm/front_line_1.4mm/v_splitter/variant_standard/v-splitter_4x14_mjf.step) \| [STL](sheeting_rope_4mm/front_line_1.4mm/v_splitter/variant_standard/v-splitter_4x14_mjf.stl) | <img src="sheeting_rope_4mm/front_line_1.4mm/v_splitter/variant_standard/v-splitter_4x14_mjf.png" width="80px"> |
+| **4mm** | 1.7mm | **`variant_standard`** | **TPKB Heavy Duty.** Similar to the 1.4mm variant but optimized for thicker 1.7mm front lines. | [STEP](sheeting_rope_4mm/front_line_1.7mm/v_splitter/variant_standard/v-splitter_4x17_mjf.step) \| [STL](sheeting_rope_4mm/front_line_1.7mm/v_splitter/variant_standard/v-splitter_4x17_mjf.stl) | <img src="sheeting_rope_4mm/front_line_1.7mm/v_splitter/variant_standard/v-splitter_4x17_mjf.png" width="80px"> |
+| **4mm** | 1.7mm | **`variant_insta360_x5`** | **Integrated 360 Camera Mount.** Minimalistic, no-tangle Insta360 X5 mount built directly into the V-splitter (bolt-clamped, MJF). Still works as a normal bar without the camera installed. ([Test Flight Video](https://youtu.be/Sfsh_cYUHtU)) | [STEP](sheeting_rope_4mm/front_line_1.7mm/v_splitter/variant_insta360_x5/v-splitter_I360X5_4x17_bolt_mjf.step) \| [STL](sheeting_rope_4mm/front_line_1.7mm/v_splitter/variant_insta360_x5/v-splitter_I360X5_4x17_bolt_mjf.stl) | <img src="sheeting_rope_4mm/front_line_1.7mm/v_splitter/variant_insta360_x5/v-splitter_I360X5_4x17_bolt_mjf.png" width="80px"> |
+| **6mm** | 2.0mm | **`variant_standard`** | Standard geometry designed for heavier 6mm depower lines and 2.0mm front lines. | [STEP](sheeting_rope_6mm/front_line_2mm/v_splitter/variant_standard/v-splitter_6x20_mjf.step) \| [STL](sheeting_rope_6mm/front_line_2mm/v_splitter/variant_standard/v-splitter_6x20_mjf.stl) | <img src="sheeting_rope_6mm/front_line_2mm/v_splitter/variant_standard/v-splitter_6x20_mjf.png" width="80px"> |
+| **8mm (Legacy)** | 2.0mm | **`variant_standard` / `variant_cl268` / `variant_plug`** | Legacy compatibility part for thick 8mm depower lines on standard off-the-shelf bars. *Not used in standard TPKB.* | [STEP](sheeting_rope_8mm/front_line_2mm/v_splitter/variant_standard/v-splitter_8x2_mjf.step) \| [STL](sheeting_rope_8mm/front_line_2mm/v_splitter/variant_standard/v-splitter_8x2_mjf.stl) | <img src="sheeting_rope_8mm/front_line_2mm/v_splitter/variant_standard/v-splitter_8x2_mjf.png" width="80px"> |
 
-### Variant 4 — Integrated Insta360 X5 Mount (In Action)
+### Insta360 X5 Line-Mount V-Splitter (In Action)
 
 Minimalistic, no-tangle **Insta360 X5** mount built directly into the V-splitter so lines have less chance of catching without needing a separate bulky mount. Works normally as a standard bar even when the camera is not installed ([Test Flight Video](https://youtu.be/Sfsh_cYUHtU)).
 
 **Failsafe Camera Tether:** A dedicated tether line connects the camera's 1/4"-20 D-ring bolt directly to the 4 mm Dyneema depower/trim loop. Even if the V-splitter were somehow destroyed or the rider forgot to tighten the clamping bolt, the camera remains tethered to the load-bearing Dyneema line with zero chance of dropping and sinking.
 
-<img src="sheeting_rope_4mm/front_line_1.7mm/v_splitter/variant_insta360_x5/v-splitter_I360X5_in-action.png" alt="Variant 4 V-Splitter with Insta360 X5 rigged in action" width="320">
-<img src="../../images/tpkb_part3_explosion_kiteloop.webp" alt="TPKB Part 3: Variant 4 V-splitter with Insta360 X5 mount 3D exploded assembly and kiteloop animation" width="440">
+<img src="sheeting_rope_4mm/front_line_1.7mm/v_splitter/variant_insta360_x5/v-splitter_I360X5_in-action.png" alt="`variant_insta360_x5` V-Splitter with Insta360 X5 rigged in action" width="320">
+<img src="../../images/tpkb_part3_explosion_kiteloop.webp" alt="TPKB Part 3: `variant_insta360_x5` V-splitter with Insta360 X5 mount 3D exploded assembly and kiteloop animation" width="440">
 
 ---
 
@@ -38,7 +38,7 @@ Minimalistic, no-tangle **Insta360 X5** mount built directly into the V-splitter
 The **Cleat Base** mounts on the sheeting line directly below the V-Splitter. It houses the mechanical clam cleat to lock the trim adjustment rope securely in place under load. The matching **Trim Stopper** acts as a physical block to prevent the control bar from sliding too high.
 
 ### Sizing and Variant Breakdown
-Designed specifically for the standard **4mm sheeting rope** track (Variant 3):
+Designed specifically for the standard **4mm sheeting rope** track (`variant_standard` / `variant_cl268` / `variant_plug`):
 
 * **Cleat Base**: The main structural body housing the cleat.
   * **Files**: [STEP (Parametric)](sheeting_rope_4mm/cleat/variant_cl268/cleat-base_stopper_4_mjf.step) \| [STL (Print-Ready)](sheeting_rope_4mm/cleat/variant_cl268/cleat-base_4_mjf.stl)

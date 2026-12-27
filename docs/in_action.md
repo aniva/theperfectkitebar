@@ -10,7 +10,7 @@ Real-world riding, foil boosting, snowkiting, and close-up bar control photos fr
   <tr>
     <td align="center" width="50%">
       <img src="../images/gallery/tpkb_foil-jump_insta360_bar-closeup.jpg" alt="TPKB bar close-up during hydrofoil jump" width="420"><br>
-      <sub><b>Learning New Trick Crash (Insta360)</b> — Mid-air wipeout showing the bar, grip, bar end, leader lines, and swivel/QR in action. Shot with the <a href="../hardware/trim/README.md">V-Splitter Variant 4 (Insta360 X5)</a> (<a href="https://youtu.be/Sfsh_cYUHtU">Test Flight Video</a>).</sub>
+      <sub><b>Learning New Trick Crash (Insta360)</b> — Mid-air wipeout showing the bar, grip, bar end, leader lines, and swivel/QR in action. Shot with the <a href="../hardware/trim/README.md">V-Splitter (`variant_insta360_x5`)</a> (<a href="https://youtu.be/Sfsh_cYUHtU">Test Flight Video</a>).</sub>
     </td>
     <td align="center" width="50%">
       <img src="../images/gallery/tpkb_pov_cleat_water.jpg" alt="POV view of TPKB clamcleat, chafe sleeve, and lines on water" width="420"><br>
@@ -74,7 +74,7 @@ Real-world riding, foil boosting, snowkiting, and close-up bar control photos fr
     </td>
     <td align="center" width="50%">
       <img src="../images/gallery/tpkb_bar_tile_qr-v6.jpg" alt="Assembled TPKB bar with white QR v6 case and swivel" width="420"><br>
-      <sub><b>Complete Bar &amp; QR v6</b> — Assembled 22mm bar with white Variant 6 QR case, ceramic swivel, and wound lines.</sub>
+      <sub><b>Complete Bar &amp; QR v6</b> — Assembled 22mm bar with white Pin-Release QR case (`variant_pin_m4_case`), ceramic swivel, and wound lines.</sub>
     </td>
   </tr>
   <tr>

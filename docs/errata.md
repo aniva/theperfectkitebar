@@ -4,16 +4,16 @@ Real-world component failures, wear incidents, and lessons learned during multi-
 
 ---
 
-## 1. Quick Release Variant 6 — Broken Internal Bungee (`2026-07-28`)
+## 1. Quick Release Pin-Release Case (`variant_pin_*_case`) — Broken Internal Bungee (`2026-07-28`)
 
-- **Component**: [Quick Release — Variant 6](../hardware/quick_release/README.md#variant-6) (`TPKB v6`)
+- **Component**: [Quick Release — Pin-Release Case](../hardware/quick_release/README.md#pin-release-case-variant_pin_m4_case--variant_pin_m6_case) (`TPKB v6`)
 - **What Happened**: The internal 2.5mm elastic bungee cord snapped during a session on the water. Fortunately, the quick release did not accidentally eject mid-session and the broken bungee was discovered once back on shore—otherwise, an unintended release could have occurred.
 - **Root Cause**: The QR bungee cord had been **neglected for 2.5 seasons** without inspection or replacement, allowing UV, saltwater, and cyclic friction against the titanium mechanism to degrade the elastic core.
 - **Lesson & Maintenance**:
   - **Regular inspection is mandatory**: Check the QR internal bungee cord regularly for fraying, stiffness, or loss of elasticity.
   - **Proactive replacement**: Replace the ~35 cm 2.5mm elastic bungee cord on a preventative schedule (e.g., every season or after heavy saltwater/UV exposure).
 
-<img src="../images/errata/errata_qr-v6_bungee-wear_2026-07-28.jpg" alt="QR Variant 6 broken internal bungee after 2.5 seasons without replacement" width="480">
+<img src="../images/errata/errata_qr-v6_bungee-wear_2026-07-28.jpg" alt="QR Pin-Release Case broken internal bungee after 2.5 seasons without replacement" width="480">
 
 ---
 
@@ -40,10 +40,10 @@ Real-world component failures, wear incidents, and lessons learned during multi-
 
 ---
 
-## 4. Safety Stopper (Variant 3) Failure
+## 4. Safety Stopper (`variant_plug`) Failure
 
-- **Component**: [Trim — Safety Stopper Variant 3 (1.4mm front line)](../hardware/trim/sheeting_rope_4mm/front_line_1.4mm/safety_stopper/variant_plug/README.md) (`line_stopper_14_mjf`)
+- **Component**: [Trim — Safety Stopper — Plug (`variant_plug`, 1.4mm front line)](../hardware/trim/sheeting_rope_4mm/front_line_1.4mm/safety_stopper/variant_plug/README.md) (`line_stopper_14_mjf`)
 - **What Happened**: Field testing of this safety stopper design was **not successful**—the stopper failed on the line during testing.
-- **Recommendation & Next Steps**: **Avoid building or using Variant 3** until a revised version is available. Contributors are welcome to iterate on the design.
+- **Recommendation & Next Steps**: **Avoid building or using `variant_plug` (1.4mm)** until a revised version is available. Contributors are welcome to iterate on the design.
 
-<img src="../images/errata/errata_safety-stopper_v3_failed.jpg" alt="Failed safety stopper variant 3 on front line" width="460">
+<img src="../images/errata/errata_safety-stopper_v3_failed.jpg" alt="Failed safety stopper plug on front line" width="460">

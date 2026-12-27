@@ -12,7 +12,7 @@ To accommodate different weight and durability requirements, we support two sepa
 
 The Bar Ends insert 100mm inside the carbon tube to reinforce it against bending stress, channel the steering lines, and provide a secure winding surface.
 
-| Carbon Tube Size | Leader Line | Variant 5 (Standard Sweep) | Variant 7 (Contoured / Reinforced) | Subfolder |
+| Carbon Tube Size | Leader Line | `variant_j_horn` (Standard Sweep) | `variant_j_horn_hex_nut` (Contoured / Hex Nut) | Subfolder |
 |------------------|-------------|----------------------------|----------------------------|-----------|
 | **OD 22mm / ID 20mm** | 2.5mm max | <img src="carbon_tube_od22_id20mm/bar_end/leader_line_2.5mm/variant_j_horn/bar-end_22-20_sls.png" width="80px"> | <img src="carbon_tube_od22_id20mm/bar_end/leader_line_2.5mm/variant_j_horn_hex_nut/bar-end_22-20_sls.png" width="80px"> | [`22mm Bar Ends`](carbon_tube_od22_id20mm/bar_end) |
 | **OD 24mm / ID 22mm** | 3.0mm max | <img src="carbon_tube_od24_id22mm/bar_end/leader_line_3mm/variant_j_horn/bar-end_24-22_sls.png" width="80px"> | <img src="carbon_tube_od24_id22mm/bar_end/leader_line_3mm/variant_j_horn_hex_nut/bar-end_24-22_sls.png" width="80px"> | [`24mm Bar Ends`](carbon_tube_od24_id22mm/bar_end) |
@@ -23,9 +23,9 @@ The Bar Ends insert 100mm inside the carbon tube to reinforce it against bending
 
 The Central Piece provides the low-friction entry/exit guide for the sheeting and safety lines at the middle of the bar. Two design approaches are available:
 
-### Variant 7 (Off-Center SLS Nylon Clamp)
+### Off-Center SLS Nylon Clamp (`variant_offcenter_clamp`)
 
-**Variant 7** is an off-center plastic piece (**SLS PA12 Nylon**) that snaps directly over a single continuous carbon tube. This keeps the tube completely uncut in the middle, resulting in an ultra-lightweight construction and rapid, straightforward assembly. It comes in two versions based on the securing bolt diameter:
+**Off-Center SLS Nylon Clamp** (`variant_offcenter_clamp`) is an off-center plastic piece (**SLS PA12 Nylon**) that snaps directly over a single continuous carbon tube. This keeps the tube completely uncut in the middle, resulting in an ultra-lightweight construction and rapid, straightforward assembly. It comes in two versions based on the securing bolt diameter:
 
 * **2.5mm Bolt version**: Offers a smaller center-recess footprint and maximum weight saving.
 * **3mm Bolt version**: Provides a larger, heavier-duty connection for maximum strength.
@@ -35,11 +35,11 @@ The Central Piece provides the low-friction entry/exit guide for the sheeting an
 | **OD 22mm / ID 20mm** | <img src="carbon_tube_od22_id20mm/bar_center_piece/variant_offcenter_clamp/bar-center-piece_22_m2.5x12_sls.png" width="80px"> | <img src="carbon_tube_od22_id20mm/bar_center_piece/variant_offcenter_clamp/bar-center-piece_22_m3x12_sls.png" width="80px"> | [`22mm Center Piece`](carbon_tube_od22_id20mm/bar_center_piece) |
 | **OD 24mm / ID 22mm** | <img src="carbon_tube_od24_id22mm/bar_center_piece/variant_offcenter_clamp/bar-center-piece_24_m2.5x14_sls.png" width="80px"> | <img src="carbon_tube_od24_id22mm/bar_center_piece/variant_offcenter_clamp/bar-center-piece_24_m3x14_sls.png" width="80px"> | [`24mm Center Piece`](carbon_tube_od24_id22mm/bar_center_piece) |
 
-### Variant 8 (Inline SLM Titanium Center-Hole Hub)
+### Inline SLM Titanium Center-Hole Hub (`variant_inline_hub`)
 
-Unlike the off-center plastic clamp of Variant 7, **[Variant 8](carbon_tube_od22_id20mm/bar_center_piece/README.md#variant-8-inline-slm-titanium-center-hole-hub)** ([CAD files](carbon_tube_od22_id20mm/bar_center_piece/variant_inline_hub)) uses a mainstream inline center-hole kite bar layout. The central hub is 3D printed in **Titanium via SLM** (available through the same JLC3DP print shop) and features a smooth central aperture for the sheeting and safety lines. Two **OD 22mm / ID 20mm** carbon tube segments slide over each end of the titanium insert and bolt in place to achieve the desired overall bar length.
+Unlike the off-center plastic clamp of `variant_offcenter_clamp`, **[Inline SLM Titanium Center-Hole Hub](carbon_tube_od22_id20mm/bar_center_piece/README.md#inline-slm-titanium-center-hole-hub)** ([CAD files](carbon_tube_od22_id20mm/bar_center_piece/variant_inline_hub)) uses a mainstream inline center-hole kite bar layout. The central hub is 3D printed in **Titanium via SLM** (available through the same JLC3DP print shop) and features a smooth central aperture for the sheeting and safety lines. Two **OD 22mm / ID 20mm** carbon tube segments slide over each end of the titanium insert and bolt in place to achieve the desired overall bar length.
 
-> **Polishing & Hardware Note:** See the **[22mm Center Piece README](carbon_tube_od22_id20mm/bar_center_piece/README.md#installed-on-assembled-bar-titanium-slm)** for installed photos and the mandatory inside-hole polishing guide. Variant 8 shares the exact same bolt pattern as the Bar Ends, allowing assembly with the same **2mm countersunk bolts and nuts** and the same **[2mm Bolt Drilling Jig](../tools/README.md)**. Because drilling is required on both carbon tubes where they attach to the center piece (in addition to the bar ends), assembling a bar with the Variant 8 center piece requires **twice as much drilling** as a Variant 7 bar (see the [Assembly Guide](../../docs/assembly.md)).
+> **Polishing & Hardware Note:** See the **[22mm Center Piece README](carbon_tube_od22_id20mm/bar_center_piece/README.md#installed-on-assembled-bar-titanium-slm)** for installed photos and the mandatory inside-hole polishing guide. The inline hub (`variant_inline_hub`) shares the exact same bolt pattern as the Bar Ends, allowing assembly with the same **2mm countersunk bolts and nuts** and the same **[2mm Bolt Drilling Jig](../tools/README.md)**. Because drilling is required on both carbon tubes where they attach to the center piece (in addition to the bar ends), assembling a bar with the `variant_inline_hub` center piece requires **twice as much drilling** as a `variant_offcenter_clamp` bar (see the [Assembly Guide](../../docs/assembly.md)).
 
 <img src="carbon_tube_od22_id20mm/bar_center_piece/variant_inline_hub/bar-center-piece_22-20_slm.png" width="300px">
 

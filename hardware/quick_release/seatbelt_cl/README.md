@@ -20,7 +20,7 @@ A compact **click-in chicken loop quick release** with an integrated `51103CE` s
 | **Tongue / Insert** *(new)* | **Grade 5 Titanium** (`.125"` or `.187"`, SendCutSend laser cut) | Smoother sliding faces, wrought strength, and lower cost than SLM Ti for flat plates |
 | **Pivoting Latch / Sear + Inner Frame** *(new)* | **Grade 5 Titanium** (`.187"`, SendCutSend laser cut) | Low release angle for low-force release under full load (`< 10 daN` target) |
 | **Push-Away Cuff** *(new)* | **MJF PA11-HP Nylon** (JLC3DP, Dyed Black) | Ergonomic, impact-resistant in cold water, generous flush ports |
-| **Swivel Housing, Shaft & Cap** *(reused)* | Existing [Swivel Variant 4](../../swivel/README.md) (`51103CE` + Ti TC4/316L + MJF cap) | Zero duplicated CAD; integrates unspin directly on top of the buckle |
+| **Swivel Housing, Shaft & Cap** *(reused)* | Existing [Standard Swivel (`variant_standard`)](../../swivel/README.md) (`51103CE` + Ti TC4/316L + MJF cap) | Zero duplicated CAD; integrates unspin directly on top of the buckle |
 | **Safety Leash Ring** *(reused)* | `leash_ring_scs_v1` (Grade 5 Ti `.125"`) | Mounted below swivel shaft / above cuff |
 | **Pivot Bolts & Nuts** *(reused)* | `M4` / `M2.5` `316 SS` | Standard McMaster-Carr fasteners |
 | **Chicken Loop** *(new)* | `4mm SK78` Dyneema core + stiff PU tube (`~55–65 mm` inside span) | Field-replaceable in 2 minutes; absorbs side-loads |
