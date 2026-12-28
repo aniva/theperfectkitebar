@@ -36,3 +36,7 @@
 
 ## Validation
 - `1` closed solid per part (`0` timeline errors/warnings, `0` assembly interferences across Housing ↔ Shaft ↔ Half-Ring ↔ Bell Cap).
+
+## Tracked Next Update — Right-Side Aligned Safety-Line Channel (Bell Cap)
+- **Goal:** Route the `2.5 mm` safety line out of the center shaft (`X = 0`) through a smooth 3D-printed internal guide channel inside the bell cap's `5.0 mm` top chamber (`Z = +21..+26 mm`) so it exits behind the **right sheeting line** at **`(+4.00, +5.85 mm)`** (away from the rider, clearing the `45°` M3 standoff at `(+9.55, +9.55 mm)`).
+- **Why:** Aligns the safety line straight through `v4_split`'s right (`+X`) passage (zero rub against the `Ø 4.0 mm` center divider pin) → straight through the right-back safety eye of `bar_stopper/variant_compliant_cordlock` → straight to the right front-line loop-to-loop at the V-splitter.
