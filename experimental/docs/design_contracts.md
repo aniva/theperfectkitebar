@@ -8,6 +8,7 @@ These invariants apply across all experimental `3-hole 120°` bar hardware compo
 - **Target Carbon Tube:** `OD 22.00 mm / ID 20.00 mm` (`1.00 mm` wall).
 - **Center piece sleeve (SLM Ti):** `OD 19.93 mm` (`R = 9.965 mm`, `0.07 mm` diametral slip fit; straight `ID 17.45 mm` / `R = 8.725 mm` main bore).
 - **Bar end sleeve (SLS PA12):** `OD 19.90 mm` (`R = 9.950 mm`, `0.10 mm` diametral slip fit).
+- **Unified Outer Shoulder & Flush Heat-Shrink Step (Center Pieces & Bar End):** Both center pieces (`v3`, `v4_split`) and the native bar end (`v3_native`, `hub_r = tube_od / 2 + 0.85`) share an identical **`OD 23.70 mm` (`R = 11.85 mm`)** outer shoulder — giving an exact **`0.85 mm` radial wall step** (`+1.70 mm` on Ø) above the `OD 22.00 mm` carbon tube for flush heat-shrink grip tubing — with a **crisp `90°` outer shoulder edge (no outer shoulder fillet)** so the cut end of the heat-shrink butts cleanly with zero V-groove gap.
 - **O-Ring Seal:** Both center piece and bar end sleeves use the gold-standard dovetail groove (`16.0 × 2.0 mm` NBR O-ring) specified in [`oring_groove_spec.md`](oring_groove_spec.md).
 
 ## 2. Single-Jig 3-Hole `120°` Pattern (All 4 Tube Ends)

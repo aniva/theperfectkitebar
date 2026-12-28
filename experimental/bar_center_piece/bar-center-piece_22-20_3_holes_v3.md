@@ -7,7 +7,7 @@
 - **Sleeve OD:** **`19.930 mm`** (`R = 9.965 mm`, unchanged from original)
 - **Sleeve ID:** `17.450 mm` (`R = 8.725 mm`, **`1.24 mm` wall**)
 - **Tube-to-sleeve clearance:** **`0.07 mm` diametral** (`0.035 mm` per side — tight slip fit)
-- **Hub shoulder:** `|X| = 20.00 mm` (**`40.0 mm` middle section**, `OD 23.70 mm`, **`R = 0.40 mm`** outer shoulder fillets at `R = 11.85 mm` with a crisp `90°` inner root at `R = 9.965 mm` for flush carbon tube seating, and a **straight `R = 8.725 mm` (`ID 17.450 mm`) internal sleeve bore** all the way into the funnel wall)
+- **Hub shoulder:** `|X| = 20.00 mm` (**`40.0 mm` middle section**, `OD 23.70 mm` / `R = 11.85 mm`, exact **`0.85 mm` radial step** above the `OD 22.00 mm` carbon tube for flush heat-shrink grip, **crisp `90°` outer shoulder edge with no outer shoulder fillet** and crisp `90°` inner root at `R = 9.965 mm`, plus a **straight `R = 8.725 mm` (`ID 17.450 mm`) internal sleeve bore** all the way into the funnel wall)
 
 ## Overall Dimensions & Mass
 - **Bounding box:** `150.00 × 23.70 × 23.70 mm` (`X: -75.0 to +75.0 mm` — `6.0 mm` shorter overall than the `156.0 mm` original)
@@ -15,7 +15,7 @@
 - **Sleeve length:** **`55.0 mm`** per side (`|X| = 20.0 to 75.0 mm`)
 - **O-ring end groove:** Centered at `|X| = 72.0 mm` (`R = 8.465 mm` groove floor over `R = 7.20 mm` inner bore → **`1.265 mm` groove-floor wall**, `4.88 mm` clear from Hole 3's outer hex chamfer)
 - **Minimum wall thickness:** **`1.240 mm`** (`> 1.20 mm` everywhere)
-- **Volume:** `17,153.90 mm³` (`17.15 cm³`)
+- **Volume:** `17,158.97 mm³` (`17.16 cm³`)
 - **Estimated mass (Ti-6Al-4V, `4.43 g/cm³`):** **`~76.0 g`**
 
 ## Bolt Hole Placement (3 Holes per Side, 6 Total)
@@ -54,8 +54,8 @@ Exact SolidCraft sketch slot straight-half-lengths (`±X` of `p1..p4`):
 | **`FI_3` / `FO_3` (`Z = 0.0 mm`)** | `X = ±4.80 mm` (`Y = ±5.20 / ±7.00`) → **`20.0 mm`** throat | `X = ±8.80 mm` (`Y = ±5.20 / ±7.00`) → `28.0 mm` throat |
 | **`FI_2, FI_4` / `FO_2, FO_4` (`Z = ±7.5 mm`)** | `X = ±7.40 mm` (`Y = ±5.795 / ±7.795`) → **`26.4 mm`** mid | `X = ±10.10 mm` (`Y = ±5.795 / ±7.795`) → `31.8 mm` mid |
 | **`FI_1, FI_5` / `FO_1, FO_5` (`Z = ±12.4 mm`)** | `FI: X = ±11.55 mm` (`36.8 mm` loft, **`~1.6 mm` shoulder land**) / `FO: X = ±10.70 mm` | `X = ±10.40 mm` (`Y = ±6.845 / ±9.245`) → `34.5 mm` loft |
-| **Volume / Ti Mass** | `17,153.90 mm³` / **`~76.0 g`** | `16,505.93 mm³` / `~73.1 g` |
+| **Volume / Ti Mass** | `17,158.97 mm³` / **`~76.0 g`** | `16,505.93 mm³` / `~73.1 g` |
 
 ## Verification & Files
 - **Companion editable file:** [`bar-center-piece_22-20_3_holes_v3.sc`](bar-center-piece_22-20_3_holes_v3.sc)
-- **Kernel validation:** Passed fresh-session `.sc` reload & STEP export (`closed: true`, `208` faces, `17,153.90 mm³`, exact bbox `150.0 × 23.7 × 23.7 mm`), `inspect.holes` (`0.000°` deviation on all 6 M2 holes, `13.565 mm` straight bore / `14.365 mm` total from OD), `inspect.thickness` (`0` violations `< 1.20 mm`, min `1.240 mm`), straight `R = 8.725 mm` internal bore, and `0` timeline errors.
+- **Kernel validation:** Passed fresh-session `.sc` reload & STEP export (`closed: true`, `202` faces, `17,158.97 mm³`, exact bbox `150.0 × 23.7 × 23.7 mm`), `inspect.holes` (`0.000°` deviation on all 6 M2 holes, `13.565 mm` straight bore / `14.365 mm` total from OD), `inspect.thickness` (`0` violations `< 1.20 mm`, min `1.240 mm`), straight `R = 8.725 mm` internal bore, and `0` timeline errors.

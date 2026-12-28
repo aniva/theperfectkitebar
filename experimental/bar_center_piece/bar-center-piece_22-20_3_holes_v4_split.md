@@ -7,7 +7,7 @@
 - **Sleeve OD:** **`19.930 mm`** (`R = 9.965 mm`)
 - **Sleeve ID:** `17.450 mm` (`R = 8.725 mm`, **`1.24 mm` wall**)
 - **Tube-to-sleeve clearance:** **`0.07 mm` diametral** (`0.035 mm` per side — tight slip fit)
-- **Hub shoulder:** `|X| = 22.50 mm` (**`45.0 mm` middle section**, `OD 23.70 mm`, **`R = 0.40 mm`** outer shoulder fillets at `R = 11.85 mm` with a crisp `90°` inner root at `R = 9.965 mm` for flush carbon tube seating, and a **straight `R = 8.725 mm` (`ID 17.450 mm`) internal sleeve bore** all the way into the funnel wall)
+- **Hub shoulder:** `|X| = 22.50 mm` (**`45.0 mm` middle section**, `OD 23.70 mm` / `R = 11.85 mm`, exact **`0.85 mm` radial step** above the `OD 22.00 mm` carbon tube for flush heat-shrink grip, **crisp `90°` outer shoulder edge with no outer shoulder fillet** and crisp `90°` inner root at `R = 9.965 mm`, plus a **straight `R = 8.725 mm` (`ID 17.450 mm`) internal sleeve bore** all the way into the funnel wall)
 
 ## Overall Dimensions & Mass
 - **Bounding box:** `155.00 × 23.70 × 23.70 mm` (`X: -77.5 to +77.5 mm`)
@@ -15,8 +15,8 @@
 - **Sleeve length:** **`55.0 mm`** per side (`|X| = 22.5 to 77.5 mm`)
 - **O-ring end grooves:** Gold-standard dovetail groove (`experimental/docs/oring_groove_spec.md`) centered at `|X| = 74.30 mm` (`R = 8.465 mm` flat floor over `R = 7.20 mm` inner bore → **`1.265 mm` groove-floor wall**, `R = 0.32 mm` lip & floor fillets)
 - **Minimum structural wall thickness:** **`1.240 mm`** (`> 1.20 mm` everywhere)
-- **Volume:** `17,975.13 mm³` (`17.98 cm³`)
-- **Estimated mass (Ti-6Al-4V, `4.43 g/cm³`):** **`~79.6 g`**
+- **Volume:** `17,980.20 mm³` (`17.98 cm³`)
+- **Estimated mass (Ti-6Al-4V, `4.43 g/cm³`):** **`~79.7 g`**
 
 ## Bolt Hole Placement (3 Holes per Side, 6 Total)
 - **Pattern:** 3 evenly spaced holes per sleeve, **`120°` apart** around the tube, **`14.0 mm` pitch** along `X`.
@@ -59,8 +59,8 @@ Exact SolidCraft sketch slot straight-half-lengths (`±X` of `p1..p4`) and divid
 | **`FI_1, FI_5` / `FO_1, FO_5` (`Z = ±12.4 mm`)** | `FI: X = ±13.75 mm` (`41.8 mm` loft, **`~1.6 mm` shoulder land**) / `FO: X = ±12.90 mm` | `X = ±15.10 mm` (`Y = ±7.145 / ±9.545`) → `44.5 mm` loft |
 | **`SplitPinCyl` radius (`Ø`)** | `2.00 mm` (`Ø 4.00 mm`) | `2.00 mm` (`Ø 4.00 mm`) |
 | **`SplitPinRootFillets` radius** | `3.00 mm` (`10.0 mm` at walls) | `3.00 mm` (`10.0 mm` at walls) |
-| **Volume / Ti Mass** | `17,975.13 mm³` / **`~79.6 g`** | `17,900.68 mm³` / `~79.3 g` |
+| **Volume / Ti Mass** | `17,980.20 mm³` / **`~79.7 g`** | `17,900.68 mm³` / `~79.3 g` |
 
 ## Verification & Files
 - **Companion editable file:** [`bar-center-piece_22-20_3_holes_v4_split.sc`](bar-center-piece_22-20_3_holes_v4_split.sc)
-- **Kernel validation:** Passed fresh-session `.sc` reload & STEP export (`closed: true`, `217` faces, `17,975.13 mm³`, exact bbox `155.0 × 23.7 × 23.7 mm`), `inspect.holes` (`0.000°` deviation on all 6 M2 holes at `±36.5 / ±50.5 / ±64.5 mm`, `13.565 mm` straight bore / `14.365 mm` total from OD), `inspect.thickness` (`0` violations `< 1.20 mm`, min `1.240 mm`), symmetric `±74.30 mm` flat-bottom dovetail O-ring grooves, and `0` timeline errors.
+- **Kernel validation:** Passed fresh-session `.sc` reload & STEP export (`closed: true`, `211` faces, `17,980.20 mm³`, exact bbox `155.0 × 23.7 × 23.7 mm`), `inspect.holes` (`0.000°` deviation on all 6 M2 holes at `±36.5 / ±50.5 / ±64.5 mm`, `13.565 mm` straight bore / `14.365 mm` total from OD), `inspect.thickness` (`0` violations `< 1.20 mm`, min `1.240 mm`), symmetric `±74.30 mm` flat-bottom dovetail O-ring grooves, and `0` timeline errors.
