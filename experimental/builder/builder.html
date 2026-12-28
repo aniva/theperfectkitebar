@@ -407,9 +407,9 @@
               <label class="toggle"><span>Bar Ends</span><input type="checkbox" id="vis-ends" checked /></label>
               <label class="toggle"><span>End Knobs</span><input type="checkbox" id="vis-knobs" checked /></label>
               <label class="toggle"><span>M2 Bolts &amp; Nuts</span><input type="checkbox" id="vis-bolts" checked /></label>
-              <label class="toggle"><span>Swivel V5</span><input type="checkbox" id="vis-swivel" checked /></label>
-              <label class="toggle"><span>Quick Release V6</span><input type="checkbox" id="vis-qr" checked /></label>
-              <label class="toggle"><span>V-Splitter V5</span><input type="checkbox" id="vis-vsplitter" checked /></label>
+              <label class="toggle"><span>Auto-Untwist Swivel</span><input type="checkbox" id="vis-swivel" checked /></label>
+              <label class="toggle"><span>Pin-Release QR</span><input type="checkbox" id="vis-qr" checked /></label>
+              <label class="toggle"><span>Ti V-Splitter</span><input type="checkbox" id="vis-vsplitter" checked /></label>
             </div>
           </div>
 
@@ -907,8 +907,8 @@ function generateOrderGuideMd(selectedParts) {
     '## 3. Off-the-Shelf Hardware & Cut List',
     `- **Carbon Fiber Tubes:** 2× \`OD 22.0 mm / ID 20.0 mm\` (1.0 mm wall), cut to **\`${tubeLenMm} mm\`** each; drill 6× \`Ø 2.20 mm\` single-wall holes per tube using the triangular jig (\`d = 14 / 28 / 42 mm\` at \`0° / 120° / 240°\`).`,
     `- **X-Pattern Heat-Shrink Grip (\`1.5 mm\` wall, OD 22 → OD 25 mm):** 1× **${capColor(buildColors['grip-left'])}** (\`${tubeLenMm} mm\`, Left) + 1× **${capColor(buildColors['grip-right'])}** (\`${tubeLenMm} mm\`, Right). Shrink *after* installing all M2 bolts.`,
-    '- **Fasteners:** 12× **M2 countersunk bolts** (`10–12 mm`) + 12× **M2 hex nuts** (DIN 934).',
-    '- **O-Rings:** 4× sleeve end O-rings (2× on center piece, 2× on bar ends).',
+    '- **Fasteners:** 12× **M2 × 20 mm countersunk bolts** (DIN 965) + 12× **M2 hex nuts** (DIN 934).',
+    '- **O-Rings:** 4× **16 × 2 mm NBR O-rings** (2× on center piece, 2× on bar ends).',
     ''
   );
   return lines.join('\n');
@@ -1123,7 +1123,7 @@ const rightKnobMeshes = [], leftKnobMeshes = [], rightEndBodyMeshes = [], leftEn
 let rightTubeMesh = null, leftTubeMesh = null, rightGripMesh = null, leftGripMesh = null;
 const fastenerItems = [];
 
-const HUB_LEN = 50, HUB_HALF = HUB_LEN / 2;
+const HUB_LEN = 45, HUB_HALF = HUB_LEN / 2;
 const CENTER_HOLES = [
   { side: +1, x:  HUB_HALF + 14, dir: new THREE.Vector3(0,  0.0000,  1.0) },
   { side: +1, x:  HUB_HALF + 28, dir: new THREE.Vector3(0, -0.8660, -0.5) },
@@ -1219,7 +1219,7 @@ function updateLayout() {
   for (const m of rightKnobMeshes) m.position.x = knobExplode;
   for (const m of leftKnobMeshes)  m.position.x = knobExplode;
 
-  // Vertical Zero-Plastic Ti Load Path along +Z: QR V6 (bottom) -> Swivel V5 -> Bar (Z=0) -> V-Splitter V5 (top)
+  // Vertical Zero-Plastic Ti Load Path along +Z: Pin-Release QR (bottom) -> Auto-Untwist Swivel -> Bar (Z=0) -> Ti V-Splitter (top)
   qrGroup.position.set(0, 0, -148 - t * 65);
   qrGroup.rotation.set(0, 0, Math.PI / 2);
   qrCaseSub.position.set(0, 0, t * 34); // push-away release motion along +Z
@@ -1375,7 +1375,7 @@ async function init() {
     const centerRes = occt.ReadStepFile(centerBytes, { linearUnit: 'millimeter', linearDeflection: 0.04, angularDeflection: 0.12 });
     centerGroup.add(buildGroupFromOcct(
       centerRes, () => matTitanium, () => matCadCenter,
-      () => ({ key: 'center', label: 'Bar Center Piece', meta: '150 mm • R 1.80 mm rim' })
+      () => ({ key: 'center', label: 'Bar Center Piece', meta: '155 mm (45 mm hub) • MAX flared rim' })
     ));
 
     setProgress(58, 'Loading bar ends…');
@@ -1397,7 +1397,7 @@ async function init() {
     leftKnob.rotation.z = Math.PI; leftKnob.children.forEach(m => leftKnobMeshes.push(m));
     leftEndGroup.add(leftBody, leftKnob);
 
-    // Optional load-path components (Swivel V5, V-Splitter V5, Quick Release V6)
+    // Optional load-path components (Auto-Untwist Swivel, Ti V-Splitter, Pin-Release Quick Release)
     const vm = manifest.viewer_models || {};
     async function loadOptionalStep(repoPath, targetGroup, realMat, cadMat, infoObj, postFn) {
       if (!repoPath) return;
@@ -1410,20 +1410,20 @@ async function init() {
       } catch (e) { console.warn('Skipped optional model:', repoPath, e.message); }
     }
 
-    setProgress(82, 'Loading Swivel V5 (Ti + MJF)…');
+    setProgress(82, 'Loading Auto-Untwist Swivel (Ti + MJF)…');
     await Promise.all([
-      loadOptionalStep(vm.swivel_housing, swivelHousingSub, matTitanium, matCadCenter, { key: 'swivel-housing', label: 'Swivel Housing 4.5x36', meta: 'SLM Ti-6Al-4V • 51103CE' }),
-      loadOptionalStep(vm.swivel_shaft, swivelShaftSub, matTitanium, matCadCenter, { key: 'swivel-shaft', label: 'Swivel Shaft V5', meta: 'SLM Ti-6Al-4V • 2x Ø 6.8 grommets' }),
-      loadOptionalStep(vm.swivel_halfring, swivelRing1Sub, matMjfRough, matCadEndL, { key: 'swivel-ring-1', label: 'Swivel Half-Ring V5 (A)', meta: 'MJF PA11-HP • Spherical knot seat' }),
-      loadOptionalStep(vm.swivel_halfring, swivelRing2Sub, matMjfRough, matCadEndL, { key: 'swivel-ring-2', label: 'Swivel Half-Ring V5 (B)', meta: 'MJF PA11-HP • Rotated 180°' }, (g) => { g.rotation.z = Math.PI; }),
-      loadOptionalStep(vm.swivel_bellcap, swivelCapSub, matMjfRough, matCadEndL, { key: 'swivel-cap', label: 'Swivel Bell Cap V5', meta: 'MJF PA11-HP • Knurled • 2x M3x14' }),
+      loadOptionalStep(vm.swivel_housing, swivelHousingSub, matTitanium, matCadCenter, { key: 'swivel-housing', label: 'Swivel Housing 4.5×36', meta: 'SLM Ti-6Al-4V • 51103CE' }),
+      loadOptionalStep(vm.swivel_shaft, swivelShaftSub, matTitanium, matCadCenter, { key: 'swivel-shaft', label: 'Auto-Untwist Swivel Shaft', meta: 'SLM Ti-6Al-4V • 2x Ø 6.8 grommets' }),
+      loadOptionalStep(vm.swivel_halfring, swivelRing1Sub, matMjfRough, matCadEndL, { key: 'swivel-ring-1', label: 'Swivel Half-Ring (A)', meta: 'MJF PA11-HP • Spherical knot seat' }),
+      loadOptionalStep(vm.swivel_halfring, swivelRing2Sub, matMjfRough, matCadEndL, { key: 'swivel-ring-2', label: 'Swivel Half-Ring (B)', meta: 'MJF PA11-HP • Rotated 180°' }, (g) => { g.rotation.z = Math.PI; }),
+      loadOptionalStep(vm.swivel_bellcap, swivelCapSub, matMjfRough, matCadEndL, { key: 'swivel-cap', label: 'Swivel Bell Cap', meta: 'MJF PA11-HP • Knurled • 2x M3x14' }),
     ]);
 
-    setProgress(89, 'Loading V-Splitter V5 & Quick Release V6…');
+    setProgress(89, 'Loading Ti V-Splitter & Pin-Release QR…');
     await Promise.all([
-      loadOptionalStep(vm.v_splitter, vSplitterGroup, matTitanium, matCadCenter, { key: 'v-splitter', label: 'V-Splitter V5', meta: 'SLM Ti-6Al-4V • 11.8 g • FEA SF 2.15×' }),
-      loadOptionalStep(vm.qr_mech, qrMechSub, matTitanium, matCadCenter, { key: 'qr-mech', label: 'Quick Release V6 Mech', meta: 'Grade 5 Ti • M4 assembly' }),
-      loadOptionalStep(vm.qr_case, qrCaseSub, matMjfRough, matCadEndL, { key: 'qr-case', label: 'Quick Release V6 Cuff', meta: 'MJF / SLS PA12 Nylon' }),
+      loadOptionalStep(vm.v_splitter, vSplitterGroup, matTitanium, matCadCenter, { key: 'v-splitter', label: 'Ti V-Splitter', meta: 'SLM Ti-6Al-4V • 9.8 g • FEA SF 2.67×' }),
+      loadOptionalStep(vm.qr_mech, qrMechSub, matTitanium, matCadCenter, { key: 'qr-mech', label: 'Pin-Release QR Mech (M4)', meta: 'Grade 5 Ti • variant_pin_m4_case' }),
+      loadOptionalStep(vm.qr_case, qrCaseSub, matMjfRough, matCadEndL, { key: 'qr-case', label: 'Pin-Release QR Cuff (M4)', meta: 'MJF / SLS PA12 Nylon' }),
     ]);
 
     setProgress(94, 'Assembling kite bar…');

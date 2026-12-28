@@ -1,13 +1,13 @@
-# `bar-center-piece_22-20_3_holes_v3.step` (v3 — 150.0 mm Overall, 14 / 14 / 14 / 13 mm Holes, >1.20 mm Walls)
+# `bar-center-piece_22-20_3_holes_v3.step` (v3 — 150.0 mm Overall, 40.0 mm Hub, 20.0 mm Throat / MAX Flared Rim, >1.20 mm Walls)
 
-100% native SolidCraft B-rep combining a clean **`150.0 mm` overall length** (`40.0 mm` hub + `55.0 mm` sleeves), **`14 / 14 / 14 / 13 mm`** single-jig `120°` hole spacing (`d = 14, 28, 42 mm` from the carbon tube cut end), smooth continuous toroidal center funnel with **`R = 1.80 mm`** outer rim fillets, and **`> 1.20 mm` wall thickness everywhere** (`0` kernel/tolerance warnings).
+100% native SolidCraft B-rep combining a clean **`150.0 mm` overall length** (`40.0 mm` hub + `55.0 mm` sleeves), **`14 / 14 / 14 / 13 mm`** single-jig `120°` hole spacing (`d = 14, 28, 42 mm` from the carbon tube cut end), a deep-flared **`20.0 × 10.4 mm`** continuous toroidal center funnel opening out to a **`~38.1 mm` MAX outer bell-mouth rim** (`36.8 mm` inner loft + `R = 1.80 mm` outer rim roll-over right up to the `±20.0 mm` hub shoulders), a **straight `R = 8.725 mm` (`ID 17.450 mm`) internal sleeve bore** all the way into the funnel wall, and **`> 1.20 mm` wall thickness everywhere** (`0` kernel/tolerance warnings).
 
 ## Target Carbon Tube & Fit
 - **Target tube:** Two split carbon fiber tube halves, **OD `22.00 mm` / ID `20.00 mm`** (`1.00 mm` wall)
 - **Sleeve OD:** **`19.930 mm`** (`R = 9.965 mm`, unchanged from original)
 - **Sleeve ID:** `17.450 mm` (`R = 8.725 mm`, **`1.24 mm` wall**)
 - **Tube-to-sleeve clearance:** **`0.07 mm` diametral** (`0.035 mm` per side — tight slip fit)
-- **Hub shoulder:** `|X| = 20.00 mm` (**`40.0 mm` middle section**, `OD 23.70 mm`, **`R = 0.40 mm`** outer shoulder fillets at `R = 11.85 mm` with a crisp `90°` inner root at `R = 9.965 mm` for flush carbon tube seating, plus a smooth internal stress-relief ramp `|X| = 13.5 → 20.0 mm`, `R = 9.50 → 8.725 mm`)
+- **Hub shoulder:** `|X| = 20.00 mm` (**`40.0 mm` middle section**, `OD 23.70 mm`, **`R = 0.40 mm`** outer shoulder fillets at `R = 11.85 mm` with a crisp `90°` inner root at `R = 9.965 mm` for flush carbon tube seating, and a **straight `R = 8.725 mm` (`ID 17.450 mm`) internal sleeve bore** all the way into the funnel wall)
 
 ## Overall Dimensions & Mass
 - **Bounding box:** `150.00 × 23.70 × 23.70 mm` (`X: -75.0 to +75.0 mm` — `6.0 mm` shorter overall than the `156.0 mm` original)
@@ -15,8 +15,8 @@
 - **Sleeve length:** **`55.0 mm`** per side (`|X| = 20.0 to 75.0 mm`)
 - **O-ring end groove:** Centered at `|X| = 72.0 mm` (`R = 8.465 mm` groove floor over `R = 7.20 mm` inner bore → **`1.265 mm` groove-floor wall**, `4.88 mm` clear from Hole 3's outer hex chamfer)
 - **Minimum wall thickness:** **`1.240 mm`** (`> 1.20 mm` everywhere)
-- **Volume:** `16,505.93 mm³` (`16.51 cm³`)
-- **Estimated mass (Ti-6Al-4V, `4.43 g/cm³`):** **`~73.1 g`**
+- **Volume:** `17,153.90 mm³` (`17.15 cm³`)
+- **Estimated mass (Ti-6Al-4V, `4.43 g/cm³`):** **`~76.0 g`**
 
 ## Bolt Hole Placement (3 Holes per Side, 6 Total)
 - **Pattern:** 3 evenly spaced holes per sleeve, **`120°` apart** around the tube, **`14.0 mm` pitch** along `X`.
@@ -40,23 +40,22 @@
 - **Hex-nut pocket (opposite side):** Regular hex, **`3.95 mm` AF** at the internal seat (`r = -4.40 mm`, `-0.05 mm` light-tap press fit below `4.00 mm` nominal), drafted outward at **`1.8°` per wall** (`→ 4.25 mm` AF at mouth, `+0.25 mm` drop-in clearance) with a `0.80 mm × 45°` outer opening chamfer (`5.565 mm` total saddle depth from OD)
 - **Internal structure:** Shortened hex titanium pillars (`6.40 mm` AF at `r = -3.15 mm`, `1.264 mm` wall thickness, `1.25 mm` nut-seat backing roof) paired with slim `Ø 4.70 mm` bolt bosses spanning across the hollow sleeve
 
-## Improved Center Sheeting-Line Hole (Wide Bell-Mouth)
-- **Throat at `Z = 0`:** `28.0 × 10.4 mm` (`X: ±14.0`, `Y: ±5.2`) — `+25%` wider than the initial `22.4 mm` slot for clean `45°` hard-steering clearance on dual lines / PU tubing inside the same `40.0 mm` hub.
-- **Continuous barrel/toroidal funnel:** Smooth continuous symmetric loft through `Z = 0` opening to **`31.8 mm`** at `Z = ±7.5 mm` and **`34.5 mm`** at the `Z = ±12.4 mm` loft rim (`≥ 1.80 mm` wall thickness throughout, staying cleanly inside the `±20.0 mm` hub shoulder).
+## Improved Center Sheeting-Line Hole (Compact Throat + MAX Trumpet Bell-Mouth)
+- **Throat at `Z = 0`:** **`20.0 × 10.4 mm`** (`X: ±10.0`, `Y: ±5.2`) — keeps the dual sheeting/safety line bundle (`~8 mm`) centered tightly in neutral riding while opening along a progressive **`23.1° → 46.7°` trumpet horn curve** (`26.4 mm` at `Z = ±7.5 mm`, **`36.8 mm` inner loft / `~38.1 mm` MAX outer bell-mouth rim** at `Z = ±12.4 mm`, leaving a **`~1.6 mm` shoulder land** before the `±20.0 mm` hub shoulders) for kink-free `45°` hard-steering clearance.
 - **Outer rim roll-over:** Generous **`R = 1.80 mm` constant rolling-ball fillet** (`type: "constant"`) around both top and bottom outer slot lips.
-- **SLM powder drainage & interior fillets:** Hollow `±Y` hub cheeks remain open to both hollow sleeves, with **`R = 0.50 mm` interior stress-relief fillets** on all 4 crescent corners where the funnel walls meet the `R = 9.50 mm` internal hub bore.
+- **SLM powder drainage & interior fillets:** Hollow `±Y` hub cheeks remain open to both hollow sleeves, with **`R = 0.50 mm` interior stress-relief fillets** on all 4 crescent corners where the funnel walls meet the straight `R = 8.725 mm` internal bore.
 
 ### Funnel Loft Parameter Reference
 
 Exact SolidCraft sketch slot straight-half-lengths (`±X` of `p1..p4`):
 
-| Parameter | Current (Wide Mouth) | Initial `v3` Profile |
+| Parameter | Current (`40 mm` Hub, `20 mm` Throat / MAX Rim) | Previous (`40 mm` Hub, `28 mm` Throat) |
 | :--- | :---: | :---: |
-| **`FI_3` / `FO_3` (`Z = 0.0 mm`)** | `X = ±8.80 mm` (`Y = ±5.20 / ±7.00`) → `28.0 mm` throat | `X = ±6.00 mm` (`Y = ±5.20 / ±7.00`) → `22.4 mm` throat |
-| **`FI_2, FI_4` / `FO_2, FO_4` (`Z = ±7.5 mm`)** | `X = ±10.10 mm` (`Y = ±5.795 / ±7.795`) → `31.8 mm` mid | `X = ±7.042 mm` (`Y = ±5.795 / ±7.795`) → `25.7 mm` mid |
-| **`FI_1, FI_5` / `FO_1, FO_5` (`Z = ±12.4 mm`)** | `X = ±10.40 mm` (`Y = ±6.845 / ±9.245`) → `34.5 mm` rim | `X = ±9.307 mm` (`Y = ±6.845 / ±9.245`) → `32.3 mm` rim |
-| **Volume / Ti Mass** | `16,505.93 mm³` / `~73.1 g` | `16,945.32 mm³` / `~75.1 g` |
+| **`FI_3` / `FO_3` (`Z = 0.0 mm`)** | `X = ±4.80 mm` (`Y = ±5.20 / ±7.00`) → **`20.0 mm`** throat | `X = ±8.80 mm` (`Y = ±5.20 / ±7.00`) → `28.0 mm` throat |
+| **`FI_2, FI_4` / `FO_2, FO_4` (`Z = ±7.5 mm`)** | `X = ±7.40 mm` (`Y = ±5.795 / ±7.795`) → **`26.4 mm`** mid | `X = ±10.10 mm` (`Y = ±5.795 / ±7.795`) → `31.8 mm` mid |
+| **`FI_1, FI_5` / `FO_1, FO_5` (`Z = ±12.4 mm`)** | `FI: X = ±11.55 mm` (`36.8 mm` loft, **`~1.6 mm` shoulder land**) / `FO: X = ±10.70 mm` | `X = ±10.40 mm` (`Y = ±6.845 / ±9.245`) → `34.5 mm` loft |
+| **Volume / Ti Mass** | `17,153.90 mm³` / **`~76.0 g`** | `16,505.93 mm³` / `~73.1 g` |
 
 ## Verification & Files
 - **Companion editable file:** [`bar-center-piece_22-20_3_holes_v3.sc`](bar-center-piece_22-20_3_holes_v3.sc)
-- **Kernel validation:** Passed fresh-session `.sc` reload & STEP export (`closed: true`, `209` faces, `16,505.93 mm³`, exact bbox `150.0 × 23.7 × 23.7 mm`), `inspect.holes` (`0.000°` deviation on all 6 M2 holes, `13.565 mm` straight bore / `14.365 mm` total from OD), `inspect.thickness` (`0` violations `< 1.20 mm`, min `1.240 mm`), and `0` timeline errors.
+- **Kernel validation:** Passed fresh-session `.sc` reload & STEP export (`closed: true`, `208` faces, `17,153.90 mm³`, exact bbox `150.0 × 23.7 × 23.7 mm`), `inspect.holes` (`0.000°` deviation on all 6 M2 holes, `13.565 mm` straight bore / `14.365 mm` total from OD), `inspect.thickness` (`0` violations `< 1.20 mm`, min `1.240 mm`), straight `R = 8.725 mm` internal bore, and `0` timeline errors.

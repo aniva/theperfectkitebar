@@ -42,8 +42,8 @@
         <h1>Build Guide</h1>
         <p>
           A concise, current-version guide to sourcing, printing, polishing, and assembling a complete
-          TPKB control bar (<code>OD 22 / ID 20 mm</code> inline titanium hub V8, Bar Ends V7,
-          Quick Release V6, Swivel V4, and V-Splitter V3/V4).
+          TPKB control bar (<code>OD 22 / ID 20 mm</code> Inline SLM Titanium Hub, J-Horn Hex-Nut Bar Ends,
+          Pin-Release Quick Release, Ceramic Bearing Swivel, and Standard / Insta360 X5 V-Splitter).
         </p>
 
         <h2 id="bom">1. Bill of Materials (Core Build)</h2>
@@ -53,14 +53,14 @@
               <tr><th>Component</th><th>Spec / Process</th><th>Qty</th><th>Typical Source</th></tr>
             </thead>
             <tbody>
-              <tr><td><strong>Bar Center Piece (V8)</strong></td><td>SLM Titanium <code>Ti-6Al-4V</code> (OD 22/20)</td><td>1</td><td>JLC3DP</td></tr>
-              <tr><td><strong>Bar Ends + Knobs (V7)</strong></td><td>SLS <code>PA12</code> Nylon</td><td>2</td><td>JLC3DP</td></tr>
+              <tr><td><strong>Bar Center Piece (Inline Hub)</strong></td><td>SLM Titanium <code>Ti-6Al-4V</code> (OD 22/20, <code>variant_inline_hub</code>)</td><td>1</td><td>JLC3DP</td></tr>
+              <tr><td><strong>Bar Ends + Knobs (J-Horn Hex-Nut)</strong></td><td>SLS <code>PA12</code> Nylon (<code>variant_j_horn_hex_nut</code>)</td><td>2</td><td>JLC3DP</td></tr>
               <tr><td><strong>Carbon Fiber Tube</strong></td><td>3K Twill <code>OD 22 / ID 20 mm</code></td><td>1–2</td><td>AliExpress / Carbon supplier</td></tr>
-              <tr><td><strong>Quick Release (V6)</strong></td><td>Laser-cut Grade 5 Ti + SLS/MJF Cuff (M4 or M6)</td><td>1</td><td>SendCutSend + JLC3DP</td></tr>
-              <tr><td><strong>Swivel (V4)</strong></td><td>SLM Ti / 316L Housing &amp; Shaft + SLS Cap + <code>51103CE</code> ceramic bearing</td><td>1</td><td>JLC3DP + Bearing supplier</td></tr>
-              <tr><td><strong>V-Splitter &amp; Cleat (V3/V4)</strong></td><td>MJF <code>PA12</code> + Clamcleat Racing Micro</td><td>1 set</td><td>JLC3DP + Marine shop</td></tr>
+              <tr><td><strong>Pin-Release Quick Release</strong></td><td>Laser-cut Grade 5 Ti + SLS/MJF Cuff (M4 or M6, <code>variant_pin_m4_case</code>)</td><td>1</td><td>SendCutSend + JLC3DP</td></tr>
+              <tr><td><strong>Ceramic Bearing Swivel</strong></td><td>SLM Ti / 316L Housing &amp; Shaft + SLS Cap + <code>51103CE</code> ceramic bearing</td><td>1</td><td>JLC3DP + Bearing supplier</td></tr>
+              <tr><td><strong>V-Splitter &amp; Cleat Base</strong></td><td>MJF <code>PA12 / PA11-HP</code> (<code>variant_standard</code> / <code>variant_insta360_x5</code>) + Clamcleat <code>CL268</code></td><td>1 set</td><td>JLC3DP + Marine shop</td></tr>
               <tr><td><strong>Ropes &amp; Lines</strong></td><td>4 mm SK78 sheeting + chafe sleeve, 2.5 mm safety, 1.7 / 1.3 mm flying lines</td><td>1 set</td><td>Marlow / Robline</td></tr>
-              <tr><td><strong>Fasteners &amp; Grip</strong></td><td>M2 countersunk bolts &amp; nuts, NBR O-rings (OD 19 / CS 2 mm), 25 mm heat-shrink grip</td><td>1 set</td><td>Hardware / AliExpress</td></tr>
+              <tr><td><strong>Fasteners &amp; Grip</strong></td><td>M2 countersunk bolts &amp; nuts, NBR O-rings (<code>16 × 2 mm</code>), 25 mm heat-shrink grip</td><td>1 set</td><td>Hardware / AliExpress</td></tr>
             </tbody>
           </table>
         </div>
@@ -70,18 +70,18 @@
 
         <h2 id="materials">2. Materials &amp; 3D Printing</h2>
         <ul>
-          <li><strong>Load-bearing metal (Center Hub V8, Swivel V4):</strong> Print in <strong>SLM Titanium (Ti-6Al-4V)</strong> for best strength-to-weight and saltwater corrosion resistance, or <strong>SLM 316L Stainless</strong> for lower cost.</li>
-          <li><strong>Quick Release plates (V6):</strong> Laser-cut wrought <strong>Grade 5 Titanium</strong> (<code>0.125"</code> and <code>0.187"</code> plate via SendCutSend).</li>
-          <li><strong>Nylon parts (Bar Ends V7, QR Cuff, Swivel Cap, V-Splitter, Cleat):</strong> <strong>MJF PA12 / PA11-HP</strong> or <strong>SLS PA12</strong>. PA11-HP offers higher cold-water impact ductility.</li>
+          <li><strong>Load-bearing metal (Inline Center Hub, Swivel):</strong> Print in <strong>SLM Titanium (Ti-6Al-4V)</strong> for best strength-to-weight and saltwater corrosion resistance, or <strong>SLM 316L Stainless</strong> for lower cost.</li>
+          <li><strong>Pin-Release Quick Release plates:</strong> Laser-cut wrought <strong>Grade 5 Titanium</strong> (<code>0.125"</code> and <code>0.187"</code> plate via SendCutSend).</li>
+          <li><strong>Nylon parts (J-Horn Bar Ends, QR Cuff, Swivel Cap, V-Splitter, CL268 Cleat Base):</strong> <strong>MJF PA12 / PA11-HP</strong> or <strong>SLS PA12</strong>. PA11-HP offers higher cold-water impact ductility.</li>
           <li><strong>Drilling jigs &amp; sewing feet:</strong> Harden the drill guide in <strong>SLM 316L</strong> and print alignment adapters &amp; Singer 44xx presser feet in <strong>SLA resin</strong>.</li>
         </ul>
 
         <h2 id="assembly">3. Assembly Overview</h2>
         <ol>
           <li><strong>Cut &amp; drill carbon tubes:</strong> Cut tube halves to your target bar width (use the <a href="../builder/builder.html">3D Bar Builder</a> to check total span), then drill M2 bolt holes using the <a href="./hardware.html?subsystem=tools">SLM Drill Guide</a>.</li>
-          <li><strong>Polish titanium rope paths:</strong> Mirror-polish the inside of the V8 center slot before assembling the bar stick (see below).</li>
-          <li><strong>Assemble the bar stick:</strong> Seat NBR O-rings on the bar-end and center-hub sleeves, slide on heat-shrink grip, align bolt holes, and tighten M2 countersunk bolts into the internal hex-nut pockets.</li>
-          <li><strong>Assemble Swivel V4 &amp; Quick Release V6:</strong> Press the <code>51103CE</code> ceramic thrust bearing into the V4 swivel housing, fit the shaft and cap, and bolt the V6 Grade 5 Ti QR plates with the bungee return cord and release cuff.</li>
+          <li><strong>Polish titanium rope paths:</strong> Mirror-polish the inside of the inline titanium center slot before assembling the bar stick (see below).</li>
+          <li><strong>Assemble the bar stick:</strong> Seat <code>16 × 2 mm</code> NBR O-rings on the bar-end and center-hub sleeves, slide on heat-shrink grip, align bolt holes, and tighten M2 countersunk bolts into the internal hex-nut pockets.</li>
+          <li><strong>Assemble Ceramic Swivel &amp; Pin-Release QR:</strong> Press the <code>51103CE</code> ceramic thrust bearing into the swivel housing, fit the shaft and cap, and bolt the Grade 5 Ti QR plates with the bungee return cord and release cuff.</li>
           <li><strong>Splice &amp; rig lines:</strong> Use the <a href="../../docs/rope_calculator.html">Rope &amp; Splicing Calculator</a> to cut and lock-stitch the sheeting line (inside its chafe sleeve), safety line, leaders, and flying lines.</li>
         </ol>
         <p style="font-size:13.5px;color:var(--subtle);">
@@ -95,7 +95,7 @@
         <p>
           Work through <code>80 → 200 → 600 → 1000</code> grit abrasive strips/rotary drums inside the center hub slot, then finish with felt bobs and <code>12 → 7 → 3 µm</code> diamond paste until smooth.
         </p>
-        <img src="../../hardware/bar/carbon_tube_od22_id20mm/bar_center_piece/variant_8/bar-center-piece_22-20_slm_slot_04.jpg" alt="Mirror-polished SLM titanium center slot" />
+        <img src="../../hardware/bar/carbon_tube_od22_id20mm/bar_center_piece/variant_inline_hub/bar-center-piece_22-20_slm_slot_04.jpg" alt="Mirror-polished SLM titanium center slot" />
 
         <h2 id="safety">5. Proof Testing &amp; Safety</h2>
         <ul>
