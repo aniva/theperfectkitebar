@@ -45,7 +45,7 @@ Reference: **[O-Ring Handbook — Groove Charts](https://oringhandbook.com/groov
 | :--- | :---: | :---: | :---: | :---: | :---: |
 | **Bar End (v3)** | `-100.00 mm` | **`-96.80 mm`** (`3.20 mm` from tip) | `-98.05 .. -95.55 mm` | `-98.55 .. -95.05 mm` | `0.70 mm × 45°` |
 | **Bar Center Piece (v3, `±X`)** | `±75.00 mm` | **`±71.80 mm`** (`3.20 mm` from tip) | `±73.05 .. ±70.55 mm` | `±73.55 .. ±70.05 mm` | `0.70 mm × 45°` |
-| **Bar Center Piece (v4 Split, `±X`)** | `±80.00 mm` | **`±76.80 mm`** (`3.20 mm` from tip) | `±78.05 .. ±75.55 mm` | `±78.55 .. ±75.05 mm` | `0.70 mm × 45°` |
+| **Bar Center Piece (v4 Split, `±X`)** | `±77.50 mm` | **`±74.30 mm`** (`3.20 mm` from tip) | `±75.55 .. ±73.05 mm` | `±76.05 .. ±72.55 mm` | `0.70 mm × 45°` |
 
 > **Rule:** Keep the groove centered **`3.20 mm`** inboard of the sleeve tip so the outer retention lip (`1.95 mm` axial land minus `0.70 mm` tip chamfer = `1.25 mm` full-diameter land) stays strong against axial O-ring shear during assembly.
 
