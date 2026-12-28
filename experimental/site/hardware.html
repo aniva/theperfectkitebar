@@ -50,9 +50,9 @@
   <footer id="site-footer"></footer>
 
   <script type="module">
-    import { initChrome } from './js/nav.js';
-    import { loadSiteData } from './js/config.js';
-    import { PartViewer3D } from './js/part-viewer.js';
+    import { initChrome } from './js/nav.js?v=2';
+    import { loadSiteData } from './js/config.js?v=2';
+    import { PartViewer3D } from './js/part-viewer.js?v=2';
 
     const viewer = new PartViewer3D(
       document.getElementById('viewer-wrap'),
@@ -105,7 +105,7 @@
       });
     }
 
-    function selectVariant(v) {
+    function selectVariant(v, skipDefaultFile = false) {
       document.querySelectorAll('#variant-bar .variant-pill').forEach(p =>
         p.classList.toggle('active', p.dataset.vid === v.id)
       );
@@ -118,7 +118,7 @@
         btn.addEventListener('click', () => selectFile(v.files[idx]));
       });
 
-      if (v.files.length) selectFile(v.files[0]);
+      if (!skipDefaultFile && v.files.length) selectFile(v.files[0]);
 
       const rows = [
         v.process ? `<tr><th style="width:160px;">Process &amp; Material</th><td>${v.process}</td></tr>` : '',
@@ -139,7 +139,7 @@
       `;
     }
 
-    function selectComponentById(compId) {
+    function selectComponentById(compId, skipDefaultVariant = false) {
       let foundSub = null, foundComp = null;
       for (const s of catalog.subsystems) {
         const c = s.components.find(x => x.id === compId);
@@ -163,7 +163,7 @@
         btn.addEventListener('click', () => selectVariant(foundComp.variants[idx]));
       });
 
-      if (foundComp.variants.length) selectVariant(foundComp.variants[0]);
+      if (!skipDefaultVariant && foundComp.variants.length) selectVariant(foundComp.variants[0]);
     }
 
     loadSiteData().then(({ config, catalog: cat }) => {
@@ -182,8 +182,47 @@
         const sub = catalog.subsystems.find(s => s.id === subParam);
         if (sub && sub.components.length) startCompId = sub.components[0].id;
       }
-      if (startCompId) selectComponentById(startCompId);
-      if (stepParam) viewer.loadStep(stepParam);
+
+      if (stepParam) {
+        // Check if stepParam matches a catalog entry first
+        let matched = null;
+        for (const s of catalog.subsystems) {
+          for (const c of s.components) {
+            for (const v of c.variants) {
+              const f = v.files.find(x => x.path === stepParam);
+              if (f) { matched = { c, v, f }; break; }
+            }
+            if (matched) break;
+          }
+          if (matched) break;
+        }
+        if (matched) {
+          selectComponentById(matched.c.id, true);
+          selectVariant(matched.v, true);
+          selectFile(matched.f);
+        } else {
+          // Direct STEP path preview (e.g. experimental/*.step) — don't also load default center piece
+          currentComp = null;
+          renderSidebar();
+          const fname = stepParam.split('/').pop();
+          const folder = stepParam.split('/').slice(0, -1).join('/');
+          document.getElementById('comp-subsystem').textContent = 'Direct STEP Preview';
+          document.getElementById('comp-title').textContent = fname;
+          document.getElementById('comp-summary').textContent = stepParam;
+          document.getElementById('variant-bar').innerHTML = '';
+          document.getElementById('file-bar').innerHTML = `<button class="btn btn-sm active" data-path="${stepParam}">${fname}</button>`;
+          selectFile({ label: fname, path: stepParam });
+          const ghFolder = `${siteConfig.githubUrl || catalog.repo_github}/tree/main/${folder}`;
+          document.getElementById('spec-sheet').innerHTML = `
+            <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:10px;">
+              <h2 style="margin:0;border:none;padding:0;font-size:1.1rem;"><code>${stepParam}</code></h2>
+              <a href="${ghFolder}" target="_blank" rel="noopener" style="font-size:13px;">Browse folder on GitHub ↗</a>
+            </div>
+          `;
+        }
+      } else if (startCompId) {
+        selectComponentById(startCompId);
+      }
     });
   </script>
 </body>

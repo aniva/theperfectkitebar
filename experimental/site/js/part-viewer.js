@@ -57,6 +57,7 @@ export class PartViewer3D {
     this.showEdges = true;
     this.wireframe = false;
     this.cache = new Map();
+    this.loadSeq = 0;
 
     this.scene = new THREE.Scene();
     this.camera = new THREE.PerspectiveCamera(36, 1, 0.2, 4000);
@@ -141,6 +142,7 @@ export class PartViewer3D {
   }
 
   async loadStep(repoStepPath, onResolvedUrl) {
+    const seq = ++this.loadSeq;
     this.setStatus(`Loading ${repoStepPath.split('/').pop()}…`, false);
     if (this.currentGroup) {
       this.scene.remove(this.currentGroup);
@@ -155,16 +157,20 @@ export class PartViewer3D {
           this.ensureOcct(),
           fetch(REPO_ROOT_REL + repoStepPath, { cache: 'no-store' })
         ]);
+        if (seq !== this.loadSeq) return;
         if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
         let bytes = new Uint8Array(await resp.arrayBuffer());
+        if (seq !== this.loadSeq) return;
         let resolvedUrl = REPO_ROOT_REL + repoStepPath;
 
         if (isLfsPointer(bytes)) {
           this.setStatus(`Fetching LFS model ${repoStepPath.split('/').pop()}…`, false);
           resolvedUrl = MEDIA_LFS_BASE + repoStepPath;
           const lfsResp = await fetch(resolvedUrl, { cache: 'no-store' });
+          if (seq !== this.loadSeq) return;
           if (!lfsResp.ok) throw new Error(`LFS HTTP ${lfsResp.status}`);
           bytes = new Uint8Array(await lfsResp.arrayBuffer());
+          if (seq !== this.loadSeq) return;
         }
 
         this.setStatus('Tessellating CAD model…', false);
@@ -173,6 +179,12 @@ export class PartViewer3D {
         this.cache.set(repoStepPath, cached);
       }
 
+      if (seq !== this.loadSeq) return;
+      if (this.currentGroup) {
+        this.scene.remove(this.currentGroup);
+        this.currentGroup = null;
+        this.edgeLines = [];
+      }
       if (onResolvedUrl) onResolvedUrl(cached.resolvedUrl);
       const { res } = cached;
 
@@ -217,6 +229,7 @@ export class PartViewer3D {
       }
       this.setStatus('', true);
     } catch (err) {
+      if (seq !== this.loadSeq) return;
       this.setStatus(`Failed to load STEP: ${err.message}`, false);
     }
   }
