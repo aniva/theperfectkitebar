@@ -32,9 +32,9 @@ Complete geometric specification measured directly from the original upstream `v
 
 ---
 
-## 5. Updated SLM Titanium Design Requirements (`M2 × 20 mm` Bolts — Short Nut Saddle & Extended Bolt Column)
+## 5. Unified `M2 × 20 mm` Design Requirements (Short Nut Saddle & Extended Bolt Column — SLM Ti & SLS PA12)
 
-For all new **SLM Titanium (`Ti-6Al-4V`)** hollow-sleeve parts (`v3` / `v4_split` and future variants), replace the legacy `12.0 mm`-deep hex pillar with the **extended bolt column + minimal nut saddle** architecture:
+For all **`3-hole 120°` hollow-sleeve parts** — both **SLM Titanium (`Ti-6Al-4V`)** center pieces (`v3` and `v4_split`) and the **SLS PA12** Native `v3` bar end (`bar-end_22-20_3_holes_v3_native.sc`, where `sleeve_r = 9.950 mm` gives `14.350 mm` total grip / `13.550 mm` straight bore to the same `r = -4.40 mm` seat) — replace the legacy `12.0 mm`-deep hex pillar with the **extended bolt column + minimal nut saddle** architecture so a single **`12× M2 × 20 mm`** fastener kit assembles the entire bar:
 
 ### Target Fasteners (McMaster-Carr)
 - **Bolt (`91801A540`):** DIN 965 **M2 × 20.0 mm** 316 SS Phillips Flat Head (`90°` CSK, `dk_max = 3.80 mm`, `k_max = 1.20 mm`, fully threaded). Seated flush at `OD 22.00 mm` carbon tube (`r = +11.00 mm`), tip reaches **`r = -9.00 mm`** (`0.965 mm` inside sleeve OD).

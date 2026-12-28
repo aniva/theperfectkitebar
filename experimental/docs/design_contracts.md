@@ -1,30 +1,30 @@
 # Core Design Contracts (Do Not Break)
 
-These invariants apply across all experimental `3-hole 120°` bar hardware components so every sleeve, tube, jig, and fastener mates identically without rework.
+These invariants apply across all experimental `3-hole 120°` bar hardware components so every sleeve, tube, jig, and fastener mates identically without rework. If an approved design decision updates any invariant below, update this file and all downstream specs in the same commit.
 
 ---
 
 ## 1. Target Carbon Tube & Sleeve Fit
 - **Target Carbon Tube:** `OD 22.00 mm / ID 20.00 mm` (`1.00 mm` wall).
-- **Center piece sleeve:** `OD 19.93 mm` (`0.07 mm` diametral slip fit).
-- **Bar end sleeve:** `OD 19.90 mm` (`0.10 mm` diametral slip fit).
-- **O-Ring Seal:** Both center piece and bar end sleeves use the gold-standard dovetail groove specified in [`oring_groove_spec.md`](oring_groove_spec.md).
+- **Center piece sleeve (SLM Ti):** `OD 19.93 mm` (`R = 9.965 mm`, `0.07 mm` diametral slip fit; straight `ID 17.45 mm` / `R = 8.725 mm` main bore).
+- **Bar end sleeve (SLS PA12):** `OD 19.90 mm` (`R = 9.950 mm`, `0.10 mm` diametral slip fit).
+- **O-Ring Seal:** Both center piece and bar end sleeves use the gold-standard dovetail groove (`16.0 × 2.0 mm` NBR O-ring) specified in [`oring_groove_spec.md`](oring_groove_spec.md).
 
 ## 2. Single-Jig 3-Hole `120°` Pattern (All 4 Tube Ends)
-- **Axial spacing from the carbon-tube cut end:** **`14.0 / 28.0 / 42.0 mm`** (`14.0 mm` pitch).
+- **Axial spacing from the carbon-tube cut end:** **`14.0 / 28.0 / 42.0 mm`** (`14.0 mm` pitch, `13.0 mm` from Hole 3 to sleeve tip on `55.0 mm` center-piece sleeves).
 - Hole 1 (`d = 14.0 mm`) always enters from **`0°` (`+Z`, straight UP)**; Holes 2 & 3 follow at `120°` increments with **`180°` Z-rotational symmetry** on the center piece so one triangular jig drills all 4 tube ends identically.
-- Moving along `-X` from the tube cut end (`X = 0` on bar end, `X = -20` on center piece):
+- Moving outboard from the tube cut end (`X = 0` on bar end, `X = ±20.0 mm` on `40 mm` `v3` center piece, `X = ±22.5 mm` on `45 mm` `v4_split` center piece — shown below along `-X`):
   - `d = 14 mm`: bolt entry `+Z` (`0°`)
-  - `d = 28 mm`: bolt entry `(+0.866 Y, -0.5 Z)` (`+120°` / `240°`)
-  - `d = 42 mm`: bolt entry `(-0.866 Y, -0.5 Z)` (`-120°` / `120°`)
+  - `d = 28 mm`: bolt entry `(+0.866 Y, -0.5 Z)` (`240°` on `-X` center sleeve / `+120°` on bar end & `+X` center sleeve)
+  - `d = 42 mm`: bolt entry `(-0.866 Y, -0.5 Z)` (`120°` on `-X` center sleeve / `+240°` on bar end & `+X` center sleeve)
 
-## 3. Unified M2 Fastener Anatomy (Center Piece & Bar End)
-Full dimensions and CAD construction details live in [`hole_geometry_spec.md`](hole_geometry_spec.md):
+## 3. Unified `M2 × 20 mm` Fastener & Short Nut-Saddle Anatomy (Center Pieces & Bar End)
+Full dimensions and CAD construction details live in [`hole_geometry_spec.md`](hole_geometry_spec.md) Section 5 — unified across `v3`, `v4_split`, and the Native `v3` Bar End so **one single bolt SKU (`12× M2 × 20 mm` DIN 965 + `12× M2` DIN 934 hex nuts)** builds the entire bar:
 - `Ø 2.20 mm` clearance bore, `Ø 3.80 mm × 90°` (`0.80 mm` deep) countersink.
-- Internal nut seat at **`r = +2.035 mm`** past centerline (`7.93 mm` bolt grip on center piece, `7.915 mm` on bar end).
-- `3.70 mm` AF regular hex (2 flats parallel to `X`), drafted outward at **`2.50°`** per wall, with a **`45°` outer hex chamfer**.
+- Internal nut seat at **`r = -4.40 mm`** on the nut-pocket side of centerline (`14.365 mm` bolt grip from OD on center pieces, `14.350 mm` on bar end → **exact `3.00 mm` exposed thread past a `1.60 mm` M2 nut** with bolt tip safely inside sleeve OD).
+- **`3.95 mm` AF** regular hex at seat (2 flats parallel to `X`, `-0.05 mm` light-tap press fit), drafted outward at **`1.8°` per wall** (`→ 4.25 mm` AF at mouth) with a **`0.80 mm × 45°` outer hex chamfer**.
 
 ## 4. Minimum Wall Thickness & Powder Drainage
-- **Center piece & V-splitter (SLM Ti-6Al-4V):** **`> 1.20 mm` everywhere** (`≥ 1.24 mm` sleeve, `≥ 1.80 mm` center funnel).
-- **Bar end (SLS PA12):** `≥ 1.30 mm` internal bolt pillars, `≥ 1.45 mm` curved channel casings, continuous hollow central bore from `X = -5 mm` dome out `X = -94 mm` rear (**zero trapped powder**).
-- **Drill jigs:** `≥ 0.80 mm` for JLC3DP SLM 316L; zero-support upright print (`Z = 0`) for Bambu X1C FDM (ASA/PETG).
+- **Center pieces & V-splitter (SLM Ti-6Al-4V):** **`> 1.20 mm` everywhere** (`≥ 1.24 mm` sleeve, `≥ 1.265 mm` under O-ring groove, `≥ 1.80 mm` center funnel).
+- **Bar end (SLS PA12):** `≥ 1.30 mm` internal bolt pillars, `≥ 1.45 mm` curved channel casings, `1.50 mm` wall under O-ring groove, continuous hollow central bore from `X = -5 mm` dome out through the open `±Y` crescent windows around the `X = -90..-96 mm` tubular `180°` U-turn arch (**zero trapped powder**).
+- **Drill jigs:** `≥ 0.80 mm` for JLC3DP SLM 316L; zero-support upright print (`Z = 0`) for home FDM (ASA/PETG).

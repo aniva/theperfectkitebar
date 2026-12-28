@@ -23,6 +23,7 @@ A dovetail undercut locks the elastomeric O-ring mechanically inside the groove 
 - **Primary O-ring (In Stock — 120 pcs):** **`16.0 × 2.0 mm`** black NBR (`ID 16 / OD 20 / CS 2.0 mm`, workshop `item_id: 199`) — **`5.8%` ID stretch** on `Ø 16.93 mm` groove floor (`CS_eff ≈ 1.94 mm`), seats snugly with zero roll.
 - **Secondary In-Stock Option (50 pcs):** **`17.0 × 2.0 mm`** black NBR (`ID 17 / OD 21 / CS 2.0 mm`, `item_id: 285`) — `0%` stretch on floor (relies on dovetail undercut for retention).
 - *Not recommended from stock:* `15 × 2.0 mm` (`~13%` over-stretch, exceeds `5–8%` static guideline) and `19 × 2.0 mm` (`OD 23 mm`, too loose on `Ø 16.93 mm` floor).
+- **Why SLM Titanium stays at `R = 8.465 mm` (do not round up to `8.50 mm`):** Rounding the rigid titanium floor up to `8.50 mm` (`H = 1.500 mm`, `25%` nominal squeeze) sits directly on the tightest handbook ceiling with zero margin for unmachined SLM overhang surface roughness (`+0.03–0.05 mm`) or tight carbon tube IDs (`19.95 mm`), risking O-ring pinching/shaving on the cut carbon lip during insertion. `R = 8.465 mm` (`H = 1.535 mm`, `~21%` stretched squeeze) keeps rigid metal parts safely centered in the `1.50–1.60 mm` gland window (while compliant SLS PA12 nylon tolerates `R = 8.500 mm` to preserve its `1.50 mm` inner wall).
 
 ### `oringhandbook.com` Static Radial Piston Gland Validation (`CS = 2.0 mm`, Bore `ID 20.00 mm`)
 Reference: **[O-Ring Handbook — Groove Charts](https://oringhandbook.com/groove-charts/)** (Static Radial Piston Gland):
@@ -44,8 +45,8 @@ Reference: **[O-Ring Handbook — Groove Charts](https://oringhandbook.com/groov
 | Part | Sleeve Tip (`X`) | Groove Center (`X`) | Mouth Span (`X`) | Floor Span (`X`) | Tip Lead-In Chamfer |
 | :--- | :---: | :---: | :---: | :---: | :---: |
 | **Bar End (v3)** | `-100.00 mm` | **`-96.80 mm`** (`3.20 mm` from tip) | `-98.05 .. -95.55 mm` | `-98.55 .. -95.05 mm` | `0.70 mm × 45°` |
-| **Bar Center Piece (v3, `±X`)** | `±75.00 mm` | **`±71.80 mm`** (`3.20 mm` from tip) | `±73.05 .. ±70.55 mm` | `±73.55 .. ±70.05 mm` | `0.70 mm × 45°` |
-| **Bar Center Piece (v4 Split, `±X`)** | `±77.50 mm` | **`±74.30 mm`** (`3.20 mm` from tip) | `±75.55 .. ±73.05 mm` | `±76.05 .. ±72.55 mm` | `0.70 mm × 45°` |
+| **Bar Center Piece (v3, `±X`)** | `±75.00 mm` | **`±71.80 mm`** (`3.20 mm` from tip) | `±73.05 .. ±70.55 mm` | `±73.55 .. ±70.05 mm` | `0.50 mm × 45°` |
+| **Bar Center Piece (v4 Split, `±X`)** | `±77.50 mm` | **`±74.30 mm`** (`3.20 mm` from tip) | `±75.55 .. ±73.05 mm` | `±76.05 .. ±72.55 mm` | `0.50 mm × 45°` |
 
 > **Rule:** Keep the groove centered **`3.20 mm`** inboard of the sleeve tip so the outer retention lip (`1.95 mm` axial land minus `0.70 mm` tip chamfer = `1.25 mm` full-diameter land) stays strong against axial O-ring shear during assembly.
 

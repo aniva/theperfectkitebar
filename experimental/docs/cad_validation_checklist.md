@@ -8,6 +8,7 @@ Use this checklist before exporting final `.step` files for manufacturing (JLC3D
 - [ ] **Single closed solid:** Confirm `body_count == 1` (or expected assembly count) and `closed == true`, `0` open shells, `0` faces missing outer bounds.
 - [ ] **Zero timeline errors/warnings:** Every feature in the timeline rebuilds cleanly with `error: null` and `warning: null`.
 - [ ] **Fresh-session STEP round-trip (`finalize_part`):** Re-open the exported `.step` in a fresh session and confirm exact volume agreement (`< 0.5%`), bounding-box agreement (`< 0.1 mm`), and identical closed-solid count.
+- [ ] **Clean backups & sync contracts:** Remove any `*.sc.bak` backup files before committing, and update the part `.md`, shared contracts (`docs/*.md`), `experimental/README.md`, `builder/manifest.json` (`+ HUB_LEN`), and `site/catalog.json` if any shared dimension or slug changed.
 
 ## 2. Topology Cleanliness, Feature Connections & Order of Operations
 - [ ] **Single-surface ownership (no competing overlapping surfaces):** Never let two features (e.g., a lofted horn belly and a revolved hub/nose cone) share the same nominal outer cylinder/cone. Give the primary revolve 100% ownership of the barrel and tuck secondary lofts cleanly inside (`≥ 0.5–1.0 mm`) so they meet along one clean closed intersection curve with zero zig-zag side patches or bottom patches.
@@ -50,8 +51,8 @@ Use this checklist before exporting final `.step` files for manufacturing (JLC3D
 - [ ] **Hole pattern & single-jig handedness (`inspect.holes`):**
   - Confirm `0.000°` normal deviation on every hole.
   - Verify exact axial pitch from the carbon tube cut end (`d = 14 / 28 / 42 mm`), `120°` angular spacing, and identical handedness across both center-piece sleeves (`180°` Z-rotational symmetry), bar ends, and drill jigs.
-- [ ] **Dovetail O-ring groove (`docs/oring_groove_spec.md`):** Confirm `2.50 mm` mouth / `3.50 mm` floor (`~19°–20°` dovetail), `1.45–1.50 mm` radial depth, `R = 0.32 mm` fillets on all 4 corners, centered `3.20 mm` from sleeve tip with `0.70 mm × 45°` tip lead-in chamfer and `≥ 1.25 mm` wall over internal bore.
-- [ ] **Unified fastener anatomy:** Confirm bore `Ø 2.20 mm`, CSK `Ø 3.80 mm × 90°`, nut seat depth (`r = +2.035 mm`), `3.70 mm` AF hex (2 flats parallel to `X`), `2.5°` outward draft, and `45°` outer hex chamfer match across all mating parts.
+- [ ] **Dovetail O-ring groove (`docs/oring_groove_spec.md`):** Confirm `2.50 mm` mouth / `3.50 mm` floor (`~19°–20°` dovetail), `1.45–1.50 mm` radial depth (`R = 8.465 mm` SLM Ti / `R = 8.500 mm` SLS PA12), `R = 0.32 mm` fillets on all 4 corners, centered `3.20 mm` from sleeve tip with `0.50–0.70 mm × 45°` tip lead-in chamfer and `≥ 1.25 mm` Ti / `≥ 1.50 mm` PA12 wall over internal bore.
+- [ ] **Unified `M2 × 20 mm` fastener anatomy (`docs/hole_geometry_spec.md`):** Confirm bore `Ø 2.20 mm` (`13.55–13.565 mm` straight), CSK `Ø 3.80 mm × 90°`, internal nut seat at **`r = -4.40 mm`** (`exact 3.00 mm` thread past nut), **`3.95 mm` AF hex at seat** (2 flats parallel to `X`) drafted outward at **`1.8°` per wall** (`→ 4.25 mm` AF at mouth), and **`0.80 mm × 45°` outer hex chamfer** match across center pieces and bar ends.
 
 ## 6. Visual Cross-Section Sign-Off
 - [ ] Inspect **`YZ`** slices through the hub center (`X = 0`) and through each bolt-hole plane.
