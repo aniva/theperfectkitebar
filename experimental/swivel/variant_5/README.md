@@ -9,7 +9,7 @@
 | Part | Qty | Process / Material | Manufacturing Files | Editable Source | Volume / Est. Mass |
 | :--- | :---: | :--- | :--- | :--- | :--- |
 | **V5 Ti Swivel Shaft** | **1×** | SLM Titanium `TC4` (`Ti-6Al-4V`) | [`swivel-shaft_v5_17x3x9_slm.step`](swivel-shaft_v5_17x3x9_slm.step) \| [`.stl`](swivel-shaft_v5_17x3x9_slm.stl) | [`swivel-shaft_v5_17x3x9_slm.sc`](swivel-shaft_v5_17x3x9_slm.sc) | `3,462.63 mm³` (`~15.3 g` Ti) |
-| **V5 Split Half-Ring** | **2×** | MJF `PA11-HP` Nylon *(identical halves, rotated `180°`)* | [`swivel-halfring_v5_mjf.step`](swivel-halfring_v5_mjf.step) \| [`.stl`](swivel-halfring_v5_mjf.stl) | [`swivel-halfring_v5_mjf.sc`](swivel-halfring_v5_mjf.sc) | `2,508.30 mm³` (`~2.55 g` ea) |
+| **V5 Split Half-Ring** | **2×** | MJF `PA11-HP` Nylon *(identical halves, rotated `180°`)* | [`swivel-halfring_v5_mjf.step`](swivel-halfring_v5_mjf.step) \| [`.stl`](swivel-halfring_v5_mjf.stl) | [`swivel-halfring_v5_mjf.sc`](swivel-halfring_v5_mjf.sc) | `2,477.90 mm³` (`~2.53 g` ea) |
 | **V5 Knurled Bell Cap** | **1×** | MJF `PA11-HP` Nylon | [`swivel-bellcap_v5_mjf.step`](swivel-bellcap_v5_mjf.step) \| [`.stl`](swivel-bellcap_v5_mjf.stl) | [`swivel-bellcap_v5_mjf.sc`](swivel-bellcap_v5_mjf.sc) | `10,731.60 mm³` (`~10.9 g`) |
 
 ### Unchanged Mating Parts & Hardware (BOM)
