@@ -48,6 +48,7 @@ Inspect **every rendered view** (top, bottom, front, back, underside, 3/4) for a
 - **Structural root fillets:** `R ≥ 0.8–1.2 mm` (or `≥ 0.80 mm × 45°` structural chamfers where tangent to OD) at every boss, knob, standoff, loop, pillar, and internal roof-to-wall junction.
 - **Line-contact fillets:** `R ≥ 0.70 mm` on rope bores; `R ≥ 0.85–1.25 mm` on loop/strap rims; smooth C1/C2 transitions with zero kinks or boolean nicks.
 - **Assembly lead-in chamfers:** Present on alignment pilots, sockets, cap inner skirt lip, and hex mouths.
+- **Knurls & surface textures match body geometry:** Whenever a knurled/textured body is resized or extended (e.g., raising a bell cap), verify all knurl flutes/grooves extend proportionally to match the full straight cylindrical/surface span of the body with symmetric top & bottom margins.
 - **Zero accidental sharp corners:** Flag any unfilleted boolean cutout edge, sliver, or nick (only intentional mating edges like the `90°` heat-shrink shoulder step or flat bolt-seat faces may remain crisp).
 
 ### 5. Orientation & Cross-Part Alignment Check
