@@ -11,10 +11,10 @@ A sleek, snag-free, **symmetric rounded-pebble** active bar stopper for **4 mm t
 
 | File | Description |
 | :--- | :--- |
-| [`bar-stopper-body_spring-cordlock_mjf.step`](bar-stopper-body_spring-cordlock_mjf.step) / [`.stl`](bar-stopper-body_spring-cordlock_mjf.stl) / [`.sc`](bar-stopper-body_spring-cordlock_mjf.sc) | **Part 1 — Symmetric Rounded-Pebble Shell** (`22.0 × 15.6 × 23.0 mm`, `4,896 mm³`, `~5.0 g` PA11) |
+| [`bar-stopper-body_spring-cordlock_mjf.step`](bar-stopper-body_spring-cordlock_mjf.step) / [`.stl`](bar-stopper-body_spring-cordlock_mjf.stl) / [`.sc`](bar-stopper-body_spring-cordlock_mjf.sc) | **Part 1 — Symmetric Rounded-Pebble Shell** (`24.4 × 17.2 × 24.0 mm`, `6,793 mm³`, `~7.0 g` PA11) |
 | [`bar-stopper-plunger_spring-cordlock_mjf.step`](bar-stopper-plunger_spring-cordlock_mjf.step) / [`.stl`](bar-stopper-plunger_spring-cordlock_mjf.stl) / [`.sc`](bar-stopper-plunger_spring-cordlock_mjf.sc) | **Part 2 — Straight Sliding Inner Lock** (`15.5 × 9.45 × 11.4 mm` incl. centering pin, `1,139 mm³`, `~1.2 g` PA11) |
 
-**Total printed assembly mass:** `~6.2 g` (PA11) + `1×` `8 × 10 mm` stainless spring.
+**Total printed assembly mass:** `~8.2 g` (PA11) + `1×` `8 × 10 mm` stainless spring.
 
 ---
 
@@ -26,9 +26,9 @@ A sleek, snag-free, **symmetric rounded-pebble** active bar stopper for **4 mm t
 | **Buried Spring Pocket** | `Ø 8.50 mm` bore (`Y = +2.15..+10.15 mm`: **`8.00 mm`** locked → **`6.50 mm`** unlocked at `1.50 mm` stroke, `> 1.0 mm` clear of coil bind) |
 | **Dual Centering Pins + Rinse Port** | `Ø 5.20 mm` hollow centering pin on shell back + `Ø 5.20 mm` pin on plunger cup, with a straight-through **`Ø 2.50 mm`** saltwater/sand rinse port |
 | **Sheeting Bores** | `2× Ø 4.50 mm` at `X = ±4.00 mm` (Shell `Y = 0.00`, Lock `Y = -1.50` → `1.50 mm` pinch offset); `R = 0.85 mm` flared outer lips, `R = 0.70 mm` on plunger |
-| **Internal Safety-Line Bypass Channel** | Exits top & bottom at **`(X = +4.00, Y = +5.65 mm)`** (`Ø 3.80 mm` bore, exact **`1.50 mm`** wall behind right sheeting bore — dead-aligned with V5 swivel cap), smoothly bends internally around the buried `Ø 8.50 mm` spring bore to `(+7.40, +8.20 mm)` across `Z = ±5.4 mm` (`R = 0.65 mm` flared rims, `≥ 1.35 mm` walls everywhere) |
+| **Internal Safety-Line Bypass Channel** | **Continuous smooth C2 lofted `Ø 5.00 mm` bore** (passes `2.5 mm` safety line + front-line **loop-to-loop connection** freely with zero kinks); enters/exits at **`(X = +4.00, Y = +6.25 mm)`** (exact **`1.50 mm`** wall behind right sheeting bore — dead-aligned with V5 swivel cap) and smoothly curves around the buried `Ø 8.50 mm` spring bore to `(+8.20, +9.20 mm)` (`R = 0.65 mm` flared rims, `≥ 1.23 mm` walls everywhere) |
 | **Plunger Fit** | Straight `0°` slide, `0.30 mm` slip clearance per side, `1.50 mm` proud rounded thumb pad (presses dead flush to align bores), `1.80 mm` max travel |
-| **Verification Audit** | `0` CAD errors · **`0` interferences** · `below_min: 0` (`1.20 mm` floor): **Shell min wall `1.350 mm`**, **Plunger min wall `1.503 mm`** |
+| **Verification Audit** | `0` CAD errors · **`0` interferences** · `below_min: 0` (`1.20 mm` floor): **Shell min wall `1.233 mm`**, **Plunger min wall `1.503 mm`** |
 
 ---
 
