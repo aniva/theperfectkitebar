@@ -324,9 +324,9 @@ export class CadInspector {
     const c = document.createElement('canvas');
     c.width = 64; c.height = 64;
     const ctx = c.getContext('2d');
-    ctx.fillStyle = '#e6c5a3'; // warm Shapr3D/SolidCraft copper-tan cut fill
+    ctx.fillStyle = '#93c5fd'; // crisp CAD blue section cut fill
     ctx.fillRect(0, 0, 64, 64);
-    ctx.strokeStyle = 'rgba(124, 45, 18, 0.34)';
+    ctx.strokeStyle = 'rgba(30, 64, 175, 0.38)';
     ctx.lineWidth = 3;
     ctx.beginPath();
     for (let i = -64; i <= 128; i += 16) {
