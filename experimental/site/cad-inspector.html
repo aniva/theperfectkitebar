@@ -275,17 +275,17 @@
     .sel-actions { display: flex; gap: 4px; }
     .sel-actions button { padding: 2px 6px; font-size: 11px; }
 
-    /* Screenshot Preview Modal (for non-HTTPS LAN right-click -> Copy Image) */
+    /* Screenshot Annotator Modal */
     #shotModal {
       position: fixed;
       inset: 0;
-      background: rgba(2, 6, 23, 0.78);
+      background: rgba(2, 6, 23, 0.80);
       backdrop-filter: blur(4px);
       display: none;
       align-items: center;
       justify-content: center;
       z-index: 999;
-      padding: 20px;
+      padding: 16px;
     }
     #shotModal.open { display: flex; }
     .shot-card {
@@ -293,8 +293,8 @@
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 12px;
-      max-width: min(92vw, 960px);
-      max-height: 90vh;
+      max-width: min(94vw, 1080px);
+      max-height: 92vh;
       display: flex;
       flex-direction: column;
       gap: 10px;
@@ -302,20 +302,65 @@
     }
     .shot-head {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      font-size: 12.5px;
+      gap: 8px;
+      font-size: 12px;
       color: #cbd5e1;
     }
-    #shotImg {
-      max-width: 100%;
-      max-height: 74vh;
-      object-fit: contain;
+    .shot-tools {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .swatch {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: 2px solid #475569;
+      padding: 0;
+      cursor: pointer;
+      transition: transform 0.1s, border-color 0.1s;
+    }
+    .swatch:hover { transform: scale(1.12); }
+    .swatch.active { border-color: #ffffff; transform: scale(1.16); box-shadow: 0 0 0 2px rgba(56,189,248,0.6); }
+    .shot-canvas-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
       border-radius: 6px;
       border: 1px solid var(--border);
       background: #f1f5f9;
-      cursor: context-menu;
+      user-select: none;
+    }
+    #shotImg {
+      display: block;
+      max-width: 100%;
+      max-height: 74vh;
+      width: auto;
+      height: auto;
+      cursor: crosshair;
+      touch-action: none;
+      -webkit-user-drag: none;
+    }
+    #shotCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      touch-action: none;
+    }
+    .shot-hint {
+      font-size: 11.5px;
+      color: #94a3b8;
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
     }
   </style>
 </head>
@@ -408,13 +453,45 @@
   <div id="shotModal">
     <div class="shot-card">
       <div class="shot-head">
-        <span><strong>Right-click image → Copy Image</strong> (HTTP LAN blocks auto-clipboard)</span>
-        <span style="display:flex;gap:6px;">
-          <button id="btnShotDownload" class="primary">Download PNG</button>
+        <div class="shot-tools">
+          <div class="btn-group" id="shotToolGroup">
+            <button data-stool="pen" class="active-orange">Pen</button>
+            <button data-stool="arrow">Arrow</button>
+            <button data-stool="circle">Circle</button>
+          </div>
+          <div class="divider"></div>
+          <div id="shotSwatches" style="display:flex;align-items:center;gap:5px;">
+            <button class="swatch active" data-scolor="#ef4444" style="background:#ef4444;" title="Red"></button>
+            <button class="swatch" data-scolor="#facc15" style="background:#facc15;" title="Yellow"></button>
+            <button class="swatch" data-scolor="#22c55e" style="background:#22c55e;" title="Green"></button>
+            <button class="swatch" data-scolor="#38bdf8" style="background:#38bdf8;" title="Cyan"></button>
+            <button class="swatch" data-scolor="#111827" style="background:#111827;" title="Black"></button>
+            <button class="swatch" data-scolor="#ffffff" style="background:#ffffff;" title="White"></button>
+          </div>
+          <div class="divider"></div>
+          <div class="btn-group" id="shotSizeGroup">
+            <button data-ssize="3">S</button>
+            <button data-ssize="6" class="active">M</button>
+            <button data-ssize="11">L</button>
+          </div>
+          <div class="divider"></div>
+          <button id="btnShotUndo" title="Undo last stroke (Ctrl+Z)">Undo</button>
+          <button id="btnShotClear" class="danger">Clear</button>
+        </div>
+        <div style="display:flex;gap:6px;align-items:center;">
+          <button id="btnShotCopy" class="primary">Copy PNG</button>
+          <button id="btnShotDownload">Download PNG</button>
           <button id="btnShotClose">Close <kbd>Esc</kbd></button>
-        </span>
+        </div>
       </div>
-      <img id="shotImg" alt="CAD 3D Screenshot">
+      <div class="shot-canvas-wrap" id="shotStage">
+        <img id="shotImg" alt="CAD 3D Screenshot" draggable="false">
+        <canvas id="shotCanvas"></canvas>
+      </div>
+      <div class="shot-hint">
+        <span>Draw directly on the image, then click <strong>Copy PNG</strong> (HTTPS/localhost) or <strong>Right-click image → Copy Image</strong> (HTTP LAN).</span>
+        <span id="shotStatus" style="color:#38bdf8;"></span>
+      </div>
     </div>
   </div>
 
@@ -583,55 +660,198 @@
       inspector.setOrtho(on);
     });
 
-    // Screenshot 3D view: copies PNG directly to clipboard on HTTPS/localhost/whitelisted LAN;
-    // on plain HTTP LAN, opens an instant preview modal for 1-click Right-click -> Copy Image or Download PNG
+    // Screenshot 3D view + interactive annotation canvas (Pen / Arrow / Circle + Colors + Undo)
+    // Drawings are baked into <img id="shotImg"> on every stroke so Right-click -> Copy Image
+    // ALWAYS copies the annotated PNG in Chrome, Edge, Safari & Firefox!
     const btnScreenshot = document.getElementById('btnScreenshot');
     const shotModal = document.getElementById('shotModal');
     const shotImg = document.getElementById('shotImg');
-    let lastShotDataUrl = '';
-    let lastShotFile = 'cad-view.png';
+    const shotCanvas = document.getElementById('shotCanvas');
+    const shotCtx = shotCanvas.getContext('2d');
+    const shotStatus = document.getElementById('shotStatus');
+    const btnShotCopy = document.getElementById('btnShotCopy');
 
-    function closeShotModal() { shotModal.classList.remove('open'); }
+    let shotBaseCanvas = null;
+    let shotFileName = 'cad-view.png';
+    let shotTool = 'pen';     // 'pen' | 'arrow' | 'circle'
+    let shotColor = '#ef4444';
+    let shotSize = 6;
+    let shotStrokes = [];     // [{ tool, color, size, pts }]
+    let activeStroke = null;
+
+    function closeShotModal() {
+      shotModal.classList.remove('open');
+      activeStroke = null;
+    }
+
+    function drawArrow(ctx, x1, y1, x2, y2, size) {
+      const head = Math.max(14, size * 3.4);
+      const ang = Math.atan2(y2 - y1, x2 - x1);
+      ctx.beginPath();
+      ctx.moveTo(x1, y1);
+      ctx.lineTo(x2, y2);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(x2, y2);
+      ctx.lineTo(x2 - head * Math.cos(ang - 0.45), y2 - head * Math.sin(ang - 0.45));
+      ctx.moveTo(x2, y2);
+      ctx.lineTo(x2 - head * Math.cos(ang + 0.45), y2 - head * Math.sin(ang + 0.45));
+      ctx.stroke();
+    }
+
+    function renderStroke(ctx, s) {
+      if (!s || !s.pts.length) return;
+      ctx.save();
+      ctx.strokeStyle = s.color;
+      ctx.lineWidth = s.size;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      if (s.tool === 'pen') {
+        ctx.beginPath();
+        ctx.moveTo(s.pts[0].x, s.pts[0].y);
+        for (let i = 1; i < s.pts.length; i++) ctx.lineTo(s.pts[i].x, s.pts[i].y);
+        if (s.pts.length === 1) ctx.lineTo(s.pts[0].x + 0.1, s.pts[0].y + 0.1);
+        ctx.stroke();
+      } else if (s.tool === 'arrow' && s.pts.length >= 2) {
+        const a = s.pts[0], b = s.pts[s.pts.length - 1];
+        drawArrow(ctx, a.x, a.y, b.x, b.y, s.size);
+      } else if (s.tool === 'circle' && s.pts.length >= 2) {
+        const a = s.pts[0], b = s.pts[s.pts.length - 1];
+        const rx = Math.abs(b.x - a.x) / 2;
+        const ry = Math.abs(b.y - a.y) / 2;
+        const cx = (a.x + b.x) / 2;
+        const cy = (a.y + b.y) / 2;
+        ctx.beginPath();
+        ctx.ellipse(cx, cy, Math.max(1, rx), Math.max(1, ry), 0, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    function redrawShot(bakeToImg = false) {
+      if (!shotBaseCanvas) return;
+      shotCtx.clearRect(0, 0, shotCanvas.width, shotCanvas.height);
+      shotCtx.drawImage(shotBaseCanvas, 0, 0);
+      for (const s of shotStrokes) renderStroke(shotCtx, s);
+      if (activeStroke) renderStroke(shotCtx, activeStroke);
+      if (bakeToImg) {
+        shotImg.src = shotCanvas.toDataURL('image/png');
+        shotCanvas.style.visibility = 'hidden';
+      } else {
+        shotCanvas.style.visibility = 'visible';
+      }
+    }
+
+    function shotPointFromEvent(e) {
+      const rect = shotImg.getBoundingClientRect();
+      return {
+        x: ((e.clientX - rect.left) / rect.width) * shotCanvas.width,
+        y: ((e.clientY - rect.top) / rect.height) * shotCanvas.height,
+      };
+    }
+
+    shotImg.addEventListener('pointerdown', (e) => {
+      if (e.button !== 0) return; // keep right-click free for native "Copy Image" on <img>!
+      e.preventDefault();
+      shotImg.setPointerCapture(e.pointerId);
+      const pt = shotPointFromEvent(e);
+      const scale = shotCanvas.width / Math.max(1, shotImg.getBoundingClientRect().width);
+      activeStroke = { tool: shotTool, color: shotColor, size: Math.max(2, shotSize * scale * 0.75), pts: [pt] };
+      redrawShot(false);
+    });
+    shotImg.addEventListener('pointermove', (e) => {
+      if (!activeStroke) return;
+      const pt = shotPointFromEvent(e);
+      if (activeStroke.tool === 'pen') activeStroke.pts.push(pt);
+      else activeStroke.pts = [activeStroke.pts[0], pt];
+      redrawShot(false);
+    });
+    function finishStroke() {
+      if (!activeStroke) return;
+      shotStrokes.push(activeStroke);
+      activeStroke = null;
+      redrawShot(true);
+    }
+    shotImg.addEventListener('pointerup', finishStroke);
+    shotImg.addEventListener('pointercancel', finishStroke);
+
+    document.querySelectorAll('#shotToolGroup button').forEach(b => {
+      b.addEventListener('click', () => {
+        shotTool = b.dataset.stool;
+        document.querySelectorAll('#shotToolGroup button').forEach(x => x.classList.toggle('active-orange', x === b));
+      });
+    });
+    document.querySelectorAll('#shotSwatches .swatch').forEach(b => {
+      b.addEventListener('click', () => {
+        shotColor = b.dataset.scolor;
+        document.querySelectorAll('#shotSwatches .swatch').forEach(x => x.classList.toggle('active', x === b));
+      });
+    });
+    document.querySelectorAll('#shotSizeGroup button').forEach(b => {
+      b.addEventListener('click', () => {
+        shotSize = parseInt(b.dataset.ssize, 10) || 6;
+        document.querySelectorAll('#shotSizeGroup button').forEach(x => x.classList.toggle('active', x === b));
+      });
+    });
+    document.getElementById('btnShotUndo').addEventListener('click', () => {
+      shotStrokes.pop();
+      redrawShot(true);
+    });
+    document.getElementById('btnShotClear').addEventListener('click', () => {
+      shotStrokes = [];
+      redrawShot(true);
+    });
     document.getElementById('btnShotClose').addEventListener('click', closeShotModal);
     shotModal.addEventListener('click', (e) => { if (e.target === shotModal) closeShotModal(); });
+
     document.getElementById('btnShotDownload').addEventListener('click', () => {
-      if (!lastShotDataUrl) return;
+      if (!shotBaseCanvas) return;
       const a = document.createElement('a');
-      a.href = lastShotDataUrl;
-      a.download = lastShotFile;
+      a.href = shotImg.src || shotCanvas.toDataURL('image/png');
+      a.download = shotFileName;
       document.body.appendChild(a);
       a.click();
       a.remove();
+      shotStatus.textContent = 'Downloaded PNG!';
+      setTimeout(() => { shotStatus.textContent = ''; }, 1400);
     });
 
-    async function takeScreenshot() {
-      const outCanvas = inspector.captureScreenshotCanvas();
+    btnShotCopy.addEventListener('click', async () => {
+      if (!shotBaseCanvas) return;
       let copied = false;
-
       if (navigator.clipboard?.write && window.isSecureContext && window.ClipboardItem) {
         try {
           const blobPromise = new Promise((resolve, reject) => {
-            outCanvas.toBlob((b) => (b ? resolve(b) : reject(new Error('toBlob failed'))), 'image/png');
+            shotCanvas.toBlob((b) => (b ? resolve(b) : reject(new Error('toBlob failed'))), 'image/png');
           });
           await navigator.clipboard.write([new ClipboardItem({ 'image/png': blobPromise })]);
           copied = true;
         } catch {}
       }
-
       if (copied) {
-        const orig = btnScreenshot.innerHTML;
-        btnScreenshot.textContent = 'Copied PNG!';
-        setTimeout(() => { btnScreenshot.innerHTML = orig; }, 1200);
+        const orig = btnShotCopy.textContent;
+        btnShotCopy.textContent = 'Copied PNG!';
+        shotStatus.textContent = 'Copied to clipboard — ready to Ctrl+V!';
+        setTimeout(() => { btnShotCopy.textContent = orig; shotStatus.textContent = ''; }, 1500);
       } else {
-        lastShotDataUrl = outCanvas.toDataURL('image/png');
-        const base = (inspector.currentPath || 'cad-view').split('/').pop().replace(/\.[^.]+$/, '');
-        const stamp = new Date().toISOString().replace(/[:.]/g, '-').slice(0, 19);
-        lastShotFile = `${base}_${stamp}.png`;
-        shotImg.src = lastShotDataUrl;
-        shotModal.classList.add('open');
+        shotStatus.textContent = 'HTTP LAN blocks auto-copy — right-click the image → Copy Image!';
       }
+    });
+
+    function takeScreenshot() {
+      shotBaseCanvas = inspector.captureScreenshotCanvas();
+      shotCanvas.width = shotBaseCanvas.width;
+      shotCanvas.height = shotBaseCanvas.height;
+      shotStrokes = [];
+      activeStroke = null;
+      const base = (inspector.currentPath || 'cad-view').split('/').pop().replace(/\.[^.]+$/, '');
+      const stamp = new Date().toISOString().replace(/[:.]/g, '-').slice(0, 19);
+      shotFileName = `${base}_${stamp}.png`;
+      shotStatus.textContent = '';
+      redrawShot(true);
+      shotModal.classList.add('open');
     }
-    btnScreenshot.addEventListener('click', () => takeScreenshot().catch(err => alert(err.message)));
+    btnScreenshot.addEventListener('click', () => takeScreenshot());
 
     // Section plane UI
     function resetClipUI() {
@@ -754,6 +974,16 @@
     window.addEventListener('keydown', (e) => {
       if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA' || e.target.tagName === 'SELECT') return;
       const k = e.key.toLowerCase();
+      if (shotModal.classList.contains('open')) {
+        if ((e.ctrlKey || e.metaKey) && k === 'z') {
+          e.preventDefault();
+          shotStrokes.pop();
+          redrawShot(true);
+        } else if (k === 'escape') {
+          closeShotModal();
+        }
+        return;
+      }
       if (k === 'e') setModeUI('edge');
       else if (k === 's') setModeUI('face');
       else if (k === 'f') focusLatestOrFit();
@@ -762,10 +992,7 @@
       else if (k === 'x') btnXray.click();
       else if (k === 'o') btnOrtho.click();
       else if (k === 'p') btnScreenshot.click();
-      else if (k === 'escape') {
-        if (shotModal.classList.contains('open')) closeShotModal();
-        else inspector.setMode(inspector.mode);
-      }
+      else if (k === 'escape') inspector.setMode(inspector.mode);
     });
 
     // Populate dropdown (Experimental + catalog.json)
