@@ -275,30 +275,48 @@
     .sel-actions { display: flex; gap: 4px; }
     .sel-actions button { padding: 2px 6px; font-size: 11px; }
 
-    /* Prompt Output Footer */
-    .panel-footer {
-      border-top: 1px solid var(--border);
-      padding: 10px 12px;
-      background: var(--bg-bar);
+    /* Screenshot Preview Modal (for non-HTTPS LAN right-click -> Copy Image) */
+    #shotModal {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.78);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 999;
+      padding: 20px;
+    }
+    #shotModal.open { display: flex; }
+    .shot-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      max-width: min(92vw, 960px);
+      max-height: 90vh;
       display: flex;
       flex-direction: column;
-      gap: 8px;
-      flex-shrink: 0;
+      gap: 10px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.55);
     }
-    #promptPreview {
-      width: 100%;
-      height: 104px;
-      background: #020617;
-      color: #93c5fd;
-      border: 1px solid var(--border);
+    .shot-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12.5px;
+      color: #cbd5e1;
+    }
+    #shotImg {
+      max-width: 100%;
+      max-height: 74vh;
+      object-fit: contain;
       border-radius: 6px;
-      padding: 7px 8px;
-      font-family: ui-monospace, monospace;
-      font-size: 11px;
-      resize: none;
+      border: 1px solid var(--border);
+      background: #f1f5f9;
+      cursor: context-menu;
     }
-    .footer-btns { display: flex; gap: 6px; }
-    .footer-btns button { flex: 1; justify-content: center; padding: 7px 10px; font-size: 12.5px; }
   </style>
 </head>
 <body>
@@ -323,6 +341,9 @@
       <button id="btnEdges" class="active">Edges</button>
       <button id="btnXray">X-Ray <kbd>X</kbd></button>
       <button id="btnOrtho">Ortho <kbd>O</kbd></button>
+    </div>
+    <div style="margin-left:auto;display:flex;gap:6px;">
+      <button id="btnScreenshot" title="Save PNG screenshot of the 3D view (including section & selection pins) (P)">Screenshot <kbd>P</kbd></button>
     </div>
   </header>
 
@@ -384,8 +405,21 @@
     </aside>
   </main>
 
+  <div id="shotModal">
+    <div class="shot-card">
+      <div class="shot-head">
+        <span><strong>Right-click image → Copy Image</strong> (HTTP LAN blocks auto-clipboard)</span>
+        <span style="display:flex;gap:6px;">
+          <button id="btnShotDownload" class="primary">Download PNG</button>
+          <button id="btnShotClose">Close <kbd>Esc</kbd></button>
+        </span>
+      </div>
+      <img id="shotImg" alt="CAD 3D Screenshot">
+    </div>
+  </div>
+
   <script type="module">
-    import { CadInspector } from './js/cad-inspector.js?v=7';
+    import { CadInspector } from './js/cad-inspector.js?v=9';
 
     const EXPERIMENTAL_PARTS = [
       { label: 'Bar End Body v3 Native (PA12)', path: 'experimental/bar_end/bar-end-body_22-20_3_holes_v3_native.step' },
@@ -549,6 +583,56 @@
       inspector.setOrtho(on);
     });
 
+    // Screenshot 3D view: copies PNG directly to clipboard on HTTPS/localhost/whitelisted LAN;
+    // on plain HTTP LAN, opens an instant preview modal for 1-click Right-click -> Copy Image or Download PNG
+    const btnScreenshot = document.getElementById('btnScreenshot');
+    const shotModal = document.getElementById('shotModal');
+    const shotImg = document.getElementById('shotImg');
+    let lastShotDataUrl = '';
+    let lastShotFile = 'cad-view.png';
+
+    function closeShotModal() { shotModal.classList.remove('open'); }
+    document.getElementById('btnShotClose').addEventListener('click', closeShotModal);
+    shotModal.addEventListener('click', (e) => { if (e.target === shotModal) closeShotModal(); });
+    document.getElementById('btnShotDownload').addEventListener('click', () => {
+      if (!lastShotDataUrl) return;
+      const a = document.createElement('a');
+      a.href = lastShotDataUrl;
+      a.download = lastShotFile;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+    });
+
+    async function takeScreenshot() {
+      const outCanvas = inspector.captureScreenshotCanvas();
+      let copied = false;
+
+      if (navigator.clipboard?.write && window.isSecureContext && window.ClipboardItem) {
+        try {
+          const blobPromise = new Promise((resolve, reject) => {
+            outCanvas.toBlob((b) => (b ? resolve(b) : reject(new Error('toBlob failed'))), 'image/png');
+          });
+          await navigator.clipboard.write([new ClipboardItem({ 'image/png': blobPromise })]);
+          copied = true;
+        } catch {}
+      }
+
+      if (copied) {
+        const orig = btnScreenshot.innerHTML;
+        btnScreenshot.textContent = 'Copied PNG!';
+        setTimeout(() => { btnScreenshot.innerHTML = orig; }, 1200);
+      } else {
+        lastShotDataUrl = outCanvas.toDataURL('image/png');
+        const base = (inspector.currentPath || 'cad-view').split('/').pop().replace(/\.[^.]+$/, '');
+        const stamp = new Date().toISOString().replace(/[:.]/g, '-').slice(0, 19);
+        lastShotFile = `${base}_${stamp}.png`;
+        shotImg.src = lastShotDataUrl;
+        shotModal.classList.add('open');
+      }
+    }
+    btnScreenshot.addEventListener('click', () => takeScreenshot().catch(err => alert(err.message)));
+
     // Section plane UI
     function resetClipUI() {
       document.querySelectorAll('[data-clip]').forEach(b => b.classList.toggle('active', b.dataset.clip === 'none'));
@@ -677,7 +761,11 @@
       else if (k === 'v') setModeUI('orbit');
       else if (k === 'x') btnXray.click();
       else if (k === 'o') btnOrtho.click();
-      else if (k === 'escape') inspector.setMode(inspector.mode);
+      else if (k === 'p') btnScreenshot.click();
+      else if (k === 'escape') {
+        if (shotModal.classList.contains('open')) closeShotModal();
+        else inspector.setMode(inspector.mode);
+      }
     });
 
     // Populate dropdown (Experimental + catalog.json)

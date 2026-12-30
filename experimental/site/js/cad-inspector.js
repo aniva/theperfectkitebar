@@ -1176,4 +1176,78 @@ export class CadInspector {
     }
     return lines.join('\n');
   }
+
+  captureScreenshotCanvas() {
+    // Render immediately so WebGL buffer is fresh without needing preserveDrawingBuffer
+    this.renderer.render(this.scene, this.camera);
+    const glCanvas = this.renderer.domElement;
+    const out = document.createElement('canvas');
+    out.width = glCanvas.width;
+    out.height = glCanvas.height;
+    const ctx = out.getContext('2d');
+    ctx.drawImage(glCanvas, 0, 0);
+
+    // Composite active selection pin badges (#1, #2, ...) at projected screen coordinates
+    const dpr = glCanvas.width / Math.max(1, this.wrapEl.clientWidth);
+    const v = new THREE.Vector3();
+    for (const s of this.selections) {
+      v.copy(s.anchor).project(this.camera);
+      if (v.z > 1) continue;
+      const sx = (v.x * 0.5 + 0.5) * out.width;
+      const sy = (-v.y * 0.5 + 0.5) * out.height;
+      const label = `#${s.id}`;
+      const color = s.type === 'EDGE' ? '#ea580c' : s.type === 'FACE' ? '#2563eb' : '#059669';
+      const fontSize = Math.round(11 * dpr);
+      ctx.font = `700 ${fontSize}px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif`;
+      const tw = ctx.measureText(label).width;
+      const bw = Math.max(24 * dpr, tw + 12 * dpr);
+      const bh = 22 * dpr;
+      const bx = sx - bw / 2;
+      const by = sy - bh / 2;
+      const r = bh / 2;
+
+      ctx.save();
+      ctx.beginPath();
+      ctx.roundRect(bx, by, bw, bh, r);
+      ctx.fillStyle = color;
+      ctx.fill();
+      ctx.lineWidth = 2 * dpr;
+      ctx.strokeStyle = '#ffffff';
+      ctx.stroke();
+      ctx.fillStyle = '#ffffff';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(label, sx, sy + 0.5 * dpr);
+      ctx.restore();
+    }
+
+    // Subtle footer caption with part name (and section plane if active)
+    const baseName = (this.currentPath || 'cad-view').split('/').pop();
+    const clipInfo = this.clipAxis !== 'none'
+      ? `  |  Section ${this.clipAxis.toUpperCase()} = ${fmt(this.clipValue, 1)} mm`
+      : '';
+    const caption = `${baseName}${clipInfo}`;
+    const cFont = Math.round(12 * dpr);
+    ctx.font = `600 ${cFont}px ui-monospace, SFMono-Regular, Menlo, monospace`;
+    const cw = ctx.measureText(caption).width;
+    const padX = 10 * dpr;
+    const padY = 6 * dpr;
+    const boxH = cFont + padY * 2;
+    const boxX = 12 * dpr;
+    const boxY = out.height - boxH - 12 * dpr;
+    ctx.fillStyle = 'rgba(15, 23, 42, 0.78)';
+    ctx.beginPath();
+    ctx.roundRect(boxX, boxY, cw + padX * 2, boxH, 6 * dpr);
+    ctx.fill();
+    ctx.fillStyle = '#e2e8f0';
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(caption, boxX + padX, boxY + boxH / 2);
+
+    return out;
+  }
+
+  captureScreenshotDataUrl() {
+    return this.captureScreenshotCanvas().toDataURL('image/png');
+  }
 }
