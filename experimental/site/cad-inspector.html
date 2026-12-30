@@ -310,10 +310,11 @@
       Open .step
       <input type="file" id="fileInput" accept=".step,.stp" hidden>
     </label>
+    <button id="btnReload" title="Reload current .step from disk (cache-busted)">Reload</button>
     <div class="divider"></div>
     <div class="btn-group" id="modeGroup">
       <button data-mode="edge" class="active-orange" title="Click B-rep edges to pick midpoint for fillets/chamfers">Edge <kbd>E</kbd></button>
-      <button data-mode="face" title="Click B-rep faces to pick point & normal">Face <kbd>F</kbd></button>
+      <button data-mode="face" title="Click B-rep faces to pick point & normal">Face <kbd>S</kbd></button>
       <button data-mode="measure" title="Click 2 points to measure distance in mm">Measure <kbd>M</kbd></button>
       <button data-mode="orbit" title="Orbit only (no picking)">Orbit <kbd>V</kbd></button>
     </div>
@@ -341,6 +342,7 @@
         <button data-view="bottom">Bottom</button>
         <button data-view="left">Left</button>
         <button data-view="right">Right</button>
+        <button id="btnFocusView" title="Focus camera on latest selection or fit part">Focus <kbd>F</kbd></button>
       </div>
 
       <div class="hover-hud" id="hoverHud">
@@ -377,7 +379,7 @@
 
       <div class="sel-list" id="selList">
         <div class="empty-state">
-          Click any <strong>Edge</strong> (<kbd>E</kbd>), <strong>Face</strong> (<kbd>F</kbd>), or 2-point <strong>Measure</strong> (<kbd>M</kbd>) on the 3D part.<br><br>
+          Click any <strong>Edge</strong> (<kbd>E</kbd>), <strong>Face</strong> (<kbd>S</kbd>), or 2-point <strong>Measure</strong> (<kbd>M</kbd>) on the 3D part.<br>Hold <kbd>Shift</kbd> + Click to multi-select (or toggle off).<br><br>
           Use the <strong>Section</strong> slider to slice open internal channels &amp; pockets.<br><br>
           Add a note to each item, then click <strong>Copy Prompt for AI</strong>.
         </div>
@@ -394,7 +396,7 @@
   </main>
 
   <script type="module">
-    import { CadInspector } from './js/cad-inspector.js?v=5';
+    import { CadInspector } from './js/cad-inspector.js?v=7';
 
     const EXPERIMENTAL_PARTS = [
       { label: 'Bar End Body v3 Native (PA12)', path: 'experimental/bar_end/bar-end-body_22-20_3_holes_v3_native.step' },
@@ -460,7 +462,7 @@
       if (!sels.length) {
         selList.innerHTML = `
           <div class="empty-state">
-            Click any <strong>Edge</strong> (<kbd>E</kbd>), <strong>Face</strong> (<kbd>F</kbd>), or 2-point <strong>Measure</strong> (<kbd>M</kbd>) on the 3D part.<br><br>
+            Click any <strong>Edge</strong> (<kbd>E</kbd>), <strong>Face</strong> (<kbd>S</kbd>), or 2-point <strong>Measure</strong> (<kbd>M</kbd>) on the 3D part.<br>Hold <kbd>Shift</kbd> + Click to multi-select (or toggle off).<br><br>
             Use the <strong>Section</strong> slider to slice open internal channels &amp; pockets.<br><br>
             Add a note to each item, then click <strong>Copy Prompt for AI</strong>.
           </div>`;
@@ -491,7 +493,7 @@
             </div>
             <div class="sel-actions">
               <button class="btn-copy-one" title="Copy this item">Copy</button>
-              <button class="btn-focus" title="Focus camera here">Zoom</button>
+              <button class="btn-focus" title="Focus camera on this selection (F)">Focus</button>
               <button class="btn-del danger" title="Remove">×</button>
             </div>
           </div>
@@ -532,9 +534,18 @@
     });
 
     // View & Display toggles
-    document.querySelectorAll('.view-bar button').forEach(b => {
+    document.querySelectorAll('.view-bar button[data-view]').forEach(b => {
       b.addEventListener('click', () => inspector.setView(b.dataset.view));
     });
+    function focusLatestOrFit() {
+      if (inspector.selections.length) {
+        const last = inspector.selections[inspector.selections.length - 1];
+        inspector.focusPoint(last.anchor);
+      } else {
+        inspector.setView('iso');
+      }
+    }
+    document.getElementById('btnFocusView').addEventListener('click', focusLatestOrFit);
     const btnEdges = document.getElementById('btnEdges');
     btnEdges.addEventListener('click', () => {
       const on = !btnEdges.classList.contains('active');
@@ -654,7 +665,8 @@
       if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA' || e.target.tagName === 'SELECT') return;
       const k = e.key.toLowerCase();
       if (k === 'e') setModeUI('edge');
-      else if (k === 'f') setModeUI('face');
+      else if (k === 's') setModeUI('face');
+      else if (k === 'f') focusLatestOrFit();
       else if (k === 'm') setModeUI('measure');
       else if (k === 'v') setModeUI('orbit');
       else if (k === 'x') btnXray.click();
@@ -711,6 +723,11 @@
 
     partSelect.addEventListener('change', () => {
       inspector.loadStepFromPath(partSelect.value).catch(err => alert(err.message));
+    });
+    document.getElementById('btnReload').addEventListener('click', () => {
+      const target = inspector.currentPath || partSelect.value;
+      if (!target || !target.includes('/')) return;
+      inspector.loadStepFromPath(target, { preserveCamera: true }).catch(err => alert(err.message));
     });
 
     initCatalog().catch(err => {

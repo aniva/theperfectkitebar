@@ -442,14 +442,15 @@ export class CadInspector {
     return this.occtPromise;
   }
 
-  async loadStepFromPath(relPath) {
+  async loadStepFromPath(relPath, opts = {}) {
     const seq = ++this.loadSeq;
     this.cb.onStatus?.(`Loading ${relPath.split('/').pop()}…`, false);
-    const resp = await fetch(REPO_ROOT_REL + relPath);
+    const sep = relPath.includes('?') ? '&' : '?';
+    const resp = await fetch(`${REPO_ROOT_REL}${relPath}${sep}t=${Date.now()}`, { cache: 'no-store' });
     if (!resp.ok) throw new Error(`HTTP ${resp.status} for ${relPath}`);
     const bytes = new Uint8Array(await resp.arrayBuffer());
     if (seq !== this.loadSeq) return;
-    await this._loadStepBytes(bytes, relPath, seq);
+    await this._loadStepBytes(bytes, relPath, seq, opts);
   }
 
   async loadStepFromFile(file) {
@@ -457,10 +458,10 @@ export class CadInspector {
     this.cb.onStatus?.(`Loading ${file.name}…`, false);
     const bytes = new Uint8Array(await file.arrayBuffer());
     if (seq !== this.loadSeq) return;
-    await this._loadStepBytes(bytes, file.name, seq);
+    await this._loadStepBytes(bytes, file.name, seq, {});
   }
 
-  async _loadStepBytes(bytes, labelPath, seq) {
+  async _loadStepBytes(bytes, labelPath, seq, opts = {}) {
     const occt = await this._ensureOcct();
     if (seq !== this.loadSeq) return;
 
@@ -578,8 +579,12 @@ export class CadInspector {
     const sz = this.partBBox.getSize(new THREE.Vector3());
     this.partRadius = Math.max(sz.length() * 0.5, 10);
 
-    this.setClipAxis('none');
-    this.setView('iso');
+    if (!opts.preserveCamera) {
+      this.setClipAxis('none');
+      this.setView('iso');
+    } else {
+      this._applyClipPlane();
+    }
     this.cb.onStatus?.('', true);
     this.cb.onModelLoaded?.({
       path: labelPath,
@@ -995,13 +1000,20 @@ export class CadInspector {
 
   _onClick(e) {
     if (!this.meshes.length || this.mode === 'orbit') return;
+    const multi = e.shiftKey;
 
     if (this.mode === 'edge') {
       const pick = this._pickEdge(e);
-      if (!pick) return;
-      // Avoid duplicate edge selection
+      if (!pick) {
+        if (!multi) this.clearSelections();
+        return;
+      }
       const existing = this.selections.find(s => s.type === 'EDGE' && s.uid === pick.edgeInfo.uid);
-      if (existing) { this.cb.onFocusItem?.(existing.id); return; }
+      if (existing) {
+        if (multi) { this.removeSelection(existing.id); return; }
+        if (this.selections.length === 1) { this.cb.onFocusItem?.(existing.id); return; }
+      }
+      if (!multi) this.clearSelections();
 
       const id = this.nextSelId++;
       const r = Math.max(this.partRadius * 0.0048, 0.16);
@@ -1029,9 +1041,16 @@ export class CadInspector {
       this.cb.onSelectionsChange?.(this.selections);
     } else if (this.mode === 'face') {
       const pick = this._pickFace(e);
-      if (!pick) return;
+      if (!pick) {
+        if (!multi) this.clearSelections();
+        return;
+      }
       const existing = this.selections.find(s => s.type === 'FACE' && s.uid === pick.faceInfo.uid);
-      if (existing) { this.cb.onFocusItem?.(existing.id); return; }
+      if (existing) {
+        if (multi) { this.removeSelection(existing.id); return; }
+        if (this.selections.length === 1) { this.cb.onFocusItem?.(existing.id); return; }
+      }
+      if (!multi) this.clearSelections();
 
       const id = this.nextSelId++;
       const hl = this._buildFaceHighlight(pick.mesh, pick.faceInfo, 0xf97316, 0.50);
@@ -1059,6 +1078,7 @@ export class CadInspector {
       const pick = this._pickFace(e);
       if (!pick) return;
       if (!this.measureStart) {
+        if (!multi) this.clearSelections();
         this.measureStart = pick.point.clone();
         const r = Math.max(this.partRadius * 0.009, 0.35);
         this.measureTempMarker = new THREE.Mesh(
