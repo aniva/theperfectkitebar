@@ -324,9 +324,6 @@
       <button id="btnXray">X-Ray <kbd>X</kbd></button>
       <button id="btnOrtho">Ortho <kbd>O</kbd></button>
     </div>
-    <div style="margin-left:auto;display:flex;gap:6px;">
-      <button id="btnCopyTop" class="primary">Copy for AI (<span id="topSelCount">0</span>)</button>
-    </div>
   </header>
 
   <main>
@@ -381,15 +378,7 @@
         <div class="empty-state">
           Click any <strong>Edge</strong> (<kbd>E</kbd>), <strong>Face</strong> (<kbd>S</kbd>), or 2-point <strong>Measure</strong> (<kbd>M</kbd>) on the 3D part.<br>Hold <kbd>Shift</kbd> + Click to multi-select (or toggle off).<br><br>
           Use the <strong>Section</strong> slider to slice open internal channels &amp; pockets.<br><br>
-          Add a note to each item, then click <strong>Copy Prompt for AI</strong>.
-        </div>
-      </div>
-
-      <div class="panel-footer">
-        <textarea id="promptPreview" readonly></textarea>
-        <div class="footer-btns">
-          <button id="btnCopyPrompt" class="primary">Copy Prompt for AI</button>
-          <button id="btnClearAll" class="danger" style="flex:0 0 auto;">Clear</button>
+          Click <strong>Copy</strong> on any card (or <strong>Copy All</strong> above) to paste into chat.
         </div>
       </div>
     </aside>
@@ -415,7 +404,6 @@
     const partMeta = document.getElementById('partMeta');
     const selList = document.getElementById('selList');
     const selCount = document.getElementById('selCount');
-    const promptPreview = document.getElementById('promptPreview');
     const canvasWrap = document.getElementById('canvasWrap');
     const clipSlider = document.getElementById('clipSlider');
     const clipNum = document.getElementById('clipNum');
@@ -431,7 +419,6 @@
       onModelLoaded(info) {
         partMeta.textContent =
           `BBox ${fmt(info.size.x, 1)}×${fmt(info.size.y, 1)}×${fmt(info.size.z, 1)} mm | ${info.faceCount} faces · ${info.edgeCount} edges`;
-        promptPreview.value = inspector.buildAiPrompt();
         resetClipUI();
       },
       onHover(h) {
@@ -457,14 +444,12 @@
 
     function renderSelections(sels) {
       selCount.textContent = String(sels.length);
-      document.getElementById('topSelCount').textContent = String(sels.length);
-      promptPreview.value = inspector.buildAiPrompt();
       if (!sels.length) {
         selList.innerHTML = `
           <div class="empty-state">
             Click any <strong>Edge</strong> (<kbd>E</kbd>), <strong>Face</strong> (<kbd>S</kbd>), or 2-point <strong>Measure</strong> (<kbd>M</kbd>) on the 3D part.<br>Hold <kbd>Shift</kbd> + Click to multi-select (or toggle off).<br><br>
             Use the <strong>Section</strong> slider to slice open internal channels &amp; pockets.<br><br>
-            Add a note to each item, then click <strong>Copy Prompt for AI</strong>.
+            Click <strong>Copy</strong> on any card (or <strong>Copy All</strong> above) to paste into chat.
           </div>`;
         return;
       }
@@ -511,7 +496,6 @@
         const input = card.querySelector('.note-input');
         input.addEventListener('input', () => {
           inspector.setSelectionNote(s.id, input.value);
-          promptPreview.value = inspector.buildAiPrompt();
         });
         selList.appendChild(card);
       }
@@ -613,38 +597,60 @@
       btnOrtho.classList.add('active');
     });
 
-    // Copy & Clear (works on both HTTP LAN and HTTPS)
-    async function copyTextWithFeedback(txt, btnEl) {
+    // Copy & Clear (works on Windows/macOS/Linux over HTTP LAN, HTTPS, localhost, and iframes)
+    function legacyCopy(txt) {
+      const ta = document.createElement('textarea');
+      ta.value = txt;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '0';
+      ta.style.left = '0';
+      ta.style.width = '2em';
+      ta.style.height = '2em';
+      ta.style.padding = '0';
+      ta.style.border = 'none';
+      ta.style.outline = 'none';
+      ta.style.boxShadow = 'none';
+      ta.style.background = 'transparent';
+      ta.style.opacity = '0.01';
+      ta.style.pointerEvents = 'none';
+      document.body.appendChild(ta);
+      ta.focus({ preventScroll: true });
+      ta.select();
+      ta.setSelectionRange(0, txt.length);
+      let ok = false;
       try {
-        if (navigator.clipboard && window.isSecureContext) {
-          await navigator.clipboard.writeText(txt);
-        } else {
-          const ta = document.createElement('textarea');
-          ta.value = txt;
-          ta.style.position = 'fixed';
-          ta.style.opacity = '0';
-          document.body.appendChild(ta);
-          ta.focus();
-          ta.select();
-          document.execCommand('copy');
-          ta.remove();
-        }
+        ok = document.execCommand('copy');
       } catch {
-        promptPreview.select();
-        document.execCommand('copy');
+        ok = false;
+      }
+      ta.remove();
+      return ok;
+    }
+
+    async function copyTextWithFeedback(txt, btnEl) {
+      let copied = false;
+      if (navigator.clipboard && window.isSecureContext) {
+        try {
+          await navigator.clipboard.writeText(txt);
+          copied = true;
+        } catch {
+          copied = legacyCopy(txt);
+        }
+      } else {
+        copied = legacyCopy(txt);
+      }
+
+      if (!copied) {
+        window.prompt('Browser blocked automatic copy — press Ctrl+C, Enter:', txt);
       }
       const orig = btnEl.innerHTML;
-      btnEl.textContent = 'Copied!';
+      btnEl.textContent = copied ? 'Copied!' : 'Press Ctrl+C';
       setTimeout(() => { btnEl.innerHTML = orig; }, 1100);
     }
 
-    const btnCopyPrompt = document.getElementById('btnCopyPrompt');
-    const btnCopyTop = document.getElementById('btnCopyTop');
     const btnCopyHeader = document.getElementById('btnCopyHeader');
-    btnCopyPrompt.addEventListener('click', () => copyTextWithFeedback(inspector.buildAiPrompt(), btnCopyPrompt));
-    btnCopyTop.addEventListener('click', () => copyTextWithFeedback(inspector.buildAiPrompt(), btnCopyTop));
     btnCopyHeader.addEventListener('click', () => copyTextWithFeedback(inspector.buildAiPrompt(), btnCopyHeader));
-    document.getElementById('btnClearAll').addEventListener('click', () => inspector.clearSelections());
     document.getElementById('btnClearHeader').addEventListener('click', () => inspector.clearSelections());
 
     // Local file open + drag & drop
