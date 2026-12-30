@@ -19,16 +19,18 @@
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body { height: 100%; font-family: Inter, system-ui, -apple-system, sans-serif; background: var(--bg-bar); color: var(--text); overflow: hidden; }
+    body { display: flex; flex-direction: column; height: 100dvh; }
 
     /* Top CAD Toolbar */
     header {
-      height: 50px;
+      min-height: 48px;
       background: var(--bg-bar);
       border-bottom: 1px solid var(--border);
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
-      gap: 10px;
-      padding: 0 14px;
+      gap: 6px 8px;
+      padding: 6px 12px;
       flex-shrink: 0;
     }
     .brand { font-weight: 700; font-size: 14px; letter-spacing: 0.02em; color: #38bdf8; white-space: nowrap; }
@@ -79,7 +81,7 @@
 
     /* Main Workspace Split */
     main {
-      height: calc(100dvh - 50px);
+      flex: 1;
       min-height: 0;
       display: grid;
       grid-template-columns: minmax(0, 1fr) 380px;
