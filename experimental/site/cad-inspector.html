@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TPKB CAD Inspector — SolidCraft AI Edit Picker</title>
+  <style>
+    :root {
+      --bg-bar: #0f172a;
+      --bg-panel: #1e293b;
+      --bg-card: #0f172a;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #06b6d4;
+      --orange: #f97316;
+      --green: #10b981;
+      --danger: #ef4444;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; font-family: Inter, system-ui, -apple-system, sans-serif; background: var(--bg-bar); color: var(--text); overflow: hidden; }
+
+    /* Top CAD Toolbar */
+    header {
+      height: 50px;
+      background: var(--bg-bar);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 0 14px;
+      flex-shrink: 0;
+    }
+    .brand { font-weight: 700; font-size: 14px; letter-spacing: 0.02em; color: #38bdf8; white-space: nowrap; }
+    .divider { width: 1px; height: 24px; background: var(--border); }
+
+    select#partSelect {
+      background: var(--bg-panel);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 5px 10px;
+      font-size: 13px;
+      max-width: 340px;
+      cursor: pointer;
+    }
+    .btn-group { display: flex; gap: 4px; align-items: center; }
+    button, label.btn {
+      background: var(--bg-panel);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+      transition: background 0.12s, border-color 0.12s;
+    }
+    button:hover, label.btn:hover { background: #334155; }
+    button.active { background: #0284c7; border-color: #38bdf8; color: #fff; }
+    button.active-orange { background: #ea580c; border-color: #fb923c; color: #fff; }
+    button.active-green { background: #059669; border-color: #34d399; color: #fff; }
+    button.primary { background: #2563eb; border-color: #60a5fa; color: #fff; }
+    button.primary:hover { background: #1d4ed8; }
+    button.danger { color: #fca5a5; border-color: #7f1d1d; }
+    button.danger:hover { background: #7f1d1d; color: #fff; }
+    kbd {
+      font-family: ui-monospace, monospace;
+      font-size: 10px;
+      padding: 1px 4px;
+      border-radius: 3px;
+      background: rgba(255,255,255,0.12);
+      color: #cbd5e1;
+    }
+
+    /* Main Workspace Split */
+    main {
+      height: calc(100dvh - 50px);
+      min-height: 0;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 380px;
+    }
+    @media (max-width: 900px) {
+      main {
+        grid-template-columns: 1fr;
+        grid-template-rows: 52% 48%;
+      }
+      aside { border-left: none; border-top: 1px solid var(--border); }
+    }
+
+    /* 3D Viewport */
+    .viewport-wrap {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      background: #f1f5f9;
+      overflow: hidden;
+    }
+    #canvasWrap { width: 100%; height: 100%; cursor: crosshair; }
+    #canvasWrap.mode-orbit { cursor: grab; }
+    #pinLayer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .pin-badge {
+      position: absolute;
+      top: 0; left: 0;
+      min-width: 24px;
+      height: 22px;
+      padding: 0 6px;
+      border-radius: 11px;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid #fff;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.35);
+      user-select: none;
+    }
+
+    /* Floating View Bar (Top-Left of Viewport) */
+    .view-bar {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      background: rgba(15, 23, 42, 0.86);
+      backdrop-filter: blur(6px);
+      padding: 5px;
+      border-radius: 8px;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+    }
+    .view-bar button { padding: 4px 8px; font-size: 11px; background: rgba(30,41,59,0.9); }
+
+    /* Section Plane Bar (Bottom-Right of Viewport) */
+    .section-bar {
+      position: absolute;
+      bottom: 12px;
+      right: 12px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(15, 23, 42, 0.88);
+      backdrop-filter: blur(6px);
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      font-size: 12px;
+    }
+    .section-bar input[type="range"] { width: 140px; accent-color: #38bdf8; }
+    .section-val { font-family: ui-monospace, monospace; font-size: 11px; color: #38bdf8; min-width: 72px; text-align: right; }
+
+    /* Hover Live HUD (Bottom-Left of Viewport) */
+    .hover-hud {
+      position: absolute;
+      bottom: 12px;
+      left: 12px;
+      background: rgba(15, 23, 42, 0.90);
+      backdrop-filter: blur(6px);
+      padding: 7px 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      font-family: ui-monospace, SFMono-Regular, monospace;
+      font-size: 12px;
+      color: #e2e8f0;
+      pointer-events: none;
+      max-width: 560px;
+    }
+    .hover-hud .tag { color: #38bdf8; font-weight: 700; margin-right: 6px; }
+    .hover-hud .sub { color: #94a3b8; font-size: 11px; margin-left: 8px; }
+
+    /* Loading Overlay */
+    #statusOverlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 600;
+      color: #fff;
+      z-index: 30;
+    }
+    #statusOverlay.hidden { display: none; }
+
+    /* Right Inspector Sidebar */
+    aside {
+      background: var(--bg-panel);
+      border-left: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      min-height: 0;
+      overflow: hidden;
+    }
+    .panel-header {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .panel-header h2 { font-size: 14px; font-weight: 700; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .meta-line { font-family: ui-monospace, monospace; font-size: 11px; color: var(--muted); }
+
+    .sel-list {
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow-y: auto;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .empty-state {
+      color: var(--muted);
+      font-size: 12.5px;
+      line-height: 1.55;
+      padding: 18px 12px;
+      text-align: center;
+      border: 1px dashed var(--border);
+      border-radius: 8px;
+    }
+    .sel-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .sel-card.flash { border-color: #38bdf8; box-shadow: 0 0 0 2px rgba(56,189,248,0.35); }
+    .sel-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .sel-title { display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; }
+    .badge {
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #fff;
+    }
+    .badge-edge { background: #ea580c; }
+    .badge-face { background: #d97706; }
+    .badge-measure { background: #059669; }
+    .sel-coords {
+      font-family: ui-monospace, monospace;
+      font-size: 11px;
+      color: #cbd5e1;
+      line-height: 1.4;
+      word-break: break-word;
+    }
+    .sel-card input.note-input {
+      width: 100%;
+      background: #1e293b;
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 5px 8px;
+      color: #fff;
+      font-size: 12px;
+    }
+    .sel-card input.note-input:focus { outline: none; border-color: #38bdf8; }
+    .sel-actions { display: flex; gap: 4px; }
+    .sel-actions button { padding: 2px 6px; font-size: 11px; }
+
+    /* Prompt Output Footer */
+    .panel-footer {
+      border-top: 1px solid var(--border);
+      padding: 10px 12px;
+      background: var(--bg-bar);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    #promptPreview {
+      width: 100%;
+      height: 104px;
+      background: #020617;
+      color: #93c5fd;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 7px 8px;
+      font-family: ui-monospace, monospace;
+      font-size: 11px;
+      resize: none;
+    }
+    .footer-btns { display: flex; gap: 6px; }
+    .footer-btns button { flex: 1; justify-content: center; padding: 7px 10px; font-size: 12.5px; }
+  </style>
+</head>
+<body>
+  <header>
+    <span class="brand">CAD INSPECTOR</span>
+    <div class="divider"></div>
+    <select id="partSelect" title="Select STEP model"></select>
+    <label class="btn" title="Open local .step file">
+      Open .step
+      <input type="file" id="fileInput" accept=".step,.stp" hidden>
+    </label>
+    <div class="divider"></div>
+    <div class="btn-group" id="modeGroup">
+      <button data-mode="edge" class="active-orange" title="Click B-rep edges to pick midpoint for fillets/chamfers">Edge <kbd>E</kbd></button>
+      <button data-mode="face" title="Click B-rep faces to pick point & normal">Face <kbd>F</kbd></button>
+      <button data-mode="measure" title="Click 2 points to measure distance in mm">Measure <kbd>M</kbd></button>
+      <button data-mode="orbit" title="Orbit only (no picking)">Orbit <kbd>V</kbd></button>
+    </div>
+    <div class="divider"></div>
+    <div class="btn-group">
+      <button id="btnEdges" class="active">Edges</button>
+      <button id="btnXray">X-Ray <kbd>X</kbd></button>
+      <button id="btnOrtho">Ortho <kbd>O</kbd></button>
+    </div>
+    <div style="margin-left:auto;display:flex;gap:6px;">
+      <button id="btnCopyTop" class="primary">Copy for AI (<span id="topSelCount">0</span>)</button>
+    </div>
+  </header>
+
+  <main>
+    <div class="viewport-wrap" id="dropZone">
+      <div id="canvasWrap"></div>
+      <div id="pinLayer"></div>
+
+      <div class="view-bar">
+        <button data-view="iso">Iso</button>
+        <button data-view="front">Front</button>
+        <button data-view="back">Back</button>
+        <button data-view="top">Top</button>
+        <button data-view="bottom">Bottom</button>
+        <button data-view="left">Left</button>
+        <button data-view="right">Right</button>
+      </div>
+
+      <div class="hover-hud" id="hoverHud">
+        <span class="tag">READY</span>Hover any edge or face (raw SolidCraft world mm)
+      </div>
+
+      <div class="section-bar">
+        <span style="color:#94a3b8;font-weight:600;">Section:</span>
+        <button data-clip="none" class="active">Off</button>
+        <button data-clip="x" title="YZ plane moving along X">YZ (X)</button>
+        <button data-clip="y" title="XZ plane moving along Y">XZ (Y)</button>
+        <button data-clip="z" title="XY plane moving along Z">XY (Z)</button>
+        <button id="btnClipFlip" title="Flip kept half">Flip</button>
+        <button id="btnClipAlign" title="Snap Ortho camera perpendicular to cut face">Look Normal</button>
+        <input type="range" id="clipSlider" min="-100" max="100" step="0.1" value="0" disabled>
+        <input type="number" id="clipNum" step="0.5" value="0" disabled style="width:66px;background:#0f172a;color:#38bdf8;border:1px solid #334155;border-radius:4px;padding:3px 5px;font-family:ui-monospace,monospace;font-size:11.5px;text-align:right;">
+        <span style="color:#94a3b8;font-size:11px;">mm</span>
+      </div>
+
+      <div id="statusOverlay">Initializing CAD Inspector…</div>
+    </div>
+
+    <aside>
+      <div class="panel-header">
+        <h2>
+          <span>Selections (<span id="selCount" style="color:#38bdf8;">0</span>)</span>
+          <span style="display:flex;gap:5px;">
+            <button id="btnCopyHeader" class="primary" style="padding:3px 9px;font-size:11.5px;">Copy All</button>
+            <button id="btnClearHeader" class="danger" style="padding:3px 7px;font-size:11.5px;">Clear</button>
+          </span>
+        </h2>
+        <div class="meta-line" id="partMeta">No part loaded</div>
+      </div>
+
+      <div class="sel-list" id="selList">
+        <div class="empty-state">
+          Click any <strong>Edge</strong> (<kbd>E</kbd>), <strong>Face</strong> (<kbd>F</kbd>), or 2-point <strong>Measure</strong> (<kbd>M</kbd>) on the 3D part.<br><br>
+          Use the <strong>Section</strong> slider to slice open internal channels &amp; pockets.<br><br>
+          Add a note to each item, then click <strong>Copy Prompt for AI</strong>.
+        </div>
+      </div>
+
+      <div class="panel-footer">
+        <textarea id="promptPreview" readonly></textarea>
+        <div class="footer-btns">
+          <button id="btnCopyPrompt" class="primary">Copy Prompt for AI</button>
+          <button id="btnClearAll" class="danger" style="flex:0 0 auto;">Clear</button>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <script type="module">
+    import { CadInspector } from './js/cad-inspector.js?v=5';
+
+    const EXPERIMENTAL_PARTS = [
+      { label: 'Bar End Body v3 Native (PA12)', path: 'experimental/bar_end/bar-end-body_22-20_3_holes_v3_native.step' },
+      { label: 'Bar End Knob v3 Native (PA12)', path: 'experimental/bar_end/bar-end-knob_22-20_3_holes_v3_native.step' },
+      { label: 'Center Piece v3 — 40mm Non-Split (Ti)', path: 'experimental/bar_center_piece/bar-center-piece_22-20_3_holes_v3.step' },
+      { label: 'Center Piece v4 Split — 45mm (Ti)', path: 'experimental/bar_center_piece/bar-center-piece_22-20_3_holes_v4_split.step' },
+      { label: 'V5 Swivel Bell Cap (MJF)', path: 'experimental/swivel/variant_5/swivel-bellcap_v5_mjf.step' },
+      { label: 'V5 Swivel Half-Ring (MJF)', path: 'experimental/swivel/variant_5/swivel-halfring_v5_mjf.step' },
+      { label: 'Spring Cord-Lock Stopper Body (MJF)', path: 'experimental/bar_stopper/variant_spring_cordlock/bar-stopper-body_spring-cordlock_mjf.step' },
+      { label: 'Spring Cord-Lock Stopper Plunger (MJF)', path: 'experimental/bar_stopper/variant_spring_cordlock/bar-stopper-plunger_spring-cordlock_mjf.step' },
+    ];
+
+    const partSelect = document.getElementById('partSelect');
+    const statusOverlay = document.getElementById('statusOverlay');
+    const hoverHud = document.getElementById('hoverHud');
+    const partMeta = document.getElementById('partMeta');
+    const selList = document.getElementById('selList');
+    const selCount = document.getElementById('selCount');
+    const promptPreview = document.getElementById('promptPreview');
+    const canvasWrap = document.getElementById('canvasWrap');
+    const clipSlider = document.getElementById('clipSlider');
+    const clipNum = document.getElementById('clipNum');
+
+    const fmt = (n, d = 2) => (Math.abs(n) < 1e-6 ? 0 : n).toFixed(d);
+    const fmtPt = (p) => `[${fmt(p.x)}, ${fmt(p.y)}, ${fmt(p.z)}]`;
+
+    const inspector = new CadInspector(canvasWrap, document.getElementById('pinLayer'), {
+      onStatus(msg, hidden) {
+        statusOverlay.textContent = msg;
+        statusOverlay.classList.toggle('hidden', !!hidden);
+      },
+      onModelLoaded(info) {
+        partMeta.textContent =
+          `BBox ${fmt(info.size.x, 1)}×${fmt(info.size.y, 1)}×${fmt(info.size.z, 1)} mm | ${info.faceCount} faces · ${info.edgeCount} edges`;
+        promptPreview.value = inspector.buildAiPrompt();
+        resetClipUI();
+      },
+      onHover(h) {
+        if (!h) {
+          hoverHud.innerHTML = `<span class="tag">${inspector.mode.toUpperCase()}</span>Hover any geometry (exact SolidCraft world mm)`;
+          return;
+        }
+        hoverHud.innerHTML =
+          `<span class="tag">${h.type} ${h.uid}</span>${fmtPt(h.point)}<span class="sub">${h.extra || ''}</span>`;
+      },
+      onSelectionsChange(sels) {
+        renderSelections(sels);
+      },
+      onFocusItem(id) {
+        const card = selList.querySelector(`[data-id="${id}"]`);
+        if (card) {
+          card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          card.classList.add('flash');
+          setTimeout(() => card.classList.remove('flash'), 700);
+        }
+      },
+    });
+
+    function renderSelections(sels) {
+      selCount.textContent = String(sels.length);
+      document.getElementById('topSelCount').textContent = String(sels.length);
+      promptPreview.value = inspector.buildAiPrompt();
+      if (!sels.length) {
+        selList.innerHTML = `
+          <div class="empty-state">
+            Click any <strong>Edge</strong> (<kbd>E</kbd>), <strong>Face</strong> (<kbd>F</kbd>), or 2-point <strong>Measure</strong> (<kbd>M</kbd>) on the 3D part.<br><br>
+            Use the <strong>Section</strong> slider to slice open internal channels &amp; pockets.<br><br>
+            Add a note to each item, then click <strong>Copy Prompt for AI</strong>.
+          </div>`;
+        return;
+      }
+
+      selList.innerHTML = '';
+      for (const s of sels) {
+        const card = document.createElement('div');
+        card.className = 'sel-card';
+        card.dataset.id = String(s.id);
+
+        const badgeCls = s.type === 'EDGE' ? 'badge-edge' : s.type === 'FACE' ? 'badge-face' : 'badge-measure';
+        let coordText = '';
+        if (s.type === 'EDGE') {
+          coordText = `mid=${fmtPt(s.data.midpoint)} · len ${fmt(s.data.length)} mm · F${s.data.faceA}/F${s.data.faceB}`;
+        } else if (s.type === 'FACE') {
+          coordText = `pt=${fmtPt(s.data.point)} · n=${fmtPt(s.data.normal)} · ${fmt(s.data.area, 1)} mm²`;
+        } else {
+          coordText = `dist=${fmt(s.data.dist)} mm (dX=${fmt(s.data.dx)}, dY=${fmt(s.data.dy)}, dZ=${fmt(s.data.dz)})`;
+        }
+
+        card.innerHTML = `
+          <div class="sel-top">
+            <div class="sel-title">
+              <span class="badge ${badgeCls}">#${s.id} ${s.type}</span>
+              <span style="color:#94a3b8;font-family:ui-monospace,monospace;font-size:11px;">${s.uid}</span>
+            </div>
+            <div class="sel-actions">
+              <button class="btn-copy-one" title="Copy this item">Copy</button>
+              <button class="btn-focus" title="Focus camera here">Zoom</button>
+              <button class="btn-del danger" title="Remove">×</button>
+            </div>
+          </div>
+          <div class="sel-coords">${coordText}</div>
+          <input class="note-input" type="text" placeholder="Edit note (e.g. fillet R 0.8 mm, thicken wall)…" value="${(s.note || '').replace(/"/g, '&quot;')}">
+        `;
+
+        const btnCopyOne = card.querySelector('.btn-copy-one');
+        btnCopyOne.addEventListener('click', () => {
+          const single = `${inspector.currentPath} | #${s.id} [${s.type}] ${coordText}${s.note?.trim() ? ' — ' + s.note.trim() : ''}`;
+          copyTextWithFeedback(single, btnCopyOne);
+        });
+        card.querySelector('.btn-focus').addEventListener('click', () => inspector.focusPoint(s.anchor));
+        card.querySelector('.btn-del').addEventListener('click', () => inspector.removeSelection(s.id));
+        const input = card.querySelector('.note-input');
+        input.addEventListener('input', () => {
+          inspector.setSelectionNote(s.id, input.value);
+          promptPreview.value = inspector.buildAiPrompt();
+        });
+        selList.appendChild(card);
+      }
+      selList.scrollTop = selList.scrollHeight;
+    }
+
+    // Mode switching
+    function setModeUI(mode) {
+      inspector.setMode(mode);
+      canvasWrap.classList.toggle('mode-orbit', mode === 'orbit');
+      document.querySelectorAll('#modeGroup button').forEach(b => {
+        b.classList.remove('active', 'active-orange', 'active-green');
+        if (b.dataset.mode === mode) {
+          b.classList.add(mode === 'measure' ? 'active-green' : mode === 'orbit' ? 'active' : 'active-orange');
+        }
+      });
+    }
+    document.querySelectorAll('#modeGroup button').forEach(b => {
+      b.addEventListener('click', () => setModeUI(b.dataset.mode));
+    });
+
+    // View & Display toggles
+    document.querySelectorAll('.view-bar button').forEach(b => {
+      b.addEventListener('click', () => inspector.setView(b.dataset.view));
+    });
+    const btnEdges = document.getElementById('btnEdges');
+    btnEdges.addEventListener('click', () => {
+      const on = !btnEdges.classList.contains('active');
+      btnEdges.classList.toggle('active', on);
+      inspector.setEdgesVisible(on);
+    });
+    const btnXray = document.getElementById('btnXray');
+    btnXray.addEventListener('click', () => {
+      const on = !btnXray.classList.contains('active');
+      btnXray.classList.toggle('active', on);
+      inspector.setXray(on);
+    });
+    const btnOrtho = document.getElementById('btnOrtho');
+    btnOrtho.addEventListener('click', () => {
+      const on = !btnOrtho.classList.contains('active');
+      btnOrtho.classList.toggle('active', on);
+      inspector.setOrtho(on);
+    });
+
+    // Section plane UI
+    function resetClipUI() {
+      document.querySelectorAll('[data-clip]').forEach(b => b.classList.toggle('active', b.dataset.clip === 'none'));
+      clipSlider.disabled = true;
+      clipNum.disabled = true;
+      clipNum.value = '0.0';
+    }
+    document.querySelectorAll('[data-clip]').forEach(b => {
+      b.addEventListener('click', () => {
+        const axis = b.dataset.clip;
+        document.querySelectorAll('[data-clip]').forEach(x => x.classList.toggle('active', x === b));
+        const st = inspector.setClipAxis(axis);
+        if (axis === 'none') {
+          clipSlider.disabled = true;
+          clipNum.disabled = true;
+          clipNum.value = '0.0';
+        } else {
+          clipSlider.disabled = false;
+          clipNum.disabled = false;
+          clipSlider.min = st.min.toFixed(1);
+          clipSlider.max = st.max.toFixed(1);
+          clipSlider.value = st.value.toFixed(1);
+          clipNum.value = st.value.toFixed(1);
+        }
+      });
+    });
+    clipSlider.addEventListener('input', () => {
+      const v = parseFloat(clipSlider.value);
+      inspector.setClipValue(v);
+      clipNum.value = v.toFixed(1);
+    });
+    clipNum.addEventListener('input', () => {
+      const v = parseFloat(clipNum.value);
+      if (!Number.isFinite(v)) return;
+      inspector.setClipValue(v);
+      clipSlider.value = String(v);
+    });
+    const btnClipFlip = document.getElementById('btnClipFlip');
+    btnClipFlip.addEventListener('click', () => {
+      const flip = !btnClipFlip.classList.contains('active');
+      btnClipFlip.classList.toggle('active', flip);
+      inspector.setClipFlip(flip);
+    });
+    document.getElementById('btnClipAlign').addEventListener('click', () => {
+      inspector.alignToClipPlane();
+      btnOrtho.classList.add('active');
+    });
+
+    // Copy & Clear (works on both HTTP LAN and HTTPS)
+    async function copyTextWithFeedback(txt, btnEl) {
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(txt);
+        } else {
+          const ta = document.createElement('textarea');
+          ta.value = txt;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.focus();
+          ta.select();
+          document.execCommand('copy');
+          ta.remove();
+        }
+      } catch {
+        promptPreview.select();
+        document.execCommand('copy');
+      }
+      const orig = btnEl.innerHTML;
+      btnEl.textContent = 'Copied!';
+      setTimeout(() => { btnEl.innerHTML = orig; }, 1100);
+    }
+
+    const btnCopyPrompt = document.getElementById('btnCopyPrompt');
+    const btnCopyTop = document.getElementById('btnCopyTop');
+    const btnCopyHeader = document.getElementById('btnCopyHeader');
+    btnCopyPrompt.addEventListener('click', () => copyTextWithFeedback(inspector.buildAiPrompt(), btnCopyPrompt));
+    btnCopyTop.addEventListener('click', () => copyTextWithFeedback(inspector.buildAiPrompt(), btnCopyTop));
+    btnCopyHeader.addEventListener('click', () => copyTextWithFeedback(inspector.buildAiPrompt(), btnCopyHeader));
+    document.getElementById('btnClearAll').addEventListener('click', () => inspector.clearSelections());
+    document.getElementById('btnClearHeader').addEventListener('click', () => inspector.clearSelections());
+
+    // Local file open + drag & drop
+    document.getElementById('fileInput').addEventListener('change', (e) => {
+      const f = e.target.files?.[0];
+      if (f) inspector.loadStepFromFile(f).catch(err => alert(err.message));
+    });
+    const dropZone = document.getElementById('dropZone');
+    dropZone.addEventListener('dragover', (e) => { e.preventDefault(); });
+    dropZone.addEventListener('drop', (e) => {
+      e.preventDefault();
+      const f = e.dataTransfer?.files?.[0];
+      if (f && /\.st(e)?p$/i.test(f.name)) inspector.loadStepFromFile(f).catch(err => alert(err.message));
+    });
+
+    // Keyboard shortcuts (ignore when typing in note input)
+    window.addEventListener('keydown', (e) => {
+      if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA' || e.target.tagName === 'SELECT') return;
+      const k = e.key.toLowerCase();
+      if (k === 'e') setModeUI('edge');
+      else if (k === 'f') setModeUI('face');
+      else if (k === 'm') setModeUI('measure');
+      else if (k === 'v') setModeUI('orbit');
+      else if (k === 'x') btnXray.click();
+      else if (k === 'o') btnOrtho.click();
+      else if (k === 'escape') inspector.setMode(inspector.mode);
+    });
+
+    // Populate dropdown (Experimental + catalog.json)
+    async function initCatalog() {
+      const gExp = document.createElement('optgroup');
+      gExp.label = 'Experimental Native CAD';
+      for (const p of EXPERIMENTAL_PARTS) {
+        const opt = document.createElement('option');
+        opt.value = p.path;
+        opt.textContent = p.label;
+        gExp.appendChild(opt);
+      }
+      partSelect.appendChild(gExp);
+
+      try {
+        const cat = await (await fetch('./catalog.json')).json();
+        const gProd = document.createElement('optgroup');
+        gProd.label = 'Hardware Catalog';
+        for (const sub of cat.subsystems || []) {
+          for (const comp of sub.components || []) {
+            for (const v of comp.variants || []) {
+              for (const f of v.files || []) {
+                if (!/\.step$/i.test(f.path)) continue;
+                const opt = document.createElement('option');
+                opt.value = f.path;
+                opt.textContent = `${comp.name} — ${f.label}`;
+                gProd.appendChild(opt);
+              }
+            }
+          }
+        }
+        partSelect.appendChild(gProd);
+      } catch (e) {
+        console.warn('catalog.json load skipped:', e);
+      }
+
+      const params = new URLSearchParams(location.search);
+      const stepParam = params.get('step');
+      const initial = stepParam || EXPERIMENTAL_PARTS[0].path;
+      if (stepParam && ![...partSelect.options].some(o => o.value === stepParam)) {
+        const opt = document.createElement('option');
+        opt.value = stepParam;
+        opt.textContent = stepParam.split('/').pop();
+        partSelect.prepend(opt);
+      }
+      partSelect.value = initial;
+      await inspector.loadStepFromPath(initial);
+    }
+
+    partSelect.addEventListener('change', () => {
+      inspector.loadStepFromPath(partSelect.value).catch(err => alert(err.message));
+    });
+
+    initCatalog().catch(err => {
+      statusOverlay.textContent = `Load error: ${err.message}`;
+    });
+  </script>
+</body>
+</html>
