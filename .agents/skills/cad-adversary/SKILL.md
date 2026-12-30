@@ -45,9 +45,14 @@ Visually inspect **top, bottom, front, back, and underside** renders (plus cutaw
 
 ### 4. Fillet, Chamfer & Sharp-Corner Audit (`design_contracts.md` Section 5)
 Inspect **every rendered view** (top, bottom, front, back, underside, 3/4) for accidental sharp edges:
+- **SLS/MJF Internal Junction Fillets (Mandatory for Strength — NEVER Skip):** Every internal junction (roof-to-wall rings, standoff/boss/chute/rib roots, pocket corners) must be filleted to the maximum clean size that does not impede assembly:
+  - **`90°` internal angles:** ideal **`R = 1.0 mm`** (minimum `0.80 mm` if geometrically constrained).
+  - **Obtuse (`> 90°`, dull) internal angles:** ideal **`R = 2.0 mm`** (or max fitting).
+  - **Acute (`< 90°`, narrow) internal angles:** max fitting (even **`R = 0.20–0.50 mm`** is sufficient where space is tight and does not impede assembly).
+  - **Visual proof required:** Visually inspect underside/cutaway renders to confirm every internal junction actually shows a rounded fillet strip (not a silent kernel no-op or skipped edge!).
 - **Structural root fillets:** `R ≥ 0.8–1.2 mm` (or `≥ 0.80 mm × 45°` structural chamfers where tangent to OD) at every boss, knob, standoff, loop, pillar, and internal roof-to-wall junction.
 - **Line-contact fillets:** `R ≥ 0.70 mm` on rope bores; `R ≥ 0.85–1.25 mm` on loop/strap rims; smooth C1/C2 transitions with zero kinks or boolean nicks.
-- **Assembly lead-in chamfers:** Present on alignment pilots, sockets, cap inner skirt lip, and hex mouths.
+- **Assembly lead-in chamfers:** Present on alignment pilots, sockets, cap inner skirt lip, and **mandatory `0.30 mm × 45°` entry chamfers on ALL round bolt-head counterbores AND ALL hex-nut pocket mouths** (prevents sharp edges, elephant-foot binding, and aids blind fastener insertion).
 - **Knurls & surface textures match body geometry:** Whenever a knurled/textured body is resized or extended (e.g., raising a bell cap), verify all knurl flutes/grooves extend proportionally to match the full straight cylindrical/surface span of the body with symmetric top & bottom margins.
 - **Zero accidental sharp corners:** Flag any unfilleted boolean cutout edge, sliver, or nick (only intentional mating edges like the `90°` heat-shrink shoulder step or flat bolt-seat faces may remain crisp).
 
