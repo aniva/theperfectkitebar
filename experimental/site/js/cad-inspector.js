@@ -320,14 +320,14 @@ export class CadInspector {
   }
 
   _initSectionCap() {
-    // Procedural crisp 45-degree CAD diagonal hatch texture
+    // Procedural crisp 45-degree high-contrast CAD diagonal hatch texture
     const c = document.createElement('canvas');
     c.width = 64; c.height = 64;
     const ctx = c.getContext('2d');
-    ctx.fillStyle = '#93c5fd'; // crisp CAD blue section cut fill
+    ctx.fillStyle = '#2563eb'; // rich high-contrast CAD royal blue section cut fill
     ctx.fillRect(0, 0, 64, 64);
-    ctx.strokeStyle = 'rgba(30, 64, 175, 0.38)';
-    ctx.lineWidth = 3;
+    ctx.strokeStyle = 'rgba(15, 23, 42, 0.55)';
+    ctx.lineWidth = 4;
     ctx.beginPath();
     for (let i = -64; i <= 128; i += 16) {
       ctx.moveTo(i, 0);
@@ -336,16 +336,16 @@ export class CadInspector {
     ctx.stroke();
 
     const tex = new THREE.CanvasTexture(c);
+    tex.colorSpace = THREE.SRGBColorSpace;
     tex.wrapS = THREE.RepeatWrapping;
     tex.wrapT = THREE.RepeatWrapping;
     tex.repeat.set(36, 36);
     tex.anisotropy = 8;
 
-    const capMat = new THREE.MeshStandardMaterial({
+    const capMat = new THREE.MeshBasicMaterial({
       color: 0xffffff,
       map: tex,
-      roughness: 0.72,
-      metalness: 0.04,
+      toneMapped: false,
       side: THREE.DoubleSide,
       stencilWrite: true,
       stencilRef: 0,
