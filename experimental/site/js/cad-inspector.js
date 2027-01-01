@@ -535,21 +535,24 @@ export class CadInspector {
       const diag = sz.length();
 
       let role = '';
-      if (/bungee|cord|elastic|rope|line/i.test(mName)) role = 'cord';
-      else if (/knob|cap|button/i.test(mName)) role = 'knob';
+      if (/jaw.?bungee|jaw.?cord/i.test(mName)) role = 'jawcord';
+      else if (/bungee|cord|elastic|rope|line/i.test(mName)) role = 'cord';
+      else if (/knob|cap|button|tab/i.test(mName)) role = 'knob';
       else if (/lever|claw|jaw/i.test(mName)) role = 'lever';
       else if (/core|body|hub|shaft/i.test(mName)) role = 'core';
       else if (isMulti && isStealth) {
         if (b.min.x < -95) role = 'core';
         else if (b.min.x < -40) role = 'cord';
+        else if (b.min.x < 0) role = 'jawcord';
         else if (diag < 25) role = 'knob';
         else role = 'lever';
       }
 
-      const isCord = role === 'cord';
+      const isCord = role === 'cord' || role === 'jawcord';
       let meshColor = isMetal ? 0xcbd5e1 : 0xd8dee9;
       if (isMulti) {
-        if (role === 'cord') meshColor = 0xf97316;
+        if (role === 'jawcord') meshColor = 0xec4899;
+        else if (role === 'cord') meshColor = 0xf97316;
         else if (role === 'knob') meshColor = 0x10b981;
         else if (role === 'lever') meshColor = 0x0ea5e9;
         else if (role === 'core') meshColor = 0x94a3b8;
@@ -579,6 +582,7 @@ export class CadInspector {
         lever: 'Lever (Claw)',
         knob: 'Pull-Knob',
         cord: 'Bungee Cord',
+        jawcord: 'Jaw Snap Bungee',
       };
       const displayLabel = ROLE_LABELS[role] || mName || `Body ${meshIdx + 1}`;
       const colorCss = '#' + new THREE.Color(meshColor).getHexString();
