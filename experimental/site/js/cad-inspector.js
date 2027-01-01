@@ -232,10 +232,11 @@ export class CadInspector {
     this.occtPromise = null;
     this.loadSeq = 0;
     this.currentPath = '';
-    this.mode = 'edge'; // 'edge' | 'face' | 'measure' | 'orbit'
+    this.mode = 'edge'; // 'edge' | 'face' | 'measure' | 'body' | 'orbit'
     this.isOrtho = false;
     this.xray = false;
     this.showEdges = true;
+    this.selectedBodyIdx = new Set();
 
     // Scene state
     this.partGroup = null;
@@ -487,10 +488,36 @@ export class CadInspector {
     this.meshes = [];
     this.edgeLines = [];
     this.stencilGroups = [];
+    this.selectedBodyIdx = new Set();
     this.partBBox = new THREE.Box3();
 
     const clipPlanes = this._activeClipPlanes();
     let totalFaces = 0, totalEdges = 0;
+    const MULTI_PALETTE = [
+      0x94a3b8, // Slate (Core / Body)
+      0x0ea5e9, // Sky Blue (Lever / Claw)
+      0x10b981, // Emerald (Pull-Knob / Cap)
+      0xf97316, // Safety Orange (Bungee / Cord)
+      0xa855f7, // Purple
+      0xeab308, // Amber
+      0xec4899, // Pink
+      0x14b8a6, // Teal
+    ];
+    const isMulti = res.meshes.length > 1;
+    const isMetal = /ti|slm|316|metal|center|swivel-shaft|v-splitter/i.test(labelPath);
+    const isStealth = /stealth/i.test(labelPath);
+
+    // Precompute bounding boxes so multi-body Stealth assemblies always map exact colors
+    // regardless of OCCT's internal mesh return order (even when STEP brep names are blank).
+    const meshBoxes = res.meshes.map(m => {
+      const box = new THREE.Box3();
+      const arr = m.attributes?.position?.array;
+      if (arr) {
+        const v = new THREE.Vector3();
+        for (let i = 0; i < arr.length; i += 3) box.expandByPoint(v.set(arr[i], arr[i + 1], arr[i + 2]));
+      }
+      return box;
+    });
 
     res.meshes.forEach((m, meshIdx) => {
       const geo = new THREE.BufferGeometry();
@@ -502,23 +529,75 @@ export class CadInspector {
       }
       if (m.index) geo.setIndex(Array.from(m.index.array));
 
-      const isMetal = /ti|slm|316|metal|center|swivel-shaft|v-splitter/i.test(labelPath);
+      const mName = (m.name || '').trim();
+      const b = meshBoxes[meshIdx];
+      const sz = b.getSize(new THREE.Vector3());
+      const diag = sz.length();
+
+      let role = '';
+      if (/bungee|cord|elastic|rope|line/i.test(mName)) role = 'cord';
+      else if (/knob|cap|button/i.test(mName)) role = 'knob';
+      else if (/lever|claw|jaw/i.test(mName)) role = 'lever';
+      else if (/core|body|hub|shaft/i.test(mName)) role = 'core';
+      else if (isMulti && isStealth) {
+        if (b.min.x < -95) role = 'core';
+        else if (b.min.x < -40) role = 'cord';
+        else if (diag < 25) role = 'knob';
+        else role = 'lever';
+      }
+
+      const isCord = role === 'cord';
+      let meshColor = isMetal ? 0xcbd5e1 : 0xd8dee9;
+      if (isMulti) {
+        if (role === 'cord') meshColor = 0xf97316;
+        else if (role === 'knob') meshColor = 0x10b981;
+        else if (role === 'lever') meshColor = 0x0ea5e9;
+        else if (role === 'core') meshColor = 0x94a3b8;
+        else if (Array.isArray(m.color) && m.color.length >= 3) {
+          meshColor = new THREE.Color(m.color[0], m.color[1], m.color[2]).getHex();
+        } else {
+          meshColor = MULTI_PALETTE[meshIdx % MULTI_PALETTE.length];
+        }
+      }
+      const keepOpaqueInXray = isCord;
       const mat = new THREE.MeshStandardMaterial({
-        color: isMetal ? 0xcbd5e1 : 0xd8dee9,
-        metalness: isMetal ? 0.55 : 0.08,
-        roughness: isMetal ? 0.32 : 0.58,
+        color: meshColor,
+        metalness: isMetal && !isCord ? 0.55 : 0.08,
+        roughness: isMetal && !isCord ? 0.32 : (isCord ? 0.45 : 0.52),
         side: THREE.FrontSide,
         clippingPlanes: clipPlanes,
-        transparent: this.xray,
-        opacity: this.xray ? 0.32 : 1.0,
+        transparent: this.xray && !keepOpaqueInXray,
+        opacity: (this.xray && !keepOpaqueInXray) ? 0.28 : 1.0,
+        depthWrite: !(this.xray && !keepOpaqueInXray),
         polygonOffset: true,
         polygonOffsetFactor: 1,
         polygonOffsetUnits: 1,
       });
 
+      const ROLE_LABELS = {
+        core: 'Core (Body)',
+        lever: 'Lever (Claw)',
+        knob: 'Pull-Knob',
+        cord: 'Bungee Cord',
+      };
+      const displayLabel = ROLE_LABELS[role] || mName || `Body ${meshIdx + 1}`;
+      const colorCss = '#' + new THREE.Color(meshColor).getHexString();
+
       const mesh = new THREE.Mesh(geo, mat);
       const topo = extractBrepTopology(m, meshIdx);
-      mesh.userData = { meshIdx, topo, occtMesh: m };
+      mesh.userData = {
+        meshIdx,
+        name: mName || role || `Body ${meshIdx + 1}`,
+        label: displayLabel,
+        role,
+        colorHex: meshColor,
+        colorCss,
+        keepOpaqueInXray,
+        topo,
+        occtMesh: m,
+        edgeLine: null,
+        stencilGroup: null,
+      };
       totalFaces += topo.faceInfos.length;
       totalEdges += topo.edgeInfos.length;
 
@@ -555,6 +634,7 @@ export class CadInspector {
       sGroup.visible = false;
       this.partGroup.add(sGroup);
       this.stencilGroups.push(sGroup);
+      mesh.userData.stencilGroup = sGroup;
       geo.computeBoundingBox();
       if (geo.boundingBox) this.partBBox.union(geo.boundingBox);
 
@@ -571,6 +651,7 @@ export class CadInspector {
         lines.visible = this.showEdges;
         this.partGroup.add(lines);
         this.edgeLines.push(lines);
+        mesh.userData.edgeLine = lines;
       }
     });
 
@@ -593,6 +674,125 @@ export class CadInspector {
       faceCount: totalFaces,
       edgeCount: totalEdges,
     });
+    this.cb.onObjectsChange?.(this.getObjects());
+  }
+
+  getObjects() {
+    return this.meshes.map((m, i) => ({
+      index: i,
+      label: m.userData.label,
+      role: m.userData.role,
+      colorCss: m.userData.colorCss,
+      visible: m.visible,
+      selected: this.selectedBodyIdx.has(i),
+      faceCount: m.userData.topo?.faceInfos?.length || 0,
+      edgeCount: m.userData.topo?.edgeInfos?.length || 0,
+    }));
+  }
+
+  _syncMeshState(m) {
+    const idx = m.userData.meshIdx;
+    const vis = m.visible;
+    const sel = this.selectedBodyIdx.has(idx);
+    if (m.userData.edgeLine) {
+      m.userData.edgeLine.visible = vis && this.showEdges;
+      m.userData.edgeLine.material.color.setHex(sel ? 0x0284c7 : 0x334155);
+      m.userData.edgeLine.material.opacity = sel ? 1.0 : 0.65;
+    }
+    if (m.userData.stencilGroup) {
+      m.userData.stencilGroup.visible = vis && this.clipAxis !== 'none' && !this.xray;
+    }
+    m.material.emissive.setHex(sel ? 0x0369a1 : 0x000000);
+    m.material.emissiveIntensity = sel ? 0.32 : 0.0;
+    m.material.needsUpdate = true;
+  }
+
+  setObjectVisible(index, visible) {
+    const m = this.meshes[index];
+    if (!m) return;
+    m.visible = !!visible;
+    if (!m.visible) this.selectedBodyIdx.delete(index);
+    this._syncMeshState(m);
+    this._clearHover();
+    this.cb.onObjectsChange?.(this.getObjects());
+  }
+
+  toggleObjectVisible(index) {
+    const m = this.meshes[index];
+    if (!m) return;
+    this.setObjectVisible(index, !m.visible);
+  }
+
+  soloObject(index) {
+    if (!this.meshes[index]) return;
+    const othersVisible = this.meshes.some((m, i) => i !== index && m.visible);
+    this.meshes.forEach((m, i) => {
+      m.visible = othersVisible ? (i === index) : true;
+      if (!m.visible) this.selectedBodyIdx.delete(i);
+      this._syncMeshState(m);
+    });
+    this._clearHover();
+    this.cb.onObjectsChange?.(this.getObjects());
+  }
+
+  showAllObjects() {
+    this.meshes.forEach((m) => {
+      m.visible = true;
+      this._syncMeshState(m);
+    });
+    this.cb.onObjectsChange?.(this.getObjects());
+  }
+
+  selectObject(index, additive = false) {
+    const m = this.meshes[index];
+    if (!m) return;
+    if (!additive) {
+      const wasOnly = this.selectedBodyIdx.size === 1 && this.selectedBodyIdx.has(index);
+      this.selectedBodyIdx.clear();
+      if (!wasOnly) this.selectedBodyIdx.add(index);
+    } else {
+      if (this.selectedBodyIdx.has(index)) this.selectedBodyIdx.delete(index);
+      else this.selectedBodyIdx.add(index);
+    }
+    this.meshes.forEach(mesh => this._syncMeshState(mesh));
+    this.cb.onObjectsChange?.(this.getObjects());
+  }
+
+  clearObjectSelection() {
+    if (!this.selectedBodyIdx.size) return;
+    this.selectedBodyIdx.clear();
+    this.meshes.forEach(mesh => this._syncMeshState(mesh));
+    this.cb.onObjectsChange?.(this.getObjects());
+  }
+
+  hideSelectedObjects() {
+    if (!this.selectedBodyIdx.size) return;
+    for (const idx of [...this.selectedBodyIdx]) {
+      const m = this.meshes[idx];
+      if (m) {
+        m.visible = false;
+        this.selectedBodyIdx.delete(idx);
+        this._syncMeshState(m);
+      }
+    }
+    this._clearHover();
+    this.cb.onObjectsChange?.(this.getObjects());
+  }
+
+  focusObject(index) {
+    const m = this.meshes[index];
+    if (!m) return;
+    if (!m.visible) this.setObjectVisible(index, true);
+    m.geometry.computeBoundingBox();
+    const box = m.geometry.boundingBox;
+    if (!box) return;
+    const c = box.getCenter(new THREE.Vector3());
+    const sz = box.getSize(new THREE.Vector3());
+    const dir = this.camera.position.clone().sub(this.controls.target).normalize();
+    const dist = Math.max(sz.length() * 1.35, 22);
+    this.controls.target.copy(c);
+    this.camera.position.copy(c).addScaledVector(dir, dist);
+    this.controls.update();
   }
 
   setMode(mode) {
@@ -603,19 +803,22 @@ export class CadInspector {
 
   setEdgesVisible(on) {
     this.showEdges = on;
-    this.edgeLines.forEach(l => { l.visible = on; });
+    this.meshes.forEach(m => {
+      if (m.userData.edgeLine) m.userData.edgeLine.visible = on && m.visible;
+    });
   }
 
   setXray(on) {
     this.xray = on;
     this.meshes.forEach(m => {
-      m.material.transparent = on;
-      m.material.opacity = on ? 0.30 : 1.0;
-      m.material.depthWrite = !on;
+      const trans = on && !m.userData?.keepOpaqueInXray;
+      m.material.transparent = trans;
+      m.material.opacity = trans ? 0.28 : 1.0;
+      m.material.depthWrite = !trans;
       m.material.needsUpdate = true;
+      if (m.userData.stencilGroup) m.userData.stencilGroup.visible = m.visible && this.clipAxis !== 'none' && !on;
     });
     const active = this.clipAxis !== 'none';
-    this.stencilGroups.forEach(g => { g.visible = active && !on; });
     if (this.sectionCapMesh) this.sectionCapMesh.visible = active && !on;
   }
 
@@ -751,9 +954,11 @@ export class CadInspector {
     }
 
     const planes = this._activeClipPlanes();
-    this.meshes.forEach(m => { m.material.clippingPlanes = planes; });
+    this.meshes.forEach(m => {
+      m.material.clippingPlanes = planes;
+      if (m.userData.stencilGroup) m.userData.stencilGroup.visible = m.visible && active && !this.xray;
+    });
     this.edgeLines.forEach(l => { l.material.clippingPlanes = planes; });
-    this.stencilGroups.forEach(g => { g.visible = active && !this.xray; });
     if (this.sectionCapMesh) this.sectionCapMesh.visible = active && !this.xray;
     if (this.sectionFrame) this.sectionFrame.visible = active && this.showSectionFrame;
   }
@@ -792,10 +997,14 @@ export class CadInspector {
     this.pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
   }
 
+  _visibleMeshes() {
+    return this.meshes.filter(m => m.visible);
+  }
+
   _pickFace(e) {
     this._updatePointer(e);
     this.raycaster.setFromCamera(this.pointer, this.camera);
-    const hits = this.raycaster.intersectObjects(this.meshes, false);
+    const hits = this.raycaster.intersectObjects(this._visibleMeshes(), false);
     for (const h of hits) {
       if (this._isClipped(h.point)) continue;
       const topo = h.object.userData.topo;
@@ -816,7 +1025,8 @@ export class CadInspector {
 
     // Also cast a surface ray so we prefer front-most edges facing the camera
     this.raycaster.setFromCamera(this.pointer, this.camera);
-    const surfHits = this.raycaster.intersectObjects(this.meshes, false).filter(h => !this._isClipped(h.point));
+    const visMeshes = this._visibleMeshes();
+    const surfHits = this.raycaster.intersectObjects(visMeshes, false).filter(h => !this._isClipped(h.point));
     const frontDist = surfHits.length ? surfHits[0].distance + 2.5 : Infinity;
 
     const pA = new THREE.Vector3(), pB = new THREE.Vector3();
@@ -826,7 +1036,7 @@ export class CadInspector {
     let best = null;
     let bestScore = Infinity;
 
-    for (const mesh of this.meshes) {
+    for (const mesh of visMeshes) {
       const { edgeInfos } = mesh.userData.topo;
       for (const edge of edgeInfos) {
         const pts = edge.pts;
@@ -968,6 +1178,18 @@ export class CadInspector {
         point: pick.point,
         extra: `normal ${fmtPt(pick.normal)} | area ${fmt(pick.faceInfo.area, 1)} mm²`,
       });
+    } else if (this.mode === 'body') {
+      const pick = this._pickFace(e);
+      if (!pick) { this._clearHover(); return; }
+      const idx = pick.mesh.userData.meshIdx;
+      const lbl = pick.mesh.userData.label;
+      this.hoverData = { type: 'body', uid: `M${idx}`, pick };
+      this.cb.onHover?.({
+        type: 'BODY',
+        uid: lbl,
+        point: pick.point,
+        extra: `Click to select · H to hide · Shift+Click multi-select`,
+      });
     } else if (this.mode === 'measure') {
       const pick = this._pickFace(e);
       if (!pick) { this._clearHover(); return; }
@@ -1074,6 +1296,13 @@ export class CadInspector {
         pinEl,
       });
       this.cb.onSelectionsChange?.(this.selections);
+    } else if (this.mode === 'body') {
+      const pick = this._pickFace(e);
+      if (!pick) {
+        if (!multi) this.clearObjectSelection();
+        return;
+      }
+      this.selectObject(pick.mesh.userData.meshIdx, multi);
     } else if (this.mode === 'measure') {
       const pick = this._pickFace(e);
       if (!pick) return;

@@ -23,7 +23,7 @@
 
     /* Top CAD Toolbar */
     header {
-      min-height: 48px;
+      min-height: 44px;
       background: var(--bg-bar);
       border-bottom: 1px solid var(--border);
       display: flex;
@@ -32,6 +32,16 @@
       gap: 6px 8px;
       padding: 6px 12px;
       flex-shrink: 0;
+    }
+    .header-tools {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 8px;
+      flex: 1 1 auto;
+    }
+    header.tools-collapsed .header-tools {
+      display: none;
     }
     .brand { font-weight: 700; font-size: 14px; letter-spacing: 0.02em; color: #38bdf8; white-space: nowrap; }
     .divider { width: 1px; height: 24px; background: var(--border); }
@@ -44,7 +54,71 @@
       padding: 5px 10px;
       font-size: 13px;
       max-width: 340px;
+      min-width: 0;
       cursor: pointer;
+    }
+
+    /* Fullscreen Clean-View mode (hides header, bars, HUD, sidebar -> 100% 3D viewport!) */
+    body.ui-clean header,
+    body.ui-clean aside,
+    body.ui-clean .view-bar,
+    body.ui-clean .section-bar,
+    body.ui-clean .hover-hud {
+      display: none !important;
+    }
+    body.ui-clean main {
+      grid-template-columns: 1fr !important;
+      grid-template-rows: 1fr !important;
+    }
+
+    /* Floating Clean/UI Toggle Pill (Top-Right of Viewport, always reachable!) */
+    .ui-hud-toggle {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      z-index: 25;
+      display: flex;
+      gap: 4px;
+    }
+    .ui-hud-toggle button {
+      background: rgba(15, 23, 42, 0.86);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      padding: 5px 9px;
+      font-size: 11px;
+      border-radius: 8px;
+    }
+
+    /* Collapsible Floating Bars */
+    .view-bar.collapsed .view-bar-items,
+    .section-bar.collapsed .section-bar-items {
+      display: none;
+    }
+    .view-bar-items,
+    .section-bar-items {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px 6px;
+    }
+    .pill-toggle {
+      padding: 4px 8px;
+      font-size: 11px;
+      background: rgba(30,41,59,0.95);
+      color: #38bdf8;
+      border-color: rgba(56, 189, 248, 0.35);
+    }
+
+    @media (max-width: 768px) {
+      header { padding: 5px 8px; gap: 5px; }
+      .brand, header .divider { display: none; }
+      select#partSelect { flex: 1 1 120px; max-width: none; font-size: 12px; padding: 5px 6px; }
+      button, label.btn { padding: 5px 8px; font-size: 11.5px; }
+      kbd { display: none; }
+      .view-bar { top: 10px; left: 8px; right: 92px; padding: 4px; }
+      .section-bar { bottom: 8px; left: 8px; right: 8px; padding: 5px 7px; flex-wrap: wrap; }
+      .section-bar input[type="range"] { flex: 1 1 110px; width: auto; }
+      .hover-hud { display: none; }
     }
     .btn-group { display: flex; gap: 4px; align-items: center; }
     button, label.btn {
@@ -86,10 +160,20 @@
       display: grid;
       grid-template-columns: minmax(0, 1fr) 380px;
     }
+    main.sidebar-collapsed {
+      grid-template-columns: minmax(0, 1fr) 0px;
+    }
+    main.sidebar-collapsed aside {
+      display: none;
+    }
     @media (max-width: 900px) {
       main {
         grid-template-columns: 1fr;
         grid-template-rows: 52% 48%;
+      }
+      main.sidebar-collapsed {
+        grid-template-columns: 1fr;
+        grid-template-rows: 1fr 0px;
       }
       aside { border-left: none; border-top: 1px solid var(--border); }
     }
@@ -216,6 +300,74 @@
     }
     .panel-header h2 { font-size: 14px; font-weight: 700; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
     .meta-line { font-family: ui-monospace, monospace; font-size: 11px; color: var(--muted); }
+
+    /* Objects / Components list inside Sidebar */
+    .objects-section {
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+      max-height: 42%;
+    }
+    .objects-header {
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      background: rgba(15, 23, 42, 0.55);
+      cursor: pointer;
+      user-select: none;
+    }
+    .objects-header h3 {
+      font-size: 12.5px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .objects-list {
+      overflow-y: auto;
+      padding: 6px 10px 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .objects-section.collapsed .objects-list { display: none; }
+    .obj-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 8px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 12px;
+      cursor: pointer;
+      transition: border-color 0.12s, opacity 0.12s, background 0.12s;
+    }
+    .obj-row:hover { border-color: #64748b; }
+    .obj-row.selected { border-color: #38bdf8; background: rgba(2, 132, 199, 0.22); }
+    .obj-row.hidden-obj { opacity: 0.48; }
+    .obj-swatch {
+      width: 11px;
+      height: 11px;
+      border-radius: 3px;
+      flex-shrink: 0;
+      border: 1px solid rgba(255,255,255,0.28);
+    }
+    .obj-name {
+      flex: 1;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-weight: 600;
+    }
+    .obj-row button {
+      padding: 2px 6px;
+      font-size: 10.5px;
+    }
 
     .sel-list {
       flex: 1 1 auto;
@@ -367,30 +519,35 @@
   </style>
 </head>
 <body>
-  <header>
+  <header id="topHeader">
     <span class="brand">CAD INSPECTOR</span>
     <div class="divider"></div>
     <select id="partSelect" title="Select STEP model"></select>
-    <label class="btn" title="Open local .step file">
-      Open .step
-      <input type="file" id="fileInput" accept=".step,.stp" hidden>
-    </label>
-    <button id="btnReload" title="Reload current .step from disk (cache-busted)">Reload</button>
-    <div class="divider"></div>
-    <div class="btn-group" id="modeGroup">
-      <button data-mode="edge" class="active-orange" title="Click B-rep edges to pick midpoint for fillets/chamfers">Edge <kbd>E</kbd></button>
-      <button data-mode="face" title="Click B-rep faces to pick point & normal">Face <kbd>S</kbd></button>
-      <button data-mode="measure" title="Click 2 points to measure distance in mm">Measure <kbd>M</kbd></button>
-      <button data-mode="orbit" title="Orbit only (no picking)">Orbit <kbd>V</kbd></button>
-    </div>
-    <div class="divider"></div>
-    <div class="btn-group">
-      <button id="btnEdges" class="active">Edges</button>
-      <button id="btnXray">X-Ray <kbd>X</kbd></button>
-      <button id="btnOrtho">Ortho <kbd>O</kbd></button>
-    </div>
-    <div style="margin-left:auto;display:flex;gap:6px;">
+    <button id="btnToggleTools" title="Show/hide toolbar buttons (T)">Tools <span id="toolsChevron">▾</span></button>
+    <div class="header-tools" id="headerTools">
+      <label class="btn" title="Open local .step file">
+        Open .step
+        <input type="file" id="fileInput" accept=".step,.stp" hidden>
+      </label>
+      <button id="btnReload" title="Reload current .step from disk (cache-busted)">Reload</button>
+      <div class="divider"></div>
+      <div class="btn-group" id="modeGroup">
+        <button data-mode="edge" class="active-orange" title="Click B-rep edges to pick midpoint for fillets/chamfers">Edge <kbd>E</kbd></button>
+        <button data-mode="face" title="Click B-rep faces to pick point & normal">Face <kbd>S</kbd></button>
+        <button data-mode="body" title="Click 3D objects to select, then press H to hide">Body <kbd>B</kbd></button>
+        <button data-mode="measure" title="Click 2 points to measure distance in mm">Measure <kbd>M</kbd></button>
+        <button data-mode="orbit" title="Orbit only (no picking)">Orbit <kbd>V</kbd></button>
+      </div>
+      <div class="divider"></div>
+      <div class="btn-group">
+        <button id="btnEdges" class="active">Edges</button>
+        <button id="btnXray">X-Ray <kbd>X</kbd></button>
+        <button id="btnOrtho">Ortho <kbd>O</kbd></button>
+      </div>
       <button id="btnScreenshot" title="Save PNG screenshot of the 3D view (including section & selection pins) (P)">Screenshot <kbd>P</kbd></button>
+    </div>
+    <div style="margin-left:auto;display:flex;gap:5px;">
+      <button id="btnToggleSidebar" class="active" title="Show/hide Objects & Selections panel (I)">Panel (<span id="selCountBtn">0</span>) <span id="sidebarChevron">▸</span> <kbd>I</kbd></button>
     </div>
   </header>
 
@@ -399,44 +556,65 @@
       <div id="canvasWrap"></div>
       <div id="pinLayer"></div>
 
-      <div class="view-bar">
-        <button data-view="iso">Iso</button>
-        <button data-view="front">Front</button>
-        <button data-view="back">Back</button>
-        <button data-view="top">Top</button>
-        <button data-view="bottom">Bottom</button>
-        <button data-view="left">Left</button>
-        <button data-view="right">Right</button>
-        <button id="btnFocusView" title="Focus camera on latest selection or fit part">Focus <kbd>F</kbd></button>
+      <div class="ui-hud-toggle">
+        <button id="btnCleanUi" title="Hide/show all UI for full-screen 3D view (U)">Hide UI <kbd>U</kbd></button>
+      </div>
+
+      <div class="view-bar" id="viewBar">
+        <button id="btnToggleViewBar" class="pill-toggle" title="Show/hide camera presets">Views ▾</button>
+        <div class="view-bar-items">
+          <button data-view="iso">Iso</button>
+          <button data-view="front">Front</button>
+          <button data-view="back">Back</button>
+          <button data-view="top">Top</button>
+          <button data-view="bottom">Bottom</button>
+          <button data-view="left">Left</button>
+          <button data-view="right">Right</button>
+          <button id="btnFocusView" title="Focus camera on latest selection or fit part">Focus <kbd>F</kbd></button>
+        </div>
       </div>
 
       <div class="hover-hud" id="hoverHud">
         <span class="tag">READY</span>Hover any edge or face (raw SolidCraft world mm)
       </div>
 
-      <div class="section-bar">
-        <span style="color:#94a3b8;font-weight:600;">Section:</span>
-        <button data-clip="none" class="active">Off</button>
-        <button data-clip="x" title="YZ plane moving along X">YZ (X)</button>
-        <button data-clip="y" title="XZ plane moving along Y">XZ (Y)</button>
-        <button data-clip="z" title="XY plane moving along Z">XY (Z)</button>
-        <button id="btnClipFlip" title="Flip kept half">Flip</button>
-        <button id="btnClipAlign" title="Snap Ortho camera perpendicular to cut face">Look Normal</button>
-        <input type="range" id="clipSlider" min="-100" max="100" step="0.1" value="0" disabled>
-        <input type="number" id="clipNum" step="0.5" value="0" disabled style="width:66px;background:#0f172a;color:#38bdf8;border:1px solid #334155;border-radius:4px;padding:3px 5px;font-family:ui-monospace,monospace;font-size:11.5px;text-align:right;">
-        <span style="color:#94a3b8;font-size:11px;">mm</span>
+      <div class="section-bar" id="sectionBar">
+        <button id="btnToggleSectionBar" class="pill-toggle" title="Show/hide Section plane controls">Section ▾</button>
+        <div class="section-bar-items">
+          <button data-clip="none" class="active">Off</button>
+          <button data-clip="x" title="YZ plane moving along X">YZ (X)</button>
+          <button data-clip="y" title="XZ plane moving along Y">XZ (Y)</button>
+          <button data-clip="z" title="XY plane moving along Z">XY (Z)</button>
+          <button id="btnClipFlip" title="Flip kept half">Flip</button>
+          <button id="btnClipAlign" title="Snap Ortho camera perpendicular to cut face">Look Normal</button>
+          <input type="range" id="clipSlider" min="-100" max="100" step="0.1" value="0" disabled>
+          <input type="number" id="clipNum" step="0.5" value="0" disabled style="width:66px;background:#0f172a;color:#38bdf8;border:1px solid #334155;border-radius:4px;padding:3px 5px;font-family:ui-monospace,monospace;font-size:11.5px;text-align:right;">
+          <span style="color:#94a3b8;font-size:11px;">mm</span>
+        </div>
       </div>
 
       <div id="statusOverlay">Initializing CAD Inspector…</div>
     </div>
 
     <aside>
+      <div class="objects-section" id="objectsSection">
+        <div class="objects-header" id="objectsHeader">
+          <h3><span id="objectsChevron">▾</span> Objects (<span id="objCount" style="color:#38bdf8;">0</span>)</h3>
+          <span style="display:flex;gap:4px;" onclick="event.stopPropagation()">
+            <button id="btnHideSelected" title="Hide selected object(s) (H)" style="padding:2px 7px;font-size:11px;">Hide <kbd>H</kbd></button>
+            <button id="btnShowAllObj" title="Show all objects (A)" style="padding:2px 7px;font-size:11px;">Show All</button>
+          </span>
+        </div>
+        <div class="objects-list" id="objectsList"></div>
+      </div>
+
       <div class="panel-header">
         <h2>
           <span>Selections (<span id="selCount" style="color:#38bdf8;">0</span>)</span>
           <span style="display:flex;gap:5px;">
             <button id="btnCopyHeader" class="primary" style="padding:3px 9px;font-size:11.5px;">Copy All</button>
             <button id="btnClearHeader" class="danger" style="padding:3px 7px;font-size:11.5px;">Clear</button>
+            <button id="btnCollapseSidebar" title="Collapse Selections panel (I)" style="padding:3px 7px;font-size:11.5px;">▸</button>
           </span>
         </h2>
         <div class="meta-line" id="partMeta">No part loaded</div>
@@ -498,9 +676,14 @@
   </div>
 
   <script type="module">
-    import { CadInspector } from './js/cad-inspector.js?v=11';
+    import { CadInspector } from './js/cad-inspector.js?v=14';
 
     const EXPERIMENTAL_PARTS = [
+      { label: 'Stealth Bar End — Closed w/ Bungee', path: 'experimental/bar_end_stealth/viz/stealth-with-bungee-closed.step' },
+      { label: 'Stealth Bar End — Open 68° w/ Bungee', path: 'experimental/bar_end_stealth/viz/stealth-with-bungee-open95.step' },
+      { label: 'Stealth Bar End — Core (Printable)', path: 'experimental/bar_end_stealth/bar-end-stealth-core_22-20_3_holes_v1.step' },
+      { label: 'Stealth Bar End — Lever (Printable)', path: 'experimental/bar_end_stealth/bar-end-stealth-lever_22-20_3_holes_v1.step' },
+      { label: 'Stealth Bar End — Pull-Knob (Printable)', path: 'experimental/bar_end_stealth/bar-end-stealth-knob_22-20_3_holes_v1.step' },
       { label: 'Bar End Body v3 Native (PA12)', path: 'experimental/bar_end/bar-end-body_22-20_3_holes_v3_native.step' },
       { label: 'Bar End Knob v3 Native (PA12)', path: 'experimental/bar_end/bar-end-knob_22-20_3_holes_v3_native.step' },
       { label: 'Center Piece v3 — 40mm Non-Split (Ti)', path: 'experimental/bar_center_piece/bar-center-piece_22-20_3_holes_v3.step' },
@@ -545,6 +728,9 @@
       onSelectionsChange(sels) {
         renderSelections(sels);
       },
+      onObjectsChange(objs) {
+        renderObjects(objs);
+      },
       onFocusItem(id) {
         const card = selList.querySelector(`[data-id="${id}"]`);
         if (card) {
@@ -555,8 +741,47 @@
       },
     });
 
+    const objectsSection = document.getElementById('objectsSection');
+    const objectsList = document.getElementById('objectsList');
+    const objCount = document.getElementById('objCount');
+    const objectsChevron = document.getElementById('objectsChevron');
+
+    document.getElementById('objectsHeader').addEventListener('click', () => {
+      const collapsed = objectsSection.classList.toggle('collapsed');
+      objectsChevron.textContent = collapsed ? '▸' : '▾';
+    });
+    document.getElementById('btnHideSelected').addEventListener('click', () => inspector.hideSelectedObjects());
+    document.getElementById('btnShowAllObj').addEventListener('click', () => inspector.showAllObjects());
+
+    function renderObjects(objs) {
+      objCount.textContent = String(objs.length);
+      objectsList.innerHTML = '';
+      for (const o of objs) {
+        const row = document.createElement('div');
+        row.className = `obj-row${o.selected ? ' selected' : ''}${o.visible ? '' : ' hidden-obj'}`;
+        row.title = `${o.label} (${o.faceCount} faces) — Click to select, Shift+Click multi-select`;
+        row.innerHTML = `
+          <span class="obj-swatch" style="background:${o.colorCss};"></span>
+          <span class="obj-name">${o.label}</span>
+          <button class="btn-obj-focus" title="Focus camera on ${o.label}">⌖</button>
+          <button class="btn-obj-solo" title="Isolate / un-isolate ${o.label}">Solo</button>
+          <button class="btn-obj-vis ${o.visible ? 'active' : ''}" title="${o.visible ? 'Hide' : 'Show'} ${o.label}">${o.visible ? 'Hide' : 'Show'}</button>
+        `;
+        row.addEventListener('click', (e) => {
+          if (e.target.tagName === 'BUTTON') return;
+          inspector.selectObject(o.index, e.shiftKey);
+        });
+        row.querySelector('.btn-obj-focus').addEventListener('click', () => inspector.focusObject(o.index));
+        row.querySelector('.btn-obj-solo').addEventListener('click', () => inspector.soloObject(o.index));
+        row.querySelector('.btn-obj-vis').addEventListener('click', () => inspector.toggleObjectVisible(o.index));
+        objectsList.appendChild(row);
+      }
+    }
+
     function renderSelections(sels) {
       selCount.textContent = String(sels.length);
+      const selCountBtn = document.getElementById('selCountBtn');
+      if (selCountBtn) selCountBtn.textContent = String(sels.length);
       if (!sels.length) {
         selList.innerHTML = `
           <div class="empty-state">
@@ -988,14 +1213,104 @@
       }
       if (k === 'e') setModeUI('edge');
       else if (k === 's') setModeUI('face');
+      else if (k === 'b') setModeUI('body');
+      else if (k === 'h') inspector.hideSelectedObjects();
+      else if (k === 'a') inspector.showAllObjects();
       else if (k === 'f') focusLatestOrFit();
       else if (k === 'm') setModeUI('measure');
       else if (k === 'v') setModeUI('orbit');
       else if (k === 'x') btnXray.click();
       else if (k === 'o') btnOrtho.click();
       else if (k === 'p') btnScreenshot.click();
-      else if (k === 'escape') inspector.setMode(inspector.mode);
+      else if (k === 'i') toggleSidebar();
+      else if (k === 'u') toggleCleanUi();
+      else if (k === 't') toggleTools();
+      else if (k === 'escape') { inspector.clearObjectSelection(); inspector.setMode(inspector.mode); }
     });
+
+    // Collapsible UI chrome (mobile-friendly + full-screen Clean View)
+    const mainEl = document.querySelector('main');
+    const topHeader = document.getElementById('topHeader');
+    const btnToggleTools = document.getElementById('btnToggleTools');
+    const toolsChevron = document.getElementById('toolsChevron');
+    const btnCleanUi = document.getElementById('btnCleanUi');
+    const viewBar = document.getElementById('viewBar');
+    const btnToggleViewBar = document.getElementById('btnToggleViewBar');
+    const sectionBar = document.getElementById('sectionBar');
+    const btnToggleSectionBar = document.getElementById('btnToggleSectionBar');
+    const btnToggleSidebar = document.getElementById('btnToggleSidebar');
+    const btnCollapseSidebar = document.getElementById('btnCollapseSidebar');
+    const sidebarChevron = document.getElementById('sidebarChevron');
+
+    function triggerViewportResize() {
+      requestAnimationFrame(() => {
+        inspector.resize();
+        window.dispatchEvent(new Event('resize'));
+      });
+    }
+
+    function setToolsCollapsed(collapsed) {
+      topHeader.classList.toggle('tools-collapsed', collapsed);
+      btnToggleTools.classList.toggle('active', !collapsed);
+      toolsChevron.textContent = collapsed ? '▸' : '▾';
+      triggerViewportResize();
+    }
+    function toggleTools() {
+      setToolsCollapsed(!topHeader.classList.contains('tools-collapsed'));
+    }
+    btnToggleTools.addEventListener('click', toggleTools);
+
+    function setViewBarCollapsed(collapsed) {
+      viewBar.classList.toggle('collapsed', collapsed);
+      btnToggleViewBar.textContent = collapsed ? 'Views ▸' : 'Views ▾';
+    }
+    btnToggleViewBar.addEventListener('click', () => setViewBarCollapsed(!viewBar.classList.contains('collapsed')));
+
+    function setSectionBarCollapsed(collapsed) {
+      sectionBar.classList.toggle('collapsed', collapsed);
+      btnToggleSectionBar.textContent = collapsed ? 'Section ▸' : 'Section ▾';
+    }
+    btnToggleSectionBar.addEventListener('click', () => setSectionBarCollapsed(!sectionBar.classList.contains('collapsed')));
+
+    function setCleanUi(clean) {
+      document.body.classList.toggle('ui-clean', clean);
+      btnCleanUi.classList.toggle('active', clean);
+      btnCleanUi.innerHTML = clean ? 'Show UI <kbd>U</kbd>' : 'Hide UI <kbd>U</kbd>';
+      triggerViewportResize();
+    }
+    function toggleCleanUi() {
+      setCleanUi(!document.body.classList.contains('ui-clean'));
+    }
+    btnCleanUi.addEventListener('click', toggleCleanUi);
+
+    function setSidebarCollapsed(collapsed) {
+      mainEl.classList.toggle('sidebar-collapsed', collapsed);
+      btnToggleSidebar.classList.toggle('active', !collapsed);
+      sidebarChevron.textContent = collapsed ? '◂' : '▸';
+      try { localStorage.setItem('cadInspectorSidebarCollapsed', collapsed ? '1' : '0'); } catch {}
+      triggerViewportResize();
+    }
+    function toggleSidebar() {
+      setSidebarCollapsed(!mainEl.classList.contains('sidebar-collapsed'));
+    }
+    btnToggleSidebar.addEventListener('click', toggleSidebar);
+    btnCollapseSidebar.addEventListener('click', () => setSidebarCollapsed(true));
+
+    // Smart mobile defaults: start with compact 1-row header, collapsed Views/Section/Panel -> ~90% 3D viewport on phones!
+    const isPhone = window.innerWidth <= 768;
+    if (isPhone) {
+      setToolsCollapsed(true);
+      setViewBarCollapsed(true);
+      setSectionBarCollapsed(true);
+      setSidebarCollapsed(true);
+    } else {
+      setToolsCollapsed(false);
+      try {
+        if (localStorage.getItem('cadInspectorSidebarCollapsed') === '1') {
+          setSidebarCollapsed(true);
+        }
+      } catch {}
+    }
 
     // Populate dropdown (Experimental + catalog.json)
     async function initCatalog() {
